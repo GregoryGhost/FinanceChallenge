@@ -1,0 +1,57 @@
+﻿services:
+  swagger-gen-from-proto:
+    image: swagger-gen-from-proto
+    build: 
+      context: .
+      dockerfile: SwaggerGenFromProto/Dockerfile
+    volumes:
+      - ./Protos:/Protos
+      - ./gen:/gen
+    environment:
+      #enviroment SERVICE_ADDRESS is the api gateway address here
+      SERVICE_ADDRESS: "localhost:8081"
+
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8080:8080"
+    environment:
+      SWAGGER_JSON: /openapi/openapiv2/swagger.config.json
+    volumes:
+      - ./gen/openapiv2:/openapi/openapiv2
+    networks:
+      - app-network
+    depends_on:
+      swagger-gen-from-proto:
+        condition: service_completed_successfully
+
+  greeter-service:
+    image: greeter-service
+    build:
+      dockerfile: Dockerfile
+    ports:
+      - "5000:8080"                   # порт для локального доступа
+      - "5001:8081"                   # порт для локального доступа
+    networks:
+      - app-network
+    depends_on:
+      swagger-ui:
+        condition: service_started
+        
+  envoy:
+    image: envoyproxy/envoy:v1.35.0
+    container_name: envoy
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ./certs:/etc/envoy/certs
+    ports:
+      - "8081:8081"
+      - "8443:8443"
+    networks:
+      - app-network
+    depends_on:
+      - greeter-service
+
+networks:
+  app-network:
+    driver: bridge

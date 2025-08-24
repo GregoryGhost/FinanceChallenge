@@ -1,0 +1,105 @@
+﻿static_resources:
+  listeners:
+    # HTTP listener для Swagger UI
+    - name: listener_http
+      address:
+        socket_address:
+          address: 0.0.0.0
+          port_value: 8081
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress_http
+                route_config:
+                  name: http_route
+                  virtual_hosts:
+                    - name: greeter_service
+                      domains: ["*"]
+                      routes:
+                        - match:
+                            prefix: "/v1/hello"
+                          route:
+                            cluster: greeter_service_http
+                      cors:
+                        allow_origin_string_match:
+                          - prefix: "*"
+                        allow_methods: "GET, POST, OPTIONS"
+                        allow_headers: "*"
+                        max_age: "1728000"
+                http_filters:
+                  - name: envoy.filters.http.cors
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.cors.v3.Cors
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+
+    # HTTPS listener для Swagger UI
+    - name: listener_https
+      address:
+        socket_address:
+          address: 0.0.0.0
+          port_value: 8443
+      filter_chains:
+        - transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+              common_tls_context:
+                tls_certificates:
+                  - certificate_chain:
+                      filename: /etc/envoy/certs/aspnetapp.pem
+                    private_key:
+                      filename: /etc/envoy/certs/aspnetapp.key
+          filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress_https
+                route_config:
+                  name: https_route
+                  virtual_hosts:
+                    - name: greeter_service
+                      domains: ["*"]
+                      routes:
+                        - match:
+                            prefix: "/v1/hello"
+                          route:
+                            cluster: greeter_service_https
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+
+  clusters:
+    # HTTP cluster для greeter-service
+    - name: greeter_service_http
+      connect_timeout: 0.25s
+      type: strict_dns
+      lb_policy: round_robin
+      load_assignment:
+        cluster_name: greeter_service_http
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: greeter-service
+                      port_value: 8080
+
+    # HTTPS cluster для greeter-service
+    - name: greeter_service_https
+      connect_timeout: 0.25s
+      type: strict_dns
+      lb_policy: round_robin
+      load_assignment:
+        cluster_name: greeter_service_https
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: greeter-service
+                      port_value: 8081
