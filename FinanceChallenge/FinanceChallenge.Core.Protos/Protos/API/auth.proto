@@ -3,31 +3,45 @@ syntax = "proto3";
 option csharp_namespace = "AuthService";
 
 // It’s required for generating the OpenAPI spec since the tool is written in Go.
-option go_package = "just_for_openapi_generation2";
+option go_package = "just_for_openapi_generator2";
 
 package auth.v1;
 
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 
 // The auth service definition
 service AuthService {
-  rpc GetUserCurrencies (GetUserCurrencyRequest) returns (GetUserCurrencyReply) {
+  rpc RegisterUser (RegisterUserRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {
-      get: "/v1/user_currencies/{user_id}"
+      post: "/v1/auth/register",
+      body: "*"
     };
   }
-  rpc 
+  rpc Login (LoginRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/auth/login",
+      body: "*"
+    };
+  }
+  rpc Logout (LogoutRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/auth/logout",
+      body: "*"
+    };
+  }
 }
 
-message GetUserCurrencyRequest {
-  uint64 user_id = 1;
-}
-
-message GetUserCurrencyReply {
-  repeated UserCurrency UserCurrencies = 1;
-}
-
-message UserCurrency {
+message RegisterUserRequest {
   string name = 1;
-  CustomTypes.DecimalValue rate = 2;
+  string password = 2;
+}
+
+message LoginRequest {
+  string name = 1;
+  string password = 2;
+}
+
+message LogoutRequest {
+  string refresh_token = 1;
 }
