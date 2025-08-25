@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+option csharp_namespace = "FinanceService";
+
+// It’s required for generating the OpenAPI spec since the tool is written in Go.
+option go_package = "just_for_openapi_generator";
+
+package finance.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "Protos/Common/custom_types.proto";
+
+// The finance service definition
+service FinanceService {
+  rpc GetUserCurrencies (GetUserCurrencyRequest) returns (GetUserCurrencyReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{user_id}/currencies"
+    };
+  }
+  rpc AddFavoriteCurrencyForUser (AddFavoriteCurrencyRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/users/{user_id}/currencies",
+      body: "*"
+    };
+  }
+  rpc RemoveUserCurrencies (RemoveUserCurrenciesRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/users/{user_id}/currencies",
+      body: "*"
+    };
+  }
+  rpc GetCurrencies (google.protobuf.Empty) returns (Currencies) {
+    option (google.api.http) = {
+      get: "/v1/currencies/"
+    };
+  }
+  rpc GetUserRates (GetUserRatesRequest) returns (GetUserRatesReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{user_id}/rates"
+    };
+  }
+}
+
+message RemoveUserCurrenciesRequest {
+  uint64 user_id = 1;
+  repeated Currency user_currencies = 2;
+}
+
+message GetUserRatesRequest {
+  uint64 user_id = 1;
+}
+
+message GetUserRatesReply {
+  repeated Currency currencies = 1;
+}
+
+message GetUserCurrencyRequest {
+  uint64 user_id = 1;
+}
+
+message GetUserCurrencyReply {
+  repeated Currency user_currencies = 1;
+}
+
+message Currencies {
+  repeated Currency currencies = 1;
+}
+
+message Currency {
+  uint64 id = 1;
+  string name = 2;
+  CustomTypes.DecimalValue rate = 3;
+}
+
+message AddFavoriteCurrencyRequest  {
+  uint64 user_id = 1;
+  repeated uint64 currency_ids = 2;
+}

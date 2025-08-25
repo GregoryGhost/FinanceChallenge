@@ -14,6 +14,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     {
         modelBuilder.Entity<FavoriteUserCurrency>()
                     .HasKey(f => new { f.UserId, f.CurrencyId });
+        modelBuilder.Entity<Currency>()
+          .Property(o => o.ExternalId)
+          .HasConversion(
+              v => v.ToString(),
+              v => Ulid.Parse(v));
     }
     
 }

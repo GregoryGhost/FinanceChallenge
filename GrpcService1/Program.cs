@@ -14,6 +14,7 @@ builder.Services.AddGrpc().AddJsonTranscoding();
 builder.Services.AddGrpcReflection();
 
 // Swagger/OpenAPI
+// TODO: это тут не нужно, сваггер не нужен в самом сервисе, он уже есть в отдельном сервисе и может обращаться к этому напрямую.
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {

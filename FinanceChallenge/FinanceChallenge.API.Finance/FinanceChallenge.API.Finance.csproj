@@ -17,4 +17,8 @@
       <ProjectReference Include="..\FinanceChallenge.API.Finance.Shared\FinanceChallenge.API.Finance.Shared.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="TickerQ" Version="2.5.1" />
+    </ItemGroup>
+
 </Project>

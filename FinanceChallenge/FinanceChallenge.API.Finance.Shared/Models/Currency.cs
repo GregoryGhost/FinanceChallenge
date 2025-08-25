@@ -6,6 +6,13 @@ public class Currency
 {
     [Key]
     public long Id { get; set; }
+
+    [Key] 
+    public Ulid ExternalId { get; set; } = Ulid.NewUlid();
+
+    [Required] 
+    public string ProviderId { get; set; } = null!;
+    
     [Required]
     [MaxLength(50)]
     public string Name { get; set; }

@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+option csharp_namespace = "AuthService";
+
+// It’s required for generating the OpenAPI spec since the tool is written in Go.
+option go_package = "just_for_openapi_generation2";
+
+package auth.v1;
+
+import "google/api/annotations.proto";
+
+// The auth service definition
+service AuthService {
+  rpc GetUserCurrencies (GetUserCurrencyRequest) returns (GetUserCurrencyReply) {
+    option (google.api.http) = {
+      get: "/v1/user_currencies/{user_id}"
+    };
+  }
+  rpc 
+}
+
+message GetUserCurrencyRequest {
+  uint64 user_id = 1;
+}
+
+message GetUserCurrencyReply {
+  repeated UserCurrency UserCurrencies = 1;
+}
+
+message UserCurrency {
+  string name = 1;
+  CustomTypes.DecimalValue rate = 2;
+}
