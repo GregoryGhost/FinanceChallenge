@@ -1,0 +1,18 @@
+﻿services:
+  financechallenge.api.finance:
+    image: financechallenge.api.finance
+    build:
+      context: .
+      dockerfile: FinanceChallenge.API.Finance/Dockerfile
+
+  financechallenge.api.auth:
+    image: financechallenge.api.auth
+    build:
+      context: .
+      dockerfile: FinanceChallenge.API.Auth/Dockerfile
+
+  financechallenge.databasemigrations:
+    image: financechallenge.databasemigrations
+    build:
+      context: .
+      dockerfile: FinanceChallenge.DatabaseMigrations/Dockerfile
