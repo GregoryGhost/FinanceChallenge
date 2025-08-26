@@ -6,7 +6,8 @@ public class User
 {
     [Key]
     public long Id { get; set; }
-    [Key]
+    
+    [Required]
     public Ulid ExternalId { get; set; } = Ulid.NewUlid();
     
     [Required]
