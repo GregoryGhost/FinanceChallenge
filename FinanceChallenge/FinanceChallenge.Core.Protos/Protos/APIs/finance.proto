@@ -9,7 +9,7 @@ package finance.v1;
 
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
-import "Protos/Common/custom_types.proto";
+import "Common/custom_types.proto";
 
 // The finance service definition
 service FinanceService {

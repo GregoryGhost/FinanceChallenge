@@ -6,7 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Protobuf ProtoRoot="Protos" Include="Protos/**/*.proto" GrpcServices="Server" AdditionalImportDirs="$(PkgGoogle_Api_CommonProtos)/content/protos"/>
+<!--    <Protobuf ProtoRoot="Protos" Exclude="Protos/google/"/>-->
+    <Protobuf ProtoRoot="Protos" Include="Protos/**/*.proto" GrpcServices="Server" AdditionalImportDirs="Protos;$(PkgGoogle_Api_CommonProtos)/content/protos"/>
   </ItemGroup>
 
   <ItemGroup>
