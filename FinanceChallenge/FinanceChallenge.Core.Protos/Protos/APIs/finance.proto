@@ -43,12 +43,15 @@ service FinanceService {
 }
 
 message RemoveUserCurrenciesRequest {
-  uint64 user_id = 1;
-  repeated Currency user_currencies = 2;
+  // Ulid string representation
+  string user_id = 1;
+  // Ulid array string representation
+  repeated string user_currency_ids = 2;
 }
 
 message GetUserRatesRequest {
-  uint64 user_id = 1;
+  // Ulid string representation
+  string user_id = 1;
 }
 
 message GetUserRatesReply {
@@ -56,7 +59,8 @@ message GetUserRatesReply {
 }
 
 message GetUserCurrencyRequest {
-  uint64 user_id = 1;
+  // Ulid string representation
+  string user_id = 1;
 }
 
 message GetUserCurrencyReply {
@@ -68,12 +72,15 @@ message Currencies {
 }
 
 message Currency {
-  uint64 id = 1;
+  // Ulid string representation
+  string id = 1;
   string name = 2;
   CustomTypes.DecimalValue rate = 3;
 }
 
 message AddFavoriteCurrencyRequest  {
-  uint64 user_id = 1;
-  repeated uint64 currency_ids = 2;
+  // Ulid string representation
+  string user_id = 1;
+  // Ulid array string representation
+  repeated string currency_ids = 2;
 }

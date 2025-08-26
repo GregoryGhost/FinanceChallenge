@@ -7,7 +7,7 @@ public class Currency
     [Key]
     public long Id { get; set; }
 
-    [Key] 
+    [Required] 
     public Ulid ExternalId { get; set; } = Ulid.NewUlid();
 
     [Required] 
