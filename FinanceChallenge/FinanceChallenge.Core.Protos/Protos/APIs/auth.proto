@@ -18,7 +18,7 @@ service AuthService {
       body: "*"
     };
   }
-  rpc Login (LoginRequest) returns (google.protobuf.Empty) {
+  rpc Login (LoginRequest) returns (LoginResponse) {
     option (google.api.http) = {
       post: "/v1/auth/login",
       body: "*"
@@ -27,6 +27,12 @@ service AuthService {
   rpc Logout (LogoutRequest) returns (google.protobuf.Empty) {
     option (google.api.http) = {
       post: "/v1/auth/logout",
+      body: "*"
+    };
+  }
+  rpc RefreshAccessToken (RefreshTokenRequest) returns (RefreshTokenResponse) {
+    option (google.api.http) = {
+      post: "/v1/auth/refresh",
       body: "*"
     };
   }
@@ -44,4 +50,20 @@ message LoginRequest {
 
 message LogoutRequest {
   string refresh_token = 1;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message RefreshTokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
 }

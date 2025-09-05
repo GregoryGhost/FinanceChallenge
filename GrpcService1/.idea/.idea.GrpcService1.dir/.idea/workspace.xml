@@ -7,16 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fb41404d-4525-4726-8791-019fcf80e837" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/Services/AuthService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/.idea/.idea.FinanceChallenge/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/.idea/.idea.FinanceChallenge/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/FinanceChallenge.Core.Protos.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/FinanceChallenge.Core.Protos.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/Protos/API/auth.proto" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/Protos/APIs/auth.proto" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/Protos/API/finance.proto" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/Protos/APIs/finance.proto" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/GrpcService1.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/GrpcService1.csproj" afterDir="false" />
-    </list>
+    <list default="true" id="fb41404d-4525-4726-8791-019fcf80e837" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -35,8 +26,8 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/81fbefe85edaa9b9bcb98544a4383964cce3c5c7dba2ebbf3e6692a6bbdbc8/GrpcEndpointRouteBuilderExtensions.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/995d97cc6cd35230e083680d61f4f0948126c68f1bd83f4a32b95de12aaac/GrpcJsonTranscodingServiceExtensions.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Program.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Services/GreeterService.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Program.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Services/GreeterService.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
@@ -131,7 +122,7 @@
       <workItem from="1755426619178" duration="10488000" />
       <workItem from="1755889795761" duration="5970000" />
       <workItem from="1755957894589" duration="4992000" />
-      <workItem from="1756085124687" duration="2937000" />
+      <workItem from="1756085124687" duration="5091000" />
     </task>
     <servers />
   </component>

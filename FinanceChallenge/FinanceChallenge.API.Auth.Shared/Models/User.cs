@@ -16,7 +16,4 @@ public class User
     
     [Required]
     public string PasswordHash { get; set; }
-    
-    [Required]
-    public string PasswordSalt { get; set; }
 }
