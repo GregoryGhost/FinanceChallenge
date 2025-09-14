@@ -14,6 +14,6 @@ builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 
 var app = builder.Build();
 
-app.MapGrpcService<UserService>();
+app.MapGrpcService<AuthenticationService>();
 
 app.Run();

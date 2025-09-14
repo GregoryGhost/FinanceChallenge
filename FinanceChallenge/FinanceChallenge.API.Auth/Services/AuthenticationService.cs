@@ -2,6 +2,7 @@
 
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 using FinanceChallenge.API.Auth.Shared;
@@ -18,13 +19,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
-public class UserService: AuthService.AuthServiceBase
+public class AuthenticationService: AuthService.AuthServiceBase
 {
     private readonly AppDbContext _dbContext;
     private readonly JwtSettings _jwtSettings;
     private readonly IPasswordHasher<User> _passwordHasher;
 
-    public UserService(AppDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher)
+    public AuthenticationService(AppDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher)
     {
         _dbContext = dbContext;
         _jwtSettings = jwtSettings;
@@ -187,5 +188,50 @@ public class UserService: AuthService.AuthServiceBase
         await _dbContext.SaveChangesAsync();
 
         return new Empty();
+    }
+
+    /// <inheritdoc />
+    public override async Task<JwkSet> GetJwks(Empty request, ServerCallContext context)
+    {
+        var appDirectory = AppContext.BaseDirectory;
+        var pemFilePath = Path.Combine(appDirectory, "certs", "aspnetapp.pem");
+        var pem = await File.ReadAllTextAsync(pemFilePath);
+
+        using var rsa = RSA.Create();
+        rsa.ImportFromPem(pem.ToCharArray());
+        var parameters = rsa.ExportParameters(false); //when it's false we will get only private key
+
+        var rsaModulus = Base64UrlEncode(parameters.Modulus ?? throw new InvalidOperationException());
+        var rsaExponent = Base64UrlEncode(parameters.Exponent ?? throw new InvalidOperationException());
+        var jwks = new[]
+        {
+            new Jwk
+            {
+                Kty = "RSA",
+                Kid = "my-key-id",
+                Use = "sig",
+                Alg = "RSA256",
+                N = rsaModulus,
+                E = rsaExponent,
+                Crv = null,
+                X = null,
+                Y = null,
+                K = null,
+                Extras = null
+            }
+        };
+
+        return new JwkSet
+        {
+            Keys = { jwks }
+        };
+    }
+    
+    private static string Base64UrlEncode(byte[] bytes)
+    {
+        return Convert.ToBase64String(bytes)
+                      .TrimEnd('=')
+                      .Replace('+', '-')
+                      .Replace('/', '_');
     }
 }
