@@ -7,7 +7,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fb41404d-4525-4726-8791-019fcf80e837" name="Changes" comment="" />
+    <list default="true" id="fb41404d-4525-4726-8791-019fcf80e837" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/FinanceChallenge.API.Auth.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/FinanceChallenge.API.Auth.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/CurrencySyncJob.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/CurrencySyncJob.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/FinanceChallenge.API.Finance.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/FinanceChallenge.API.Finance.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -42,19 +48,19 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Docker.Dockerfile.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "Docker",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Docker.Dockerfile.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Docker&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Docker.Dockerfile">
     <configuration name="GrpcService1" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="$PROJECT_DIR$/bin/Debug/net8.0/GrpcService1.exe" />
@@ -123,6 +129,8 @@
       <workItem from="1755889795761" duration="5970000" />
       <workItem from="1755957894589" duration="4992000" />
       <workItem from="1756085124687" duration="5091000" />
+      <workItem from="1757073358311" duration="71000" />
+      <workItem from="1757818959711" duration="711000" />
     </task>
     <servers />
   </component>
