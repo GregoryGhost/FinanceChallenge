@@ -36,6 +36,72 @@ service AuthService {
       body: "*"
     };
   }
+  // JWKS: GET /.well-known/jwks.json
+  rpc GetJwks(google.protobuf.Empty) returns (JwkSet) {
+    option (google.api.http) = {
+      get: "/.well-known/jwks.json"
+    };
+  }
+
+  // Get a JWK by kid: GET /.well-known/jwks/{kid}
+  rpc GetJwk(GetJwkRequest) returns (GetJwkResponse) {
+    option (google.api.http) = {
+      get: "/.well-known/jwks/{kid}"
+    };
+  }
+
+  // OpenID Connect Discovery: GET /.well-known/openid-configuration
+  rpc GetOpenIdConfiguration(google.protobuf.Empty) returns (OpenIdConfiguration) {
+    option (google.api.http) = {
+      get: "/.well-known/openid-configuration"
+    };
+  }
+}
+
+message Jwk {
+  string kty = 1;  // Key Type ("RSA", "EC", ...)
+  string kid = 2;  // Key ID
+  string use = 3;  // Key use ("sig" / "enc")
+  string alg = 4;  // Algorithm (e.g. "RS256")
+
+  // RSA-specific
+  string n = 5;
+  string e = 6;
+
+  // EC-specific
+  string crv = 7;
+  string x = 8;
+  string y = 9;
+
+  // Symmetric ("oct") key value
+  string k = 10;
+
+  // Some additional fields (x5c и т.д.)
+  string extras = 11;
+}
+
+message JwkSet {
+  repeated Jwk keys = 1;
+}
+
+message GetJwkRequest {
+  string kid = 1;
+}
+
+message GetJwkResponse {
+  Jwk key = 1;
+}
+
+message OpenIdConfiguration {
+  string issuer = 1;
+  string authorization_endpoint = 2;
+  string token_endpoint = 3;
+  string jwks_uri = 4;
+  string userinfo_endpoint = 5;
+
+  repeated string response_types_supported = 6;
+  repeated string subject_types_supported = 7;
+  repeated string id_token_signing_alg_values_supported = 8;
 }
 
 message RegisterUserRequest {

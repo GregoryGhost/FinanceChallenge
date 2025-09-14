@@ -8,11 +8,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fb41404d-4525-4726-8791-019fcf80e837" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/FinanceChallenge.API.Auth.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/FinanceChallenge.API.Auth.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Auth/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/CurrencySyncJob.cs" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/CurrencySyncJob.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/FinanceChallenge.API.Finance.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.API.Finance/FinanceChallenge.API.Finance.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.GrpcService1.dir/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/Protos/APIs/auth.proto" beforeDir="false" afterPath="$PROJECT_DIR$/../FinanceChallenge/FinanceChallenge.Core.Protos/Protos/APIs/auth.proto" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -130,7 +126,7 @@
       <workItem from="1755957894589" duration="4992000" />
       <workItem from="1756085124687" duration="5091000" />
       <workItem from="1757073358311" duration="71000" />
-      <workItem from="1757818959711" duration="711000" />
+      <workItem from="1757818959711" duration="1009000" />
     </task>
     <servers />
   </component>
