@@ -24,12 +24,13 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly AppDbContext _dbContext;
     private readonly JwtSettings _jwtSettings;
     private readonly IPasswordHasher<User> _passwordHasher;
-
-    public AuthenticationService(AppDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher)
+    private readonly JwkService _jwkService;
+    public AuthenticationService(AppDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher, JwkService jwkService)
     {
         _dbContext = dbContext;
         _jwtSettings = jwtSettings;
         _passwordHasher = passwordHasher;
+        _jwkService = jwkService;
     }
 
     /// <inheritdoc />
@@ -69,8 +70,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
             throw new RpcException(new Status(StatusCode.Unauthenticated, "Invalid username or password"));
         }
         
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var creds = await _jwkService.GetCredsAsync();
 
         var claims = new[]
         {
@@ -126,8 +126,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
         if (user == null)
             throw new RpcException(new Status(StatusCode.NotFound, "User not found"));
         
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
-        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var creds = await _jwkService.GetCredsAsync();
 
         var claims = new[]
         {
@@ -193,16 +192,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<JwkSet> GetJwks(Empty request, ServerCallContext context)
     {
-        var appDirectory = AppContext.BaseDirectory;
-        var pemFilePath = Path.Combine(appDirectory, "certs", "aspnetapp.pem");
-        var pem = await File.ReadAllTextAsync(pemFilePath);
-
-        using var rsa = RSA.Create();
-        rsa.ImportFromPem(pem.ToCharArray());
-        var parameters = rsa.ExportParameters(false); //when it's false we will get only private key
-
-        var rsaModulus = Base64UrlEncode(parameters.Modulus ?? throw new InvalidOperationException());
-        var rsaExponent = Base64UrlEncode(parameters.Exponent ?? throw new InvalidOperationException());
+        var jwkInfo = await _jwkService.GetJwkAsync();
         var jwks = new[]
         {
             new Jwk
@@ -211,8 +201,8 @@ public class AuthenticationService: AuthService.AuthServiceBase
                 Kid = "my-key-id",
                 Use = "sig",
                 Alg = "RSA256",
-                N = rsaModulus,
-                E = rsaExponent,
+                N = jwkInfo.Modulus,
+                E = jwkInfo.Exponent,
                 Crv = null,
                 X = null,
                 Y = null,
@@ -225,13 +215,5 @@ public class AuthenticationService: AuthService.AuthServiceBase
         {
             Keys = { jwks }
         };
-    }
-    
-    private static string Base64UrlEncode(byte[] bytes)
-    {
-        return Convert.ToBase64String(bytes)
-                      .TrimEnd('=')
-                      .Replace('+', '-')
-                      .Replace('/', '_');
     }
 }
