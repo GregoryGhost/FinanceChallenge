@@ -1,18 +1,78 @@
 ﻿services:
+  envoy:
+    image: envoyproxy/envoy:v1.35.0
+    container_name: envoy
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ./certs:/etc/envoy/certs
+    ports:
+      - "8081:8081"
+      - "8443:8443"
+    networks:
+      - app-network
+    depends_on:
+      - financechallenge.api.finance
+      - financechallenge.api.auth
+        
+  swagger-gen-from-proto:
+    image: swagger-gen-from-proto
+    build:
+      context: .
+      dockerfile: SwaggerGenFromProto/Dockerfile
+    volumes:
+      - ./Protos:/Protos
+      - ./gen:/gen
+    environment:
+      #enviroment SERVICE_ADDRESS is the api gateway address here
+      SERVICE_ADDRESS: "localhost:8081"
+      
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    ports:
+      - "8080:8080"
+    environment:
+      SWAGGER_JSON: /openapi/openapiv2/swagger.config.json
+    volumes:
+      - ./gen/openapiv2:/openapi/openapiv2
+    networks:
+      - app-network
+    depends_on:
+      swagger-gen-from-proto:
+        condition: service_completed_successfully
+  
   financechallenge.api.finance:
     image: financechallenge.api.finance
     build:
       context: .
       dockerfile: FinanceChallenge.API.Finance/Dockerfile
+    networks:
+      - app-network
+    depends_on:
+      financechallenge.databasemigrations:
+        condition: service_completed_successfully
 
   financechallenge.api.auth:
     image: financechallenge.api.auth
     build:
       context: .
       dockerfile: FinanceChallenge.API.Auth/Dockerfile
+    networks:
+      - app-network
+    depends_on:
+      financechallenge.databasemigrations:
+        condition: service_completed_successfully
 
   financechallenge.databasemigrations:
     image: financechallenge.databasemigrations
     build:
       context: .
       dockerfile: FinanceChallenge.DatabaseMigrations/Dockerfile
+    networks:
+      - app-network
+    depends_on:
+      swagger-ui:
+        condition: service_started
+      
+networks:
+  app-network:
+    driver: bridge
