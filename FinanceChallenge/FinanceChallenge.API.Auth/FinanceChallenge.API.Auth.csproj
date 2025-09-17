@@ -16,6 +16,7 @@
     <ItemGroup>
       <ProjectReference Include="..\FinanceChallenge.API.Auth.Data\FinanceChallenge.API.Auth.Data.csproj" />
       <ProjectReference Include="..\FinanceChallenge.Core.Protos\FinanceChallenge.Core.Protos.csproj" />
+      <ProjectReference Include="..\FinanceChallenge.Core\FinanceChallenge.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>

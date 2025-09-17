@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core.Protos", "FinanceChallenge.Core.Protos\FinanceChallenge.Core.Protos.csproj", "{713F4DE1-3712-4728-A74C-CC9128755149}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core", "FinanceChallenge.Core\FinanceChallenge.Core.csproj", "{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -47,5 +49,9 @@ Global
 		{713F4DE1-3712-4728-A74C-CC9128755149}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{713F4DE1-3712-4728-A74C-CC9128755149}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{713F4DE1-3712-4728-A74C-CC9128755149}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

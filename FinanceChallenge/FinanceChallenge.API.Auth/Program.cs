@@ -1,9 +1,9 @@
 using FinanceChallenge.API.Auth.Services;
 using FinanceChallenge.API.Auth.Data;
 using FinanceChallenge.API.Auth.Data.Models;
+using FinanceChallenge.Core;
 
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,14 +14,7 @@ builder.Services.AddSingleton<JwtSettings>(sp =>
     sp.GetRequiredService<IOptions<JwtSettings>>().Value);
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<JwkService>();
-
-var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING")
-                       ?? builder.Configuration.GetConnectionString("DefaultConnection");
-if (string.IsNullOrEmpty(connectionString))
-    throw new ApplicationException("You should provide connection string to database.");
-builder.Services.AddDbContext<AppDbContext>(
-    optionsBuilder => optionsBuilder.UseNpgsql(
-        connectionString));
+builder.AddDbContextWithEnvDbConnectionString<AppDbContext>();
 
 var app = builder.Build();
 
