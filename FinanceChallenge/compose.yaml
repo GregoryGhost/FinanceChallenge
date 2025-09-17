@@ -56,7 +56,7 @@
     ports:
       - "5432:5432"
     volumes:
-      - ./Configs/Database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./Configs/Database/Finance/init.sql:/docker-entrypoint-initdb.d/init.sql
       - "postgresql-data:/var/lib/postgresql/data"
     networks:
       - api-network
@@ -77,7 +77,7 @@
     ports:
       - "5432:5432"
     volumes:
-      - ./Configs/Database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./Configs/Database/Auth/init.sql:/docker-entrypoint-initdb.d/init.sql
       - "postgresql-data:/var/lib/postgresql/data"
     networks:
       - api-network
@@ -87,6 +87,8 @@
     build:
       context: .
       dockerfile: FinanceChallenge.API.Finance/Dockerfile
+    environment:
+      DB_CONNECTION_STRING: ${FINANCE_SERVICE_DB_CONNECTION_STRING}
     networks:
       - app-network
     depends_on:
@@ -98,6 +100,8 @@
     build:
       context: .
       dockerfile: FinanceChallenge.API.Auth/Dockerfile
+    environment:
+      DB_CONNECTION_STRING: ${AUTH_SERVICE_DB_CONNECTION_STRING}
     networks:
       - app-network
     depends_on:
