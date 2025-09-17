@@ -11,8 +11,10 @@
     networks:
       - app-network
     depends_on:
-      - financechallenge.api.finance
-      - financechallenge.api.auth
+      financechallenge.api.finance:
+        condition: service_healthy
+      financechallenge.api.auth:
+        condition: service_healthy
         
   swagger-gen-from-proto:
     image: swagger-gen-from-proto
@@ -39,6 +41,10 @@
     depends_on:
       swagger-gen-from-proto:
         condition: service_completed_successfully
+      financechallenge.api.finance:
+        condition: service_healthy
+      financechallenge.api.auth:
+        condition: service_healthy
         
   finance_db:
     image: postgres:${POSTGRES_TAG}
@@ -54,7 +60,7 @@
       POSTGRES_DB: ${POSTGRES_DB}
     user: postgres
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - ./Configs/Database/Finance/init.sql:/docker-entrypoint-initdb.d/init.sql
       - "postgresql-data:/var/lib/postgresql/data"
@@ -92,8 +98,23 @@
     networks:
       - app-network
     depends_on:
-      financechallenge.databasemigrations:
+      financechallenge.api.finance.migration-service:
         condition: service_completed_successfully
+      finance_db:
+        condition: service_healthy
+        
+  financechallenge.api.finance.migration-service:
+    image: financechallenge.api.finance.migration-service
+    build:
+      context: .
+      dockerfile: FinanceChallenge.API.Finance.MigrationService/Dockerfile
+    environment:
+      DB_CONNECTION_STRING: ${FINANCE_SERVICE_DB_CONNECTION_STRING}
+    networks:
+      - app-network
+    depends_on:
+      finance_db:
+        condition: service_healthy
 
   financechallenge.api.auth:
     image: financechallenge.api.auth
@@ -105,19 +126,23 @@
     networks:
       - app-network
     depends_on:
-      financechallenge.databasemigrations:
+      financechallenge.api.auth.migration-service:
         condition: service_completed_successfully
+      auth_db:
+        condition: service_healthy
 
-  financechallenge.databasemigrations:
-    image: financechallenge.databasemigrations
+  financechallenge.api.auth.migration-service:
+    image: financechallenge.api.auth.migration-service
     build:
       context: .
-      dockerfile: FinanceChallenge.DatabaseMigrations/Dockerfile
+      dockerfile: FinanceChallenge.API.Auth.MigrationService/Dockerfile
+    environment:
+      DB_CONNECTION_STRING: ${AUTH_SERVICE_DB_CONNECTION_STRING}
     networks:
       - app-network
     depends_on:
-      swagger-ui:
-        condition: service_started
+      auth_db:
+        condition: service_healthy
       
 networks:
   app-network:
