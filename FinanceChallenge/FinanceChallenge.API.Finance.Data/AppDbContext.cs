@@ -19,6 +19,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
           .HasConversion(
               v => v.ToString(),
               v => Ulid.Parse(v));
+        
+        modelBuilder.Entity<FavoriteUserCurrency>()
+                    .Property(e => e.UserId)
+                    .HasConversion(
+                        v => v.ToString(),
+                        v => Ulid.Parse(v));
     }
     
 }
