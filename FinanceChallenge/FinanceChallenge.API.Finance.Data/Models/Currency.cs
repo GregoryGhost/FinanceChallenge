@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance.Shared.Models;
+﻿namespace FinanceChallenge.API.Finance.Data.Models;
 
 using System.ComponentModel.DataAnnotations;
 

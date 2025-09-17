@@ -1,4 +1,4 @@
-using FinanceChallenge.API.Finance.Shared;
+using FinanceChallenge.API.Finance.Data;
 
 using Microsoft.EntityFrameworkCore;
 

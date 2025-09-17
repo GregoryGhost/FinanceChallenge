@@ -1,6 +1,6 @@
-﻿namespace FinanceChallenge.API.Auth.Shared;
+﻿namespace FinanceChallenge.API.Auth.Data;
 
-using FinanceChallenge.API.Auth.Shared.Models;
+using FinanceChallenge.API.Auth.Data.Models;
 
 using Microsoft.EntityFrameworkCore;
 

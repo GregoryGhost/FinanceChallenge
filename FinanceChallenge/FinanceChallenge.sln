@@ -11,9 +11,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.DatabaseMigrations", "FinanceChallenge.DatabaseMigrations\FinanceChallenge.DatabaseMigrations.csproj", "{3BA796F2-D705-451B-987F-23C49A2EF914}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Shared", "FinanceChallenge.API.Finance.Shared\FinanceChallenge.API.Finance.Shared.csproj", "{9057C171-2831-44FC-A203-217ACBE88440}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Data", "FinanceChallenge.API.Finance.Data\FinanceChallenge.API.Finance.Data.csproj", "{9057C171-2831-44FC-A203-217ACBE88440}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Shared", "FinanceChallenge.API.Auth.Shared\FinanceChallenge.API.Auth.Shared.csproj", "{C024DA49-9EE6-46E9-98CC-76469C990663}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Data", "FinanceChallenge.API.Auth.Data\FinanceChallenge.API.Auth.Data.csproj", "{C024DA49-9EE6-46E9-98CC-76469C990663}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core.Protos", "FinanceChallenge.Core.Protos\FinanceChallenge.Core.Protos.csproj", "{713F4DE1-3712-4728-A74C-CC9128755149}"
 EndProject

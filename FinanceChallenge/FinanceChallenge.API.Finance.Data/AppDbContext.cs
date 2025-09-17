@@ -1,6 +1,6 @@
-﻿namespace FinanceChallenge.API.Finance.Shared;
+﻿namespace FinanceChallenge.API.Finance.Data;
 
-using FinanceChallenge.API.Finance.Shared.Models;
+using FinanceChallenge.API.Finance.Data.Models;
 
 using Microsoft.EntityFrameworkCore;
 

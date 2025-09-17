@@ -4,8 +4,8 @@ using System.Globalization;
 using System.Xml.Serialization;
 
 using FinanceChallenge.API.Finance.DTOs;
-using FinanceChallenge.API.Finance.Shared;
-using FinanceChallenge.API.Finance.Shared.Models;
+using FinanceChallenge.API.Finance.Data;
+using FinanceChallenge.API.Finance.Data.Models;
 
 using TickerQ.Utilities.Base;
 

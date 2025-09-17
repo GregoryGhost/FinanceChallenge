@@ -5,11 +5,11 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 
-using FinanceChallenge.API.Auth.Shared;
+using FinanceChallenge.API.Auth.Data;
 
 using AuthService;
 
-using FinanceChallenge.API.Auth.Shared.Models;
+using FinanceChallenge.API.Auth.Data.Models;
 
 using Google.Protobuf.WellKnownTypes;
 
