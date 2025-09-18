@@ -1,6 +1,6 @@
 using FinanceChallenge.API.Auth.Services;
 using FinanceChallenge.API.Auth.Domain;
-using FinanceChallenge.API.Auth.Domain.Models;
+using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.Core;
 
 using Microsoft.AspNetCore.Identity;

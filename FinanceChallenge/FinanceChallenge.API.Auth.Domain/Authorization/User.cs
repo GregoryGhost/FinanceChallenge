@@ -1,21 +1,19 @@
-﻿namespace FinanceChallenge.API.Finance.Domain.Models;
+﻿namespace FinanceChallenge.API.Auth.Domain.Authorization;
 
 using System.ComponentModel.DataAnnotations;
 
-public class Currency
+public class User
 {
     [Key]
     public long Id { get; set; }
-
-    [Required] 
-    public Ulid ExternalId { get; set; } = Ulid.NewUlid();
-
-    [Required] 
-    public string ProviderId { get; set; } = null!;
     
     [Required]
-    [MaxLength(50)]
-    public string Name { get; set; }
+    public Ulid ExternalId { get; set; } = Ulid.NewUlid();
+    
     [Required]
-    public decimal Rate { get; set; }
+    [MaxLength(100)]
+    public string Name { get; set; }
+    
+    [Required]
+    public string PasswordHash { get; set; }
 }

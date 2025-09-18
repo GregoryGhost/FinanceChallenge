@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance.Domain.Models;
+﻿namespace FinanceChallenge.API.Finance.Domain.Currency;
 
 using System.ComponentModel.DataAnnotations;
 

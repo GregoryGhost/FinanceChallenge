@@ -9,7 +9,7 @@ using FinanceChallenge.API.Auth.Domain;
 
 using AuthService;
 
-using FinanceChallenge.API.Auth.Domain.Models;
+using FinanceChallenge.API.Auth.Domain.Authorization;
 
 using Google.Protobuf.WellKnownTypes;
 

@@ -1,6 +1,6 @@
-﻿namespace FinanceChallenge.API.Finance.Domain;
+﻿namespace FinanceChallenge.API.Finance.Infrastructure;
 
-using FinanceChallenge.API.Finance.Domain.Models;
+using FinanceChallenge.API.Finance.Domain.Currency;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -26,5 +26,4 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                         v => v.ToString(),
                         v => Ulid.Parse(v));
     }
-    
 }

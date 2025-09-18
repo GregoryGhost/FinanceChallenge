@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Auth.Domain.Models;
+﻿namespace FinanceChallenge.API.Auth.Domain.Authorization;
 
 using System.ComponentModel.DataAnnotations;
 

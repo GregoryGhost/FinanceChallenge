@@ -1,6 +1,6 @@
-﻿namespace FinanceChallenge.API.Auth.Domain;
+﻿namespace FinanceChallenge.API.Auth.Infrastructure;
 
-using FinanceChallenge.API.Auth.Domain.Models;
+using FinanceChallenge.API.Auth.Domain.Authorization;
 
 using Microsoft.EntityFrameworkCore;
 
