@@ -5,7 +5,7 @@ using System.Xml.Serialization;
 
 using FinanceChallenge.API.Finance.DTOs;
 using FinanceChallenge.API.Finance.Domain;
-using FinanceChallenge.API.Finance.Domain.Currency;
+using FinanceChallenge.API.Finance.Domain.Currencies;
 
 using TickerQ.Utilities.Base;
 

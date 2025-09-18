@@ -3,7 +3,7 @@
 using CustomTypes;
 
 using FinanceChallenge.API.Finance.Domain;
-using FinanceChallenge.API.Finance.Domain.Currency;
+using FinanceChallenge.API.Finance.Domain.Currencies;
 
 using FinanceService;
 
