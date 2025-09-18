@@ -1,4 +1,4 @@
-using FinanceChallenge.API.Finance.Data;
+using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.Core;
 
 using TickerQ.DependencyInjection;

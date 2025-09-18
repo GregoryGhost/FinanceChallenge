@@ -9,9 +9,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth", "FinanceChallenge.API.Auth\FinanceChallenge.API.Auth.csproj", "{50CD3A22-9097-42C0-968F-3EF4F58E0DA0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Data", "FinanceChallenge.API.Finance.Data\FinanceChallenge.API.Finance.Data.csproj", "{9057C171-2831-44FC-A203-217ACBE88440}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Domain", "FinanceChallenge.API.Finance.Domain\FinanceChallenge.API.Finance.Domain.csproj", "{9057C171-2831-44FC-A203-217ACBE88440}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Data", "FinanceChallenge.API.Auth.Data\FinanceChallenge.API.Auth.Data.csproj", "{C024DA49-9EE6-46E9-98CC-76469C990663}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Domain", "FinanceChallenge.API.Auth.Domain\FinanceChallenge.API.Auth.Domain.csproj", "{C024DA49-9EE6-46E9-98CC-76469C990663}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core.Protos", "FinanceChallenge.Core.Protos\FinanceChallenge.Core.Protos.csproj", "{713F4DE1-3712-4728-A74C-CC9128755149}"
 EndProject

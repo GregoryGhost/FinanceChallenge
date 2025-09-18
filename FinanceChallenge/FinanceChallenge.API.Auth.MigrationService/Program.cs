@@ -1,4 +1,4 @@
-using FinanceChallenge.API.Auth.Data;
+using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.MigrationService;
 using FinanceChallenge.Core;
 

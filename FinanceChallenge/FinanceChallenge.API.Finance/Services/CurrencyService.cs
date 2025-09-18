@@ -2,8 +2,8 @@
 
 using CustomTypes;
 
-using FinanceChallenge.API.Finance.Data;
-using FinanceChallenge.API.Finance.Data.Models;
+using FinanceChallenge.API.Finance.Domain;
+using FinanceChallenge.API.Finance.Domain.Models;
 
 using FinanceService;
 

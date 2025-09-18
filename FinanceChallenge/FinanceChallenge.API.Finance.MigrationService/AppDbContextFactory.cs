@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.MigrationService;
 
-using FinanceChallenge.API.Finance.Data;
+using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.Core;
 
 using Microsoft.EntityFrameworkCore;

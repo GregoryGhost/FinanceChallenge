@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Auth.MigrationService;
 
-using FinanceChallenge.API.Auth.Data;
+using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.Core;
 
 using Microsoft.EntityFrameworkCore;
