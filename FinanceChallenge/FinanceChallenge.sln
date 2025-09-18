@@ -31,6 +31,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Application", "FinanceChallenge.API.Finance.Application\FinanceChallenge.API.Finance.Application.csproj", "{2D0B0D45-C7C1-457C-83FB-C01CE6A1E56E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Infrastructure", "FinanceChallenge.API.Auth.Infrastructure\FinanceChallenge.API.Auth.Infrastructure.csproj", "{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Infrastructure", "FinanceChallenge.API.Finance.Infrastructure\FinanceChallenge.API.Finance.Infrastructure.csproj", "{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -77,6 +81,14 @@ Global
 		{2D0B0D45-C7C1-457C-83FB-C01CE6A1E56E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2D0B0D45-C7C1-457C-83FB-C01CE6A1E56E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2D0B0D45-C7C1-457C-83FB-C01CE6A1E56E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{713F4DE1-3712-4728-A74C-CC9128755149} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
@@ -89,5 +101,7 @@ Global
 		{AE9DC653-AC6C-4ED2-ADC7-57251252B73F} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
 		{674445BB-3808-447F-9536-BBF46E4CCBF9} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
 		{2D0B0D45-C7C1-457C-83FB-C01CE6A1E56E} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
+		{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
+		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 	EndGlobalSection
 EndGlobal
