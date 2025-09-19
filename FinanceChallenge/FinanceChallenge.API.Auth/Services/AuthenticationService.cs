@@ -9,6 +9,9 @@ using FinanceChallenge.API.Auth.Domain;
 
 using AuthService;
 
+using FinanceChallenge.API.Auth.Application.Abstractions.Data;
+using FinanceChallenge.API.Auth.Application.Authentication.Common;
+using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 
 using Google.Protobuf.WellKnownTypes;
@@ -21,11 +24,13 @@ using Microsoft.IdentityModel.Tokens;
 
 public class AuthenticationService: AuthService.AuthServiceBase
 {
-    private readonly AppDbContext _dbContext;
+    private readonly IApplicationDbContext _dbContext;
     private readonly JwtSettings _jwtSettings;
     private readonly IPasswordHasher<User> _passwordHasher;
     private readonly JwkService _jwkService;
-    public AuthenticationService(AppDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher, JwkService jwkService)
+    private readonly IGetJwksHandler _getJwksHandler;
+    private readonly Mapper _mapper;
+    public AuthenticationService(IApplicationDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher, JwkService jwkService)
     {
         _dbContext = dbContext;
         _jwtSettings = jwtSettings;
@@ -192,28 +197,10 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<JwkSet> GetJwks(Empty request, ServerCallContext context)
     {
-        var jwkInfo = await _jwkService.GetJwkAsync();
-        var jwks = new[]
-        {
-            new Jwk
-            {
-                Kty = "RSA",
-                Kid = "my-key-id",
-                Use = "sig",
-                Alg = "RSA256",
-                N = jwkInfo.Modulus,
-                E = jwkInfo.Exponent,
-                Crv = null,
-                X = null,
-                Y = null,
-                K = null,
-                Extras = null
-            }
-        };
-
-        return new JwkSet
-        {
-            Keys = { jwks }
-        };
+        var query = new GetJwksQuery();
+        var dto = await _getJwksHandler.HandleAsync(query, context.CancellationToken);
+        var response = _mapper.MapJwks(dto);
+        
+        return response;
     }
 }

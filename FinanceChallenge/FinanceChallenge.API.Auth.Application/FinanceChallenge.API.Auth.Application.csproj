@@ -6,4 +6,20 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\FinanceChallenge.API.Auth.Domain\FinanceChallenge.API.Auth.Domain.csproj" />
+      <ProjectReference Include="..\FinanceChallenge.Core\FinanceChallenge.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.20" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Authentication\LoginUser\" />
+      <Folder Include="Authentication\LogoutUser\" />
+      <Folder Include="Authentication\RefreshAccessToken\" />
+      <Folder Include="Authentication\RegisterUser\" />
+    </ItemGroup>
+
 </Project>

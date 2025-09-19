@@ -13,6 +13,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\FinanceChallenge.API.Finance.Application\FinanceChallenge.API.Finance.Application.csproj" />
       <ProjectReference Include="..\FinanceChallenge.API.Finance.Domain\FinanceChallenge.API.Finance.Domain.csproj" />
     </ItemGroup>
 

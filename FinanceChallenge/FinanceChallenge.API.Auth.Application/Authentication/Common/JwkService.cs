@@ -1,8 +1,6 @@
-﻿namespace FinanceChallenge.API.Auth.Services;
+﻿namespace FinanceChallenge.API.Auth.Application.Authentication.Common;
 
 using System.Security.Cryptography;
-
-using Microsoft.IdentityModel.Tokens;
 
 public class JwkService
 {

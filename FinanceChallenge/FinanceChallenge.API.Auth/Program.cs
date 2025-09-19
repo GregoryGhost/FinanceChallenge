@@ -1,3 +1,4 @@
+using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Services;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Domain.Authorization;

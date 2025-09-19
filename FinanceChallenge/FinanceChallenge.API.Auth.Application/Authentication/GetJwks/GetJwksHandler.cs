@@ -1,0 +1,26 @@
+﻿namespace FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
+
+using CSharpFunctionalExtensions;
+
+using FinanceChallenge.API.Auth.Application.Authentication.Common;
+using FinanceChallenge.Core.Abstractions.Messaging;
+
+public interface IGetJwksHandler : IQueryHandler<GetJwksQuery, GetJwksResponse>;
+
+internal sealed class GetJwksHandler(JwkService jwkService) : IGetJwksHandler
+{
+    public async Task<Result<GetJwksResponse>> HandleAsync(GetJwksQuery query, CancellationToken cancellationToken)
+    {
+        var jwkInfo = await jwkService.GetJwkAsync();
+
+        return new GetJwksResponse
+        {
+            KeyType = "RSA",
+            KeyId = "my-key-id",
+            KeyUse = "sig",
+            CryptAlgorithm = "RS256",
+            CryptModulus = jwkInfo.Modulus,
+            CryptExponent = jwkInfo.Exponent
+        };
+    }
+}
