@@ -3,6 +3,7 @@
 using AuthService;
 
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
+using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 
 public class Mapper
@@ -40,5 +41,15 @@ public class Mapper
             Name = request.Name,
             Password = request.Password,
         };
+    }
+
+    public LoginUserCommand MapLoginUserCommand(LoginRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public LoginResponse MapLoginTokens(LoginUserResponse dtoValue)
+    {
+        throw new NotImplementedException();
     }
 }

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 public interface IRegisterUserHandler : ICommandHandler<RegisterUserCommand, RegisterUserResponse>;
 
-internal class RegisterUserHandler: IRegisterUserHandler
+internal sealed class RegisterUserHandler: IRegisterUserHandler
 {
     private readonly IApplicationDbContext _dbContext;
     private readonly IPasswordHasher<User> _passwordHasher;

@@ -17,6 +17,7 @@ internal sealed class CustomResultsHandler : IGrpcCustomResultsHandler
             ErrorType.Problem => new RpcException(new Status(StatusCode.Unknown, error.Error.Message)),
             ErrorType.NotFound => new RpcException(new Status(StatusCode.NotFound, error.Error.Message)),
             ErrorType.Conflict => new RpcException(new Status(StatusCode.AlreadyExists, error.Error.Message)),
+            ErrorType.Unauthenticated => new RpcException(new Status(StatusCode.Unauthenticated, error.Error.Message)),
             ErrorType.Failure or _ => new RpcException(new Status(StatusCode.Internal, "Server failure"))
         };
     }

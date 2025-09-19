@@ -16,5 +16,7 @@ public class DomainError(string message, ErrorType errorType)
         new(message, ErrorType.Problem);
 
     public static DomainError Conflict(string message) =>
-        new(message, ErrorType.Conflict);
+        new(message, ErrorType.Conflict);    
+    public static DomainError Unauthenticated(string message) =>
+        new(message, ErrorType.Unauthenticated);
 }

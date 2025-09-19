@@ -14,6 +14,7 @@ using CSharpFunctionalExtensions;
 using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
+using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.Core.Infrastructure;
@@ -24,7 +25,6 @@ using Grpc.Core;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 
 public class AuthenticationService: AuthService.AuthServiceBase
 {
@@ -35,6 +35,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly IGetJwksHandler _getJwksHandler;
     private readonly Mapper _mapper;
     private readonly IRegisterUserHandler _registerUserHandler;
+    private readonly ILoginUserHandler _loginUserHandler;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
     private readonly GetJwksQuery _getJwksEmptyQuery;
@@ -62,52 +63,14 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<LoginResponse> Login(LoginRequest request, ServerCallContext context)
     {
-        var user = await _dbContext.Users.SingleOrDefaultAsync(u => u.Name == request.Name);
-        if (user == null)
-        {
-            throw new RpcException(new Status(StatusCode.Unauthenticated, "Invalid username or password"));
-        }
-        var isWrongPassword = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, request.Password) == PasswordVerificationResult.Failed;
-        if (isWrongPassword)
-        {
-            throw new RpcException(new Status(StatusCode.Unauthenticated, "Invalid username or password"));
-        }
-        
-        var creds = await _jwkService.GetCredsAsync();
+        var command = _mapper.MapLoginUserCommand(request);
+        var dto = await _loginUserHandler.HandleAsync(command, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
 
-        var claims = new[]
-        {
-            new Claim(JwtRegisteredClaimNames.Sub, user.Name),
-            new Claim("user_id", user.Id.ToString())
-        };
+        var response = _mapper.MapLoginTokens(dto.Value);
 
-        var token = new JwtSecurityToken(
-            issuer: _jwtSettings.Issuer,
-            audience: _jwtSettings.Audience,
-            claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenLifetimeMinutes),
-            signingCredentials: creds);
-
-        var accessToken = new JwtSecurityTokenHandler().WriteToken(token);
-
-        var refreshToken = Guid.NewGuid().ToString();
-
-        _dbContext.RefreshTokens.Add(new RefreshToken
-        {
-            Token = refreshToken,
-            UserId = user.Id,
-            ExpiresAt = DateTime.UtcNow.AddDays(7),
-            IsRevoked = false
-        });
-
-        await _dbContext.SaveChangesAsync();
-
-        return new LoginResponse
-        {
-            AccessToken = accessToken,
-            RefreshToken = refreshToken,
-            ExpiresIn = _jwtSettings.AccessTokenLifetimeMinutes * 60
-        };
+        return response;
     }
     
     /// <inheritdoc />
