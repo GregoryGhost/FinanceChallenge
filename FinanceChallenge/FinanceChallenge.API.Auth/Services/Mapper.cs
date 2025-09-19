@@ -3,6 +3,7 @@
 using AuthService;
 
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
+using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 
 public class Mapper
 {
@@ -29,6 +30,15 @@ public class Mapper
         return new JwkSet
         {
             Keys = { jwks }
+        };
+    }
+
+    public RegisterUserCommand MapRegisterUser(RegisterUserRequest request)
+    {
+        return new RegisterUserCommand
+        {
+            Name = request.Name,
+            Password = request.Password,
         };
     }
 }

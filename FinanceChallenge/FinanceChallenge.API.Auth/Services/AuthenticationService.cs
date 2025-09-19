@@ -14,6 +14,7 @@ using CSharpFunctionalExtensions;
 using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
+using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.Core.Infrastructure;
 
@@ -33,7 +34,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly JwkService _jwkService;
     private readonly IGetJwksHandler _getJwksHandler;
     private readonly Mapper _mapper;
-
+    private readonly IRegisterUserHandler _registerUserHandler;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
     private readonly GetJwksQuery _getJwksEmptyQuery;
@@ -50,23 +51,11 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<Empty> RegisterUser(RegisterUserRequest request, ServerCallContext context)
     {
-        var name = request.Name;
-        var password = request.Password;
-        if (await _dbContext.Users.AnyAsync(u => u.Name == name))
-        {
-            throw new InvalidOperationException("Пользователь с таким именем уже существует.");
-        }
+        var command = _mapper.MapRegisterUser(request);
+        var dto = await _registerUserHandler.HandleAsync(command, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
         
-        var user = new User
-        {
-            Name = name,
-            PasswordHash = string.Empty,
-        };
-        user.PasswordHash = _passwordHasher.HashPassword(user, request.Password);
-
-        _dbContext.Users.Add(user);
-        await _dbContext.SaveChangesAsync();
-
         return new Empty();
     }
 

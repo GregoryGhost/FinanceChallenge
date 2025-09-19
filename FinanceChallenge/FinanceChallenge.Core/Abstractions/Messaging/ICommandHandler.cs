@@ -19,5 +19,5 @@ public interface ICommandHandler<in TCommand, TResponse, TError>
 public interface ICommandHandler<in TCommand, TResponse>
     where TCommand : ICommand<TResponse>
 {
-    Task<Result<TResponse, IError<DomainError>>> HandleAsync(TCommand query, CancellationToken cancellationToken);
+    Task<Result<TResponse, IError<DomainError>>> HandleAsync(TCommand command, CancellationToken cancellationToken);
 }
