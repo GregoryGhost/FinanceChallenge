@@ -9,10 +9,13 @@ using FinanceChallenge.API.Auth.Domain;
 
 using AuthService;
 
+using CSharpFunctionalExtensions;
+
 using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Domain.Authorization;
+using FinanceChallenge.Core.Infrastructure;
 
 using Google.Protobuf.WellKnownTypes;
 
@@ -30,12 +33,18 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly JwkService _jwkService;
     private readonly IGetJwksHandler _getJwksHandler;
     private readonly Mapper _mapper;
+
+    private readonly IGrpcCustomResultsHandler _customResultsHandler;
+
+    private readonly GetJwksQuery _getJwksEmptyQuery;
+
     public AuthenticationService(IApplicationDbContext dbContext, JwtSettings jwtSettings, IPasswordHasher<User> passwordHasher, JwkService jwkService)
     {
         _dbContext = dbContext;
         _jwtSettings = jwtSettings;
         _passwordHasher = passwordHasher;
         _jwkService = jwkService;
+        _getJwksEmptyQuery = new GetJwksQuery();
     }
 
     /// <inheritdoc />
@@ -197,9 +206,11 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<JwkSet> GetJwks(Empty request, ServerCallContext context)
     {
-        var query = new GetJwksQuery();
-        var dto = await _getJwksHandler.HandleAsync(query, context.CancellationToken);
-        var response = _mapper.MapJwks(dto);
+        var dto = await _getJwksHandler.HandleAsync(_getJwksEmptyQuery, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
+
+        var response = _mapper.MapJwks(dto.Value);
         
         return response;
     }
