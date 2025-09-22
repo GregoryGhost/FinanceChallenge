@@ -14,7 +14,7 @@ internal sealed class CustomResultsHandler : IGrpcCustomResultsHandler
     {
         return error.Error.Type switch {
             ErrorType.Validation => new RpcException(new Status(StatusCode.InvalidArgument, error.Error.Message)),
-            ErrorType.Problem => new RpcException(new Status(StatusCode.Unknown, error.Error.Message)),
+            ErrorType.Problem => new RpcException(new Status(StatusCode.FailedPrecondition, error.Error.Message)),
             ErrorType.NotFound => new RpcException(new Status(StatusCode.NotFound, error.Error.Message)),
             ErrorType.Conflict => new RpcException(new Status(StatusCode.AlreadyExists, error.Error.Message)),
             ErrorType.Unauthenticated => new RpcException(new Status(StatusCode.Unauthenticated, error.Error.Message)),

@@ -19,4 +19,7 @@ public class DomainError(string message, ErrorType errorType)
         new(message, ErrorType.Conflict);    
     public static DomainError Unauthenticated(string message) =>
         new(message, ErrorType.Unauthenticated);
+    
+    public static DomainError Validation(string message) =>
+        new(message, ErrorType.Validation);
 }

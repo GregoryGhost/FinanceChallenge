@@ -15,6 +15,7 @@ using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
+using FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
 using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.Core.Infrastructure;
@@ -36,6 +37,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly Mapper _mapper;
     private readonly IRegisterUserHandler _registerUserHandler;
     private readonly ILoginUserHandler _loginUserHandler;
+    private readonly ILogoutUserHandler _logoutUserHandler;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
     private readonly GetJwksQuery _getJwksEmptyQuery;
@@ -132,25 +134,10 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<Empty> Logout(LogoutRequest request, ServerCallContext context)
     {
-        if (string.IsNullOrEmpty(request.RefreshToken))
-        {
-            throw new RpcException(new Status(StatusCode.InvalidArgument, "Refresh token is required"));
-        }
-
-        var token = _dbContext.RefreshTokens.FirstOrDefault(t => t.Token == request.RefreshToken);
-
-        if (token == null)
-        {
-            throw new RpcException(new Status(StatusCode.NotFound, "Refresh token not found"));
-        }
-
-        if (token.IsRevoked)
-        {
-            throw new RpcException(new Status(StatusCode.FailedPrecondition, "Token already revoked"));
-        }
-
-        token.IsRevoked = true;
-        await _dbContext.SaveChangesAsync();
+        var command = _mapper.MapLogoutUserCommand(request);
+        var dto = await _logoutUserHandler.HandleAsync(command, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
 
         return new Empty();
     }
