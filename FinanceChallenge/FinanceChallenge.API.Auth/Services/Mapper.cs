@@ -5,6 +5,7 @@ using AuthService;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 using FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
+using FinanceChallenge.API.Auth.Application.Authentication.RefreshAccessToken;
 using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 
 public class Mapper
@@ -55,6 +56,16 @@ public class Mapper
     }
 
     public LogoutUserCommand MapLogoutUserCommand(LogoutRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public RefreshAccessTokenCommand MapRefreshAccessCommand(RefreshTokenRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public RefreshTokenResponse MapRefreshAccessToken(RefreshAccessTokenResponse dtoValue)
     {
         throw new NotImplementedException();
     }

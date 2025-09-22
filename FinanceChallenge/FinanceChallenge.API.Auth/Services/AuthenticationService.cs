@@ -16,6 +16,7 @@ using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 using FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
+using FinanceChallenge.API.Auth.Application.Authentication.RefreshAccessToken;
 using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.Core.Infrastructure;
@@ -38,6 +39,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly IRegisterUserHandler _registerUserHandler;
     private readonly ILoginUserHandler _loginUserHandler;
     private readonly ILogoutUserHandler _logoutUserHandler;
+    private readonly IRefreshAccessTokenHandler _refreshAccessTokenHandler;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
     private readonly GetJwksQuery _getJwksEmptyQuery;
@@ -78,57 +80,14 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<RefreshTokenResponse> RefreshAccessToken(RefreshTokenRequest request, ServerCallContext context)
     {
-        if (string.IsNullOrEmpty(request.RefreshToken))
-            throw new RpcException(new Status(StatusCode.InvalidArgument, "Refresh token is required"));
+        var command = _mapper.MapRefreshAccessCommand(request);
+        var dto = await _refreshAccessTokenHandler.HandleAsync(command, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
 
-        var storedToken = await _dbContext.RefreshTokens
-            .FirstOrDefaultAsync(t => t.Token == request.RefreshToken);
+        var response = _mapper.MapRefreshAccessToken(dto.Value);
 
-        if (storedToken == null)
-            throw new RpcException(new Status(StatusCode.NotFound, "Refresh token not found"));
-
-        if (storedToken.IsRevoked || storedToken.ExpiresAt < DateTime.UtcNow)
-            throw new RpcException(new Status(StatusCode.Unauthenticated, "Refresh token is invalid or expired"));
-
-        var user = await _dbContext.Users.SingleOrDefaultAsync(u => u.Id == storedToken.UserId);
-        if (user == null)
-            throw new RpcException(new Status(StatusCode.NotFound, "User not found"));
-        
-        var creds = await _jwkService.GetCredsAsync();
-
-        var claims = new[]
-        {
-            new Claim(JwtRegisteredClaimNames.Sub, user.Name),
-            new Claim("user_id", user.Id.ToString())
-        };
-
-        var newJwt = new JwtSecurityToken(
-            issuer: _jwtSettings.Issuer,
-            audience: _jwtSettings.Audience,
-            claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenLifetimeMinutes),
-            signingCredentials: creds);
-
-        var newAccessToken = new JwtSecurityTokenHandler().WriteToken(newJwt);
-        
-        storedToken.IsRevoked = true;
-        var newRefreshToken = Guid.NewGuid().ToString();
-        _dbContext.RefreshTokens.Add(new RefreshToken
-        {
-            Token = newRefreshToken,
-            UserId = user.Id,
-            ExpiresAt = DateTime.UtcNow.AddDays(7),
-            IsRevoked = false
-        });
-
-        await _dbContext.SaveChangesAsync();
-
-        return new RefreshTokenResponse
-        {
-            AccessToken = newAccessToken,
-            RefreshToken = newRefreshToken,
-            ExpiresIn = _jwtSettings.AccessTokenLifetimeMinutes * 60
-        };
+        return response;
     }
 
     /// <inheritdoc />
