@@ -3,6 +3,7 @@
 using CustomTypes;
 
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
+using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.Core.Infrastructure;
@@ -23,6 +24,8 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     private readonly IAddFavoriteCurrencyForUserHandler _addFavoriteCurrencyForUserHandler;
     private readonly Mapper _mapper;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
+    private readonly GetCurrenciesQuery _getCurrenciesEmptyQuery;
+    private readonly IGetCurrenciesHandler _getCurrenciesHandler;
 
     public CurrencyService(AppDbContext context)
     {
@@ -41,17 +44,13 @@ public class CurrencyService : FinanceService.FinanceServiceBase
 
     public override async Task<Currencies> GetCurrencies(Empty request, ServerCallContext context)
     {
-        var currencies = await _context.Currencies
-                                       .Select(
-                                           c => new Currency
-                                           {
-                                               Id = c.ExternalId.ToString(),
-                                               Name = c.Name,
-                                               Rate = new DecimalValue {Units = (long) c.Rate}
-                                           })
-                                       .ToListAsync();
+        var dto = await _getCurrenciesHandler.HandleAsync(_context, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
 
-        return new Currencies {Currencies_ = {currencies}};
+        var response = _mapper.MapCurrencies(dto.Value);
+        
+        return new Currencies {Currencies_ = {response}};
     }
 
     public override async Task<GetUserCurrencyReply> GetUserCurrencies(GetUserCurrencyRequest request, ServerCallContext context)

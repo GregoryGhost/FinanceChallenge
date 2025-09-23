@@ -7,7 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Currencies\GetCurrencies\" />
       <Folder Include="Currencies\GetUserCurrencies\" />
       <Folder Include="Currencies\GetUserRates\" />
       <Folder Include="Currencies\RemoveUserCurrencies\" />
