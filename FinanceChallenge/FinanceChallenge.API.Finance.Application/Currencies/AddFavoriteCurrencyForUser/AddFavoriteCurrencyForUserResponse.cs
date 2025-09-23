@@ -1,0 +1,3 @@
+﻿namespace FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
+
+public record AddFavoriteCurrencyForUserResponse();

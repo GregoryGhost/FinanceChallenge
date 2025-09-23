@@ -2,8 +2,10 @@
 
 using CustomTypes;
 
+using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.API.Finance.Domain.Currencies;
+using FinanceChallenge.Core.Infrastructure;
 
 using FinanceService;
 
@@ -18,6 +20,9 @@ using Currency = FinanceService.Currency;
 public class CurrencyService : FinanceService.FinanceServiceBase
 {
     private readonly AppDbContext _context;
+    private readonly IAddFavoriteCurrencyForUserHandler _addFavoriteCurrencyForUserHandler;
+    private readonly Mapper _mapper;
+    private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
     public CurrencyService(AppDbContext context)
     {
@@ -26,18 +31,11 @@ public class CurrencyService : FinanceService.FinanceServiceBase
 
     public override async Task<Empty> AddFavoriteCurrencyForUser(AddFavoriteCurrencyRequest request, ServerCallContext context)
     {
-        var ids = request.CurrencyIds.Select(Ulid.Parse);
-        var newEntities = _context.Currencies.Where(c => ids.Contains(c.ExternalId))
-                                  .Select(
-                                      c => new FavoriteUserCurrency
-                                      {
-                                          UserId = Ulid.Parse(request.UserId),
-                                          CurrencyId = c.Id
-                                      });
-
-        await _context.FavoriteUserCurrencies.AddRangeAsync(newEntities);
-        await _context.SaveChangesAsync();
-
+        var command = _mapper.MapAddFavoriteCurrencyForUserCommand(request);
+        var dto = await _addFavoriteCurrencyForUserHandler.HandleAsync(command, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
+        
         return new Empty();
     }
 
