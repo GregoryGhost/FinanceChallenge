@@ -3,6 +3,7 @@
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
+using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
 
 using FinanceService;
 
@@ -24,6 +25,16 @@ internal sealed class Mapper
     }
 
     public GetUserCurrencyReply MapUserCurrencies(GetUserCurrenciesResponse dtoValue)
+    {
+        throw new NotImplementedException();
+    }
+
+    public GetUserRatesQuery MapGetUserRatesQuery(GetUserRatesRequest request)
+    {
+        throw new NotImplementedException();
+    }
+
+    public GetUserRatesReply MapUserRates(GetUserRatesResponse dtoValue)
     {
         throw new NotImplementedException();
     }
