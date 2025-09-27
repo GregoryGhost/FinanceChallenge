@@ -4,6 +4,7 @@ using CustomTypes;
 
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
+using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.Core.Infrastructure;
@@ -26,6 +27,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
     private readonly GetCurrenciesQuery _getCurrenciesEmptyQuery;
     private readonly IGetCurrenciesHandler _getCurrenciesHandler;
+    private readonly IGetUserCurrenciesHandler _getUserCurrenciesHandler;
 
     public CurrencyService(AppDbContext context)
     {
@@ -55,22 +57,14 @@ public class CurrencyService : FinanceService.FinanceServiceBase
 
     public override async Task<GetUserCurrencyReply> GetUserCurrencies(GetUserCurrencyRequest request, ServerCallContext context)
     {
-        var userId = Ulid.Parse(request.UserId);
-        var userCurrencies = await _context.FavoriteUserCurrencies
-                                           .Where(uc => uc.UserId == userId)
-                                           .Join(
-                                               _context.Currencies,
-                                               uc => uc.CurrencyId,
-                                               c => c.Id,
-                                               (uc, c) => new Currency
-                                               {
-                                                   Id = c.Id.ToString(),
-                                                   Name = c.Name,
-                                                   Rate = new DecimalValue {Units = (long) c.Rate}
-                                               })
-                                           .ToListAsync();
+        var query = _mapper.MapGetUserCurrenciesQuery(request);
+        var dto = await _getUserCurrenciesHandler.HandleAsync(query, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
 
-        return new GetUserCurrencyReply {UserCurrencies = {userCurrencies}};
+        var response = _mapper.MapUserCurrencies(dto.Value);
+
+        return response;
     }
 
     public override async Task<GetUserRatesReply> GetUserRates(GetUserRatesRequest request, ServerCallContext context)
