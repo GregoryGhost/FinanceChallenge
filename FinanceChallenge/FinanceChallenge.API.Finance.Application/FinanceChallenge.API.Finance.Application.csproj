@@ -7,10 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Currencies\RemoveUserCurrencies\" />
-    </ItemGroup>
-
-    <ItemGroup>
       <ProjectReference Include="..\FinanceChallenge.API.Finance.Domain\FinanceChallenge.API.Finance.Domain.csproj" />
       <ProjectReference Include="..\FinanceChallenge.Core\FinanceChallenge.Core.csproj" />
     </ItemGroup>

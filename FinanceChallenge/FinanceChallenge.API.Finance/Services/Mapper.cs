@@ -4,6 +4,7 @@ using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyFor
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
+using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
 
 using FinanceService;
 
@@ -36,6 +37,12 @@ internal sealed class Mapper
 
     public GetUserRatesReply MapUserRates(GetUserRatesResponse dtoValue)
     {
+        throw new NotImplementedException();
+    }
+
+    public RemoveUserCurrenciesCommand MapRemoveUserCurrenciesCommand(RemoveUserCurrenciesRequest request)
+    {
+        // var idsToRemove = request.UserCurrencyIds.Select(Ulid.Parse);
         throw new NotImplementedException();
     }
 }

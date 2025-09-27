@@ -6,6 +6,7 @@ using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyFor
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
+using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
 using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.Core.Infrastructure;
@@ -30,6 +31,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     private readonly IGetCurrenciesHandler _getCurrenciesHandler;
     private readonly IGetUserCurrenciesHandler _getUserCurrenciesHandler;
     private readonly IGetUserRatesHandler _getUserRatesHandler;
+    private readonly IRemoveUserCurrenciesHandler _removeUserCurrenciesHandler;
 
     public CurrencyService(AppDbContext context)
     {
@@ -83,16 +85,11 @@ public class CurrencyService : FinanceService.FinanceServiceBase
 
     public override async Task<Empty> RemoveUserCurrencies(RemoveUserCurrenciesRequest request, ServerCallContext context)
     {
-        var idsToRemove = request.UserCurrencyIds.Select(Ulid.Parse);
-        var currenciesToRemove = _context.Currencies.Where(c => idsToRemove.Contains(c.ExternalId)).Select(c => c.Id);
-        var userId = Ulid.Parse(request.UserId);
-        var records = await _context.FavoriteUserCurrencies
-                                    .Where(uc => uc.UserId == userId && currenciesToRemove.Contains(uc.CurrencyId))
-                                    .ToListAsync();
-
-        _context.FavoriteUserCurrencies.RemoveRange(records);
-        await _context.SaveChangesAsync();
-
+        var command = _mapper.MapRemoveUserCurrenciesCommand(request);
+        var dto = await _removeUserCurrenciesHandler.HandleAsync(command, context.CancellationToken);
+        if (dto.IsFailure)
+            throw _customResultsHandler.MatchProblem(dto.Error);
+        
         return new Empty();
     }
 }
