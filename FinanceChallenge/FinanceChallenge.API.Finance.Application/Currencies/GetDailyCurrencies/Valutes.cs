@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance.DTOs;
+﻿namespace FinanceChallenge.API.Finance.Application.Currencies.GetDailyCurrencies;
 
 using System.Xml.Serialization;
 
@@ -32,5 +32,3 @@ public class Valute
     [XmlElement("VunitRate")]
     public string VunitRate { get; set; }
 }
-
-public record CurrencyDto(string Id, string Name, decimal Rate);
