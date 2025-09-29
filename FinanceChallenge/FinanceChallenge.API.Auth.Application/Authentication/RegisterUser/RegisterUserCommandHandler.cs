@@ -10,14 +10,14 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-public interface IRegisterUserHandler : ICommandHandler<RegisterUserCommand, RegisterUserResponse>;
+public interface IRegisterUserCommandHandler : ICommandHandler<RegisterUserCommand, RegisterUserResponse>;
 
-internal sealed class RegisterUserHandler: IRegisterUserHandler
+internal sealed class RegisterUserCommandHandler: IRegisterUserCommandHandler
 {
     private readonly IApplicationDbContext _dbContext;
     private readonly IPasswordHasher<User> _passwordHasher;
 
-    public RegisterUserHandler(IApplicationDbContext dbContext, IPasswordHasher<User> passwordHasher)
+    public RegisterUserCommandHandler(IApplicationDbContext dbContext, IPasswordHasher<User> passwordHasher)
     {
         _dbContext = dbContext;
         _passwordHasher = passwordHasher;

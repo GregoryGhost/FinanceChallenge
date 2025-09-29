@@ -15,9 +15,9 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-public interface ILoginUserHandler: ICommandHandler<LoginUserCommand, LoginUserResponse>;
+public interface ILoginUserCommandHandler: ICommandHandler<LoginUserCommand, LoginUserResponse>;
 
-internal sealed class LoginUserHandler: ILoginUserHandler
+internal sealed class LoginUserCommandHandler: ILoginUserCommandHandler
 {
     private readonly IApplicationDbContext _dbContext;
     private readonly IPasswordHasher<User> _passwordHasher;
@@ -25,7 +25,7 @@ internal sealed class LoginUserHandler: ILoginUserHandler
     private readonly JwkService _jwkService;
     private readonly JwtSettings _jwtSettings;
 
-    public LoginUserHandler(IApplicationDbContext dbContext, IPasswordHasher<User> passwordHasher, JwkService jwkService, JwtSettings jwtSettings)
+    public LoginUserCommandHandler(IApplicationDbContext dbContext, IPasswordHasher<User> passwordHasher, JwkService jwkService, JwtSettings jwtSettings)
     {
         _dbContext = dbContext;
         _passwordHasher = passwordHasher;

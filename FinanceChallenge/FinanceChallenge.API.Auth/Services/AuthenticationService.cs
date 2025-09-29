@@ -34,11 +34,11 @@ public class AuthenticationService: AuthService.AuthServiceBase
     private readonly JwtSettings _jwtSettings;
     private readonly IPasswordHasher<User> _passwordHasher;
     private readonly JwkService _jwkService;
-    private readonly IGetJwksHandler _getJwksHandler;
+    private readonly IGetJwksQueryHandler _getJwksQueryHandler;
     private readonly Mapper _mapper;
-    private readonly IRegisterUserHandler _registerUserHandler;
-    private readonly ILoginUserHandler _loginUserHandler;
-    private readonly ILogoutUserHandler _logoutUserHandler;
+    private readonly IRegisterUserCommandHandler _registerUserCommandHandler;
+    private readonly ILoginUserCommandHandler _loginUserCommandHandler;
+    private readonly ILogoutUserCommandHandler _logoutUserCommandHandler;
     private readonly IRefreshAccessTokenHandler _refreshAccessTokenHandler;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
@@ -57,7 +57,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     public override async Task<Empty> RegisterUser(RegisterUserRequest request, ServerCallContext context)
     {
         var command = _mapper.MapRegisterUser(request);
-        var dto = await _registerUserHandler.HandleAsync(command, context.CancellationToken);
+        var dto = await _registerUserCommandHandler.HandleAsync(command, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
         
@@ -68,7 +68,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     public override async Task<LoginResponse> Login(LoginRequest request, ServerCallContext context)
     {
         var command = _mapper.MapLoginUserCommand(request);
-        var dto = await _loginUserHandler.HandleAsync(command, context.CancellationToken);
+        var dto = await _loginUserCommandHandler.HandleAsync(command, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 
@@ -94,7 +94,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     public override async Task<Empty> Logout(LogoutRequest request, ServerCallContext context)
     {
         var command = _mapper.MapLogoutUserCommand(request);
-        var dto = await _logoutUserHandler.HandleAsync(command, context.CancellationToken);
+        var dto = await _logoutUserCommandHandler.HandleAsync(command, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 
@@ -104,7 +104,7 @@ public class AuthenticationService: AuthService.AuthServiceBase
     /// <inheritdoc />
     public override async Task<JwkSet> GetJwks(Empty request, ServerCallContext context)
     {
-        var dto = await _getJwksHandler.HandleAsync(_getJwksEmptyQuery, context.CancellationToken);
+        var dto = await _getJwksQueryHandler.HandleAsync(_getJwksEmptyQuery, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 

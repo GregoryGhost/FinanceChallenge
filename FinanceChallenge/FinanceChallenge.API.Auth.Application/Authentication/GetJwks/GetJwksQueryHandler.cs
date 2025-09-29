@@ -5,9 +5,9 @@ using CSharpFunctionalExtensions;
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
-public interface IGetJwksHandler : IQueryHandler<GetJwksQuery, GetJwksResponse>;
+public interface IGetJwksQueryHandler : IQueryHandler<GetJwksQuery, GetJwksResponse>;
 
-internal sealed class GetJwksHandler(JwkService jwkService) : IGetJwksHandler
+internal sealed class GetJwksQueryHandler(JwkService jwkService) : IGetJwksQueryHandler
 {
     public async Task<Result<GetJwksResponse>> HandleAsync(GetJwksQuery query, CancellationToken cancellationToken)
     {

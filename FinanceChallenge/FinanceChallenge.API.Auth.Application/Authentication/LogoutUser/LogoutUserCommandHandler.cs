@@ -6,13 +6,13 @@ using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 using FinanceChallenge.Core.Abstractions.Infrastructure;
 
-public interface ILogoutUserHandler: ICommandHandler<LogoutUserCommand, LogoutUserResponse>;
+public interface ILogoutUserCommandHandler: ICommandHandler<LogoutUserCommand, LogoutUserResponse>;
 
-internal class LogoutUserHandler: ILogoutUserHandler
+internal class LogoutUserCommandHandler: ILogoutUserCommandHandler
 {
     private readonly IApplicationDbContext _dbContext;
 
-    public LogoutUserHandler(IApplicationDbContext dbContext)
+    public LogoutUserCommandHandler(IApplicationDbContext dbContext)
     {
         _dbContext = dbContext;
     }
