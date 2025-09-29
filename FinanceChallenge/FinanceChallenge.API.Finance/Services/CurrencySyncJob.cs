@@ -2,43 +2,42 @@
 
 using FinanceChallenge.API.Finance.Application.Currencies.GetDailyCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.SyncCurrencies;
-using FinanceChallenge.Core.Infrastructure;
 
 using TickerQ.Utilities.Base;
 
 public class CurrencySyncJob
 {
-    private readonly IGrpcCustomResultsHandler _customResultsHandler;
+    private readonly GetDailyCurrenciesQuery _getDailyCurrenciesEmptyQuery;
 
     private readonly IGetDailyCurrenciesQueryHandler _getDailyCurrenciesQueryHandler;
 
     private readonly ISyncCurrenciesCommandHandler _syncCurrenciesCommandHandler;
 
     public CurrencySyncJob(IGetDailyCurrenciesQueryHandler getDailyCurrenciesQueryHandler,
-        ISyncCurrenciesCommandHandler syncCurrenciesCommandHandler,
-        IGrpcCustomResultsHandler customResultsHandler)
+        ISyncCurrenciesCommandHandler syncCurrenciesCommandHandler)
     {
         _getDailyCurrenciesQueryHandler = getDailyCurrenciesQueryHandler;
         _syncCurrenciesCommandHandler = syncCurrenciesCommandHandler;
-        _customResultsHandler = customResultsHandler;
+        _getDailyCurrenciesEmptyQuery = new GetDailyCurrenciesQuery();
     }
 
     /// <summary>
     ///     Run a synchronization CRON task for getting some relevant currencies every hour.
     /// </summary>
     [TickerFunction("CurrencySyncJob", "0 * * * *")]
-    public async Task RunSynchronizationAsync()
+    public async Task RunSynchronizationAsync(CancellationToken cancellationToken)
     {
-        var empty = new GetDailyCurrenciesQuery();
-        var dtos = await _getDailyCurrenciesQueryHandler.HandleAsync(empty, CancellationToken.None);
+        var dailyCurrenciesResult = await _getDailyCurrenciesQueryHandler.HandleAsync(
+            _getDailyCurrenciesEmptyQuery,
+            cancellationToken);
 
-        if (dtos.IsFailure)
-            throw _customResultsHandler.MatchProblem(dtos.Error);
-
-        var syncingCurrencies = new SyncCurrenciesCommand
+        if (dailyCurrenciesResult.IsSuccess)
         {
-            Currencies = dtos.Value.Currencies
-        };
-        await _syncCurrenciesCommandHandler.HandleAsync(syncingCurrencies, CancellationToken.None);
+            var syncingCurrencies = new SyncCurrenciesCommand
+            {
+                Currencies = dailyCurrenciesResult.Value.Currencies
+            };
+            await _syncCurrenciesCommandHandler.HandleAsync(syncingCurrencies, cancellationToken);
+        }
     }
 }
