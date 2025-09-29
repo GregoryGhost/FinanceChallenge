@@ -1,17 +1,17 @@
-using FinanceChallenge.API.Finance.Domain;
-using FinanceChallenge.Core;
+using FinanceChallenge.API.Finance;
+using FinanceChallenge.API.Finance.Application;
+using FinanceChallenge.API.Finance.Infrastructure;
 
 using TickerQ.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddTickerQ();
-
-builder.AddDbContextWithEnvDbConnectionString<AppDbContext>();
+builder.Services
+       .AddApplication()
+       .AddPresentation()
+       .AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
 app.UseTickerQ();
-
-app.MapGet("/", () => "Hello World!");
 
 app.Run();
