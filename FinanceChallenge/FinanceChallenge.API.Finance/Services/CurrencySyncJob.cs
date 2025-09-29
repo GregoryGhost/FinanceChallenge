@@ -1,7 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Services;
 
 using FinanceChallenge.API.Finance.Application.Currencies.GetDailyCurrencies;
-using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.SyncCurrencies;
 using FinanceChallenge.Core.Infrastructure;
 
@@ -15,7 +14,8 @@ public class CurrencySyncJob
 
     private readonly ISyncCurrenciesCommandHandler _syncCurrenciesCommandHandler;
 
-    public CurrencySyncJob(IGetDailyCurrenciesQueryHandler getDailyCurrenciesQueryHandler, ISyncCurrenciesCommandHandler syncCurrenciesCommandHandler,
+    public CurrencySyncJob(IGetDailyCurrenciesQueryHandler getDailyCurrenciesQueryHandler,
+        ISyncCurrenciesCommandHandler syncCurrenciesCommandHandler,
         IGrpcCustomResultsHandler customResultsHandler)
     {
         _getDailyCurrenciesQueryHandler = getDailyCurrenciesQueryHandler;
@@ -29,7 +29,7 @@ public class CurrencySyncJob
     [TickerFunction("CurrencySyncJob", "0 * * * *")]
     public async Task RunSynchronizationAsync()
     {
-        var empty = new GetUserCurrenciesQuery();
+        var empty = new GetDailyCurrenciesQuery();
         var dtos = await _getDailyCurrenciesQueryHandler.HandleAsync(empty, CancellationToken.None);
 
         if (dtos.IsFailure)

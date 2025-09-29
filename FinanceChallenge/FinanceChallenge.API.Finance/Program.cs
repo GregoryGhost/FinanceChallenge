@@ -1,6 +1,7 @@
 using FinanceChallenge.API.Finance;
 using FinanceChallenge.API.Finance.Application;
 using FinanceChallenge.API.Finance.Infrastructure;
+using FinanceChallenge.API.Finance.Services;
 
 using TickerQ.DependencyInjection;
 
@@ -13,5 +14,6 @@ builder.Services
 var app = builder.Build();
 
 app.UseTickerQ();
+app.MapGrpcService<CurrencyService>();
 
 app.Run();

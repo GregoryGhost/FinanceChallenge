@@ -1,14 +1,10 @@
 ﻿namespace FinanceChallenge.API.Finance.Services;
 
-using CustomTypes;
-
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
 using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
-using FinanceChallenge.API.Finance.Domain;
-using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.Core.Infrastructure;
 
 using FinanceService;
@@ -17,25 +13,37 @@ using Google.Protobuf.WellKnownTypes;
 
 using Grpc.Core;
 
-using Microsoft.EntityFrameworkCore;
-
-using Currency = FinanceService.Currency;
-
 public class CurrencyService : FinanceService.FinanceServiceBase
 {
-    private readonly AppDbContext _context;
     private readonly IAddFavoriteCurrencyForUserHandler _addFavoriteCurrencyForUserHandler;
-    private readonly Mapper _mapper;
+
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
+
     private readonly GetCurrenciesQuery _getCurrenciesEmptyQuery;
+
     private readonly IGetCurrenciesQueryHandler _getCurrenciesQueryHandler;
+
     private readonly IGetUserCurrenciesQueryHandler _getUserCurrenciesQueryHandler;
+
     private readonly IGetUserRatesQueryHandler _getUserRatesQueryHandler;
+
+    private readonly Mapper _mapper;
+
     private readonly IRemoveUserCurrenciesCommandHandler _removeUserCurrenciesCommandHandler;
 
-    public CurrencyService(AppDbContext context)
+    public CurrencyService(IAddFavoriteCurrencyForUserHandler addFavoriteCurrencyForUserHandler, Mapper mapper,
+        IGrpcCustomResultsHandler customResultsHandler, IGetCurrenciesQueryHandler getCurrenciesQueryHandler,
+        IGetUserCurrenciesQueryHandler getUserCurrenciesQueryHandler, IGetUserRatesQueryHandler getUserRatesQueryHandler,
+        IRemoveUserCurrenciesCommandHandler removeUserCurrenciesCommandHandler)
     {
-        _context = context;
+        _addFavoriteCurrencyForUserHandler = addFavoriteCurrencyForUserHandler;
+        _mapper = mapper;
+        _customResultsHandler = customResultsHandler;
+        _getCurrenciesQueryHandler = getCurrenciesQueryHandler;
+        _getUserCurrenciesQueryHandler = getUserCurrenciesQueryHandler;
+        _getUserRatesQueryHandler = getUserRatesQueryHandler;
+        _removeUserCurrenciesCommandHandler = removeUserCurrenciesCommandHandler;
+        _getCurrenciesEmptyQuery = new GetCurrenciesQuery();
     }
 
     public override async Task<Empty> AddFavoriteCurrencyForUser(AddFavoriteCurrencyRequest request, ServerCallContext context)
@@ -44,18 +52,18 @@ public class CurrencyService : FinanceService.FinanceServiceBase
         var dto = await _addFavoriteCurrencyForUserHandler.HandleAsync(command, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
-        
+
         return new Empty();
     }
 
     public override async Task<Currencies> GetCurrencies(Empty request, ServerCallContext context)
     {
-        var dto = await _getCurrenciesQueryHandler.HandleAsync(_context, context.CancellationToken);
+        var dto = await _getCurrenciesQueryHandler.HandleAsync(_getCurrenciesEmptyQuery, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 
         var response = _mapper.MapCurrencies(dto.Value);
-        
+
         return new Currencies {Currencies_ = {response}};
     }
 
@@ -89,7 +97,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
         var dto = await _removeUserCurrenciesCommandHandler.HandleAsync(command, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
-        
+
         return new Empty();
     }
 }

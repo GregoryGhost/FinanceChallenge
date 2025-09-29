@@ -8,7 +8,7 @@ using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
 
 using FinanceService;
 
-internal sealed class Mapper
+public sealed class Mapper
 {
     public AddFavoriteCurrencyForUserCommand MapAddFavoriteCurrencyForUserCommand(AddFavoriteCurrencyRequest request)
     {
