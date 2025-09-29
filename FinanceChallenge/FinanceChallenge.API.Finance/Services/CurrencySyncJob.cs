@@ -11,15 +11,15 @@ public class CurrencySyncJob
 {
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
-    private readonly IGetDailyCurrenciesHandler _getDailyCurrenciesHandler;
+    private readonly IGetDailyCurrenciesQueryHandler _getDailyCurrenciesQueryHandler;
 
-    private readonly ISyncCurrenciesHandler _syncCurrenciesHandler;
+    private readonly ISyncCurrenciesCommandHandler _syncCurrenciesCommandHandler;
 
-    public CurrencySyncJob(IGetDailyCurrenciesHandler getDailyCurrenciesHandler, ISyncCurrenciesHandler syncCurrenciesHandler,
+    public CurrencySyncJob(IGetDailyCurrenciesQueryHandler getDailyCurrenciesQueryHandler, ISyncCurrenciesCommandHandler syncCurrenciesCommandHandler,
         IGrpcCustomResultsHandler customResultsHandler)
     {
-        _getDailyCurrenciesHandler = getDailyCurrenciesHandler;
-        _syncCurrenciesHandler = syncCurrenciesHandler;
+        _getDailyCurrenciesQueryHandler = getDailyCurrenciesQueryHandler;
+        _syncCurrenciesCommandHandler = syncCurrenciesCommandHandler;
         _customResultsHandler = customResultsHandler;
     }
 
@@ -30,7 +30,7 @@ public class CurrencySyncJob
     public async Task RunSynchronizationAsync()
     {
         var empty = new GetUserCurrenciesQuery();
-        var dtos = await _getDailyCurrenciesHandler.HandleAsync(empty, CancellationToken.None);
+        var dtos = await _getDailyCurrenciesQueryHandler.HandleAsync(empty, CancellationToken.None);
 
         if (dtos.IsFailure)
             throw _customResultsHandler.MatchProblem(dtos.Error);
@@ -39,6 +39,6 @@ public class CurrencySyncJob
         {
             Currencies = dtos.Value.Currencies
         };
-        await _syncCurrenciesHandler.HandleAsync(syncingCurrencies, CancellationToken.None);
+        await _syncCurrenciesCommandHandler.HandleAsync(syncingCurrencies, CancellationToken.None);
     }
 }

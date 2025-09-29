@@ -8,13 +8,13 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 
 using Microsoft.EntityFrameworkCore;
 
-public interface IGetUserCurrenciesHandler : IQueryHandler<GetUserCurrenciesQuery, GetUserCurrenciesResponse>;
+public interface IGetUserCurrenciesQueryHandler : IQueryHandler<GetUserCurrenciesQuery, GetUserCurrenciesResponse>;
 
-internal class GetUserCurrenciesHandler : IGetUserCurrenciesHandler
+internal class GetUserCurrenciesQueryHandler : IGetUserCurrenciesQueryHandler
 {
     private readonly IApplicationDbContext _dbContext;
 
-    public GetUserCurrenciesHandler(IApplicationDbContext dbContext)
+    public GetUserCurrenciesQueryHandler(IApplicationDbContext dbContext)
     {
         _dbContext = dbContext;
     }

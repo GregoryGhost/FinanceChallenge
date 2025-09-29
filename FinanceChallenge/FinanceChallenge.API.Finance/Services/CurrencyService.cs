@@ -28,10 +28,10 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     private readonly Mapper _mapper;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
     private readonly GetCurrenciesQuery _getCurrenciesEmptyQuery;
-    private readonly IGetCurrenciesHandler _getCurrenciesHandler;
-    private readonly IGetUserCurrenciesHandler _getUserCurrenciesHandler;
-    private readonly IGetUserRatesHandler _getUserRatesHandler;
-    private readonly IRemoveUserCurrenciesHandler _removeUserCurrenciesHandler;
+    private readonly IGetCurrenciesQueryHandler _getCurrenciesQueryHandler;
+    private readonly IGetUserCurrenciesQueryHandler _getUserCurrenciesQueryHandler;
+    private readonly IGetUserRatesQueryHandler _getUserRatesQueryHandler;
+    private readonly IRemoveUserCurrenciesCommandHandler _removeUserCurrenciesCommandHandler;
 
     public CurrencyService(AppDbContext context)
     {
@@ -50,7 +50,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
 
     public override async Task<Currencies> GetCurrencies(Empty request, ServerCallContext context)
     {
-        var dto = await _getCurrenciesHandler.HandleAsync(_context, context.CancellationToken);
+        var dto = await _getCurrenciesQueryHandler.HandleAsync(_context, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 
@@ -62,7 +62,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     public override async Task<GetUserCurrencyReply> GetUserCurrencies(GetUserCurrencyRequest request, ServerCallContext context)
     {
         var query = _mapper.MapGetUserCurrenciesQuery(request);
-        var dto = await _getUserCurrenciesHandler.HandleAsync(query, context.CancellationToken);
+        var dto = await _getUserCurrenciesQueryHandler.HandleAsync(query, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 
@@ -74,7 +74,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     public override async Task<GetUserRatesReply> GetUserRates(GetUserRatesRequest request, ServerCallContext context)
     {
         var query = _mapper.MapGetUserRatesQuery(request);
-        var dto = await _getUserRatesHandler.HandleAsync(query, context.CancellationToken);
+        var dto = await _getUserRatesQueryHandler.HandleAsync(query, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
 
@@ -86,7 +86,7 @@ public class CurrencyService : FinanceService.FinanceServiceBase
     public override async Task<Empty> RemoveUserCurrencies(RemoveUserCurrenciesRequest request, ServerCallContext context)
     {
         var command = _mapper.MapRemoveUserCurrenciesCommand(request);
-        var dto = await _removeUserCurrenciesHandler.HandleAsync(command, context.CancellationToken);
+        var dto = await _removeUserCurrenciesCommandHandler.HandleAsync(command, context.CancellationToken);
         if (dto.IsFailure)
             throw _customResultsHandler.MatchProblem(dto.Error);
         

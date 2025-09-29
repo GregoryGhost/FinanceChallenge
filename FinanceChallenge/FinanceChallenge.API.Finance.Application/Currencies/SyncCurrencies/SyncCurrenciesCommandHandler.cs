@@ -8,13 +8,13 @@ using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 using Microsoft.EntityFrameworkCore;
 
-public interface ISyncCurrenciesHandler : ICommandHandler<SyncCurrenciesCommand>;
+public interface ISyncCurrenciesCommandHandler : ICommandHandler<SyncCurrenciesCommand>;
 
-internal class SyncCurrenciesHandler: ISyncCurrenciesHandler
+internal class SyncCurrenciesCommandHandler: ISyncCurrenciesCommandHandler
 {
     private readonly IApplicationDbContext _dbContext;
 
-    public SyncCurrenciesHandler(IApplicationDbContext dbContext)
+    public SyncCurrenciesCommandHandler(IApplicationDbContext dbContext)
     {
         _dbContext = dbContext;
     }

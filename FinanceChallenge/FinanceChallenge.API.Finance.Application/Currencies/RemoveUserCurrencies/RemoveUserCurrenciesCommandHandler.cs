@@ -8,13 +8,13 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 
 using Microsoft.EntityFrameworkCore;
 
-public interface IRemoveUserCurrenciesHandler : ICommandHandler<RemoveUserCurrenciesCommand, RemoveUserCurrenciesResponse>;
+public interface IRemoveUserCurrenciesCommandHandler : ICommandHandler<RemoveUserCurrenciesCommand, RemoveUserCurrenciesResponse>;
 
-internal sealed class RemoveUserCurrenciesHandler: IRemoveUserCurrenciesHandler
+internal sealed class RemoveUserCurrenciesCommandHandler: IRemoveUserCurrenciesCommandHandler
 {
     private readonly IApplicationDbContext _dbContext;
 
-    public RemoveUserCurrenciesHandler(IApplicationDbContext dbContext)
+    public RemoveUserCurrenciesCommandHandler(IApplicationDbContext dbContext)
     {
         _dbContext = dbContext;
     }

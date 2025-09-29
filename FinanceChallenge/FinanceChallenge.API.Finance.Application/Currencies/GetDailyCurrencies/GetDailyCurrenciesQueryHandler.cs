@@ -9,13 +9,13 @@ using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 using FinanceChallenge.Core.Abstractions.Infrastructure;
 
-public interface IGetDailyCurrenciesHandler : IQueryHandler<GetDailyCurrenciesQuery, GetDailyCurrenciesResponse>;
+public interface IGetDailyCurrenciesQueryHandler : IQueryHandler<GetDailyCurrenciesQuery, GetDailyCurrenciesResponse>;
 
-internal class GetDailyCurrenciesHandler: IGetDailyCurrenciesHandler
+internal class GetDailyCurrenciesQueryHandler: IGetDailyCurrenciesQueryHandler
 {
     private readonly HttpClient _httpClient;
 
-    public GetDailyCurrenciesHandler(HttpClient httpClient)
+    public GetDailyCurrenciesQueryHandler(HttpClient httpClient)
     {
         _httpClient = httpClient;
     }
