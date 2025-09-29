@@ -3,7 +3,7 @@
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
-using FinanceChallenge.Core.Abstractions.Messaging;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 public interface IGetJwksHandler : IQueryHandler<GetJwksQuery, GetJwksResponse>;
 

@@ -9,8 +9,8 @@ using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Domain.Authorization;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 using FinanceChallenge.Core.Abstractions.Infrastructure;
-using FinanceChallenge.Core.Abstractions.Messaging;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

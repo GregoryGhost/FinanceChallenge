@@ -4,7 +4,7 @@ using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Finance.Application.Abstractions.Data;
 using FinanceChallenge.API.Finance.Domain.Currencies;
-using FinanceChallenge.Core.Abstractions.Messaging;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 using Microsoft.EntityFrameworkCore;
 

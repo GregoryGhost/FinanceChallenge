@@ -3,8 +3,8 @@
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Finance.Application.Abstractions.Data;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 using FinanceChallenge.Core.Abstractions.Infrastructure;
-using FinanceChallenge.Core.Abstractions.Messaging;
 
 using Microsoft.EntityFrameworkCore;
 

@@ -2,6 +2,8 @@
 
 using System.Security.Cryptography;
 
+using Microsoft.IdentityModel.Tokens;
+
 public class JwkService
 {
     private readonly Lazy<Task<JwkInfo>> _jwkInfo;

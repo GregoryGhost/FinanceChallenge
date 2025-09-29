@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
 
-using FinanceChallenge.Core.Abstractions.Messaging;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 public record RemoveUserCurrenciesCommand : ICommand<RemoveUserCurrenciesResponse>
 {

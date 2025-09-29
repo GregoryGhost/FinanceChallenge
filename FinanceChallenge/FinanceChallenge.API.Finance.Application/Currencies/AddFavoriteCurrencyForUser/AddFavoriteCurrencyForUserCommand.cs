@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 
-using FinanceChallenge.Core.Abstractions.Messaging;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 public record AddFavoriteCurrencyForUserCommand : ICommand<AddFavoriteCurrencyForUserResponse>
 {

@@ -3,8 +3,8 @@
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Auth.Application.Abstractions.Data;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 using FinanceChallenge.Core.Abstractions.Infrastructure;
-using FinanceChallenge.Core.Abstractions.Messaging;
 
 public interface ILogoutUserHandler: ICommandHandler<LogoutUserCommand, LogoutUserResponse>;
 

@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 
-using FinanceChallenge.Core.Abstractions.Messaging;
+using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 public record LoginUserCommand: ICommand<LoginUserResponse>
 {

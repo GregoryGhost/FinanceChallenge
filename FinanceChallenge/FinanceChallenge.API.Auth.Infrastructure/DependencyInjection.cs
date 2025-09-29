@@ -1,6 +1,45 @@
 ﻿namespace FinanceChallenge.API.Auth.Infrastructure;
 
+using FinanceChallenge.API.Auth.Application.Authentication.Common;
+using FinanceChallenge.API.Auth.Domain;
+using FinanceChallenge.API.Auth.Domain.Authorization;
+using FinanceChallenge.API.Auth.Infrastructure.Database;
+using FinanceChallenge.Core.Infrastructure;
+
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+
 public static class DependencyInjection
 {
-    
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        return services
+               .AddServices()
+               .AddDbContextWithEnvDbConnectionString<AppDbContext>(configuration)
+               .AddHealthChecks(configuration)
+               .AddAuthenticationInternal(configuration);
+    }
+
+    private static IServiceCollection AddAuthenticationInternal(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddSingleton<JwkService>();
+        services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
+        services.AddSingleton<JwtSettings>(
+            sp =>
+                sp.GetRequiredService<IOptions<JwtSettings>>().Value);
+
+        return services;
+    }
+
+    private static IServiceCollection AddServices(this IServiceCollection services)
+    {
+        return services;
+    }
 }

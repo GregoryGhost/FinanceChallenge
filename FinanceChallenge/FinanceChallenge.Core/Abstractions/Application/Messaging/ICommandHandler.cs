@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.Core.Abstractions.Messaging;
+﻿namespace FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 using CSharpFunctionalExtensions;
 
@@ -8,12 +8,6 @@ public interface ICommandHandler<in TCommand>
     where TCommand : ICommand
 {
     Task<Result> HandleAsync(TCommand command, CancellationToken cancellationToken);
-}
-
-public interface ICommandHandler<in TCommand, TResponse, TError>
-    where TCommand : ICommand<TResponse>
-{
-    Task<Result<TResponse, IError<TError>>> HandleAsync(TCommand command, CancellationToken cancellationToken);
 }
 
 public interface ICommandHandler<in TCommand, TResponse>
