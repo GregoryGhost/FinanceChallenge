@@ -10,7 +10,7 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-public interface IRegisterUserCommandHandler : ICommandHandler<RegisterUserCommand, RegisterUserResponse>;
+public interface IRegisterUserCommandHandler : ICommandHandler<RegisterUserCommand>;
 
 internal sealed class RegisterUserCommandHandler: IRegisterUserCommandHandler
 {
@@ -23,14 +23,14 @@ internal sealed class RegisterUserCommandHandler: IRegisterUserCommandHandler
         _passwordHasher = passwordHasher;
     }
 
-    public async Task<Result<RegisterUserResponse, IError<DomainError>>> HandleAsync(RegisterUserCommand command, CancellationToken cancellationToken)
+    public async Task<UnitResult<IError<DomainError>>> HandleAsync(RegisterUserCommand command, CancellationToken cancellationToken)
     {
         var name = command.Name;
         var password = command.Password;
         var doesUserExistsAlready = await _dbContext.Users.AnyAsync(u => u.Name == name, cancellationToken: cancellationToken);
         if (doesUserExistsAlready)
         {
-            return Result.Failure<RegisterUserResponse, IError<DomainError>>(DomainError.Conflict("A user with the same name already exists"));
+            return UnitResult.Failure(DomainError.Conflict("A user with the same name already exists"));
         }
         
         var user = new User
@@ -42,5 +42,7 @@ internal sealed class RegisterUserCommandHandler: IRegisterUserCommandHandler
 
         _dbContext.Users.Add(user);
         await _dbContext.SaveChangesAsync(cancellationToken);
+
+        return UnitResult.Success<IError<DomainError>>();
     }
 }

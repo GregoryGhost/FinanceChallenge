@@ -37,7 +37,7 @@ internal static class ValidationDecorator
         : ICommandHandler<TCommand>
         where TCommand : ICommand
     {
-        public async Task<Result> HandleAsync(TCommand command, CancellationToken cancellationToken)
+        public async Task<UnitResult<IError<DomainError>>> HandleAsync(TCommand command, CancellationToken cancellationToken)
         {
             var validationFailures = await ValidateAsync(command, validators);
 

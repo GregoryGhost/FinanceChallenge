@@ -2,7 +2,7 @@
 
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
-public record LogoutUserCommand : ICommand<LogoutUserResponse>
+public record LogoutUserCommand : ICommand
 {
     public string RefreshToken { get; init; } = null!;
 }

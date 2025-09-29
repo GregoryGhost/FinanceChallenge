@@ -2,7 +2,7 @@
 
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
-public record RegisterUserCommand: ICommand, ICommand<RegisterUserResponse>
+public record RegisterUserCommand: ICommand
 {
     public string Name { get; init; } = null!;
 

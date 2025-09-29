@@ -8,7 +8,7 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 
 using Microsoft.EntityFrameworkCore;
 
-public interface IRemoveUserCurrenciesCommandHandler : ICommandHandler<RemoveUserCurrenciesCommand, RemoveUserCurrenciesResponse>;
+public interface IRemoveUserCurrenciesCommandHandler : ICommandHandler<RemoveUserCurrenciesCommand>;
 
 internal sealed class RemoveUserCurrenciesCommandHandler: IRemoveUserCurrenciesCommandHandler
 {
@@ -19,7 +19,7 @@ internal sealed class RemoveUserCurrenciesCommandHandler: IRemoveUserCurrenciesC
         _dbContext = dbContext;
     }
 
-    public async Task<Result<RemoveUserCurrenciesResponse, IError<DomainError>>> HandleAsync(RemoveUserCurrenciesCommand command, CancellationToken cancellationToken)
+    public async Task<UnitResult<IError<DomainError>>> HandleAsync(RemoveUserCurrenciesCommand command, CancellationToken cancellationToken)
     {
         var idsToRemove = command.UserCurrencyIds;
         var currenciesToRemove = _dbContext.Currencies.Where(c => idsToRemove.Contains(c.ExternalId)).Select(c => c.Id);
@@ -30,5 +30,7 @@ internal sealed class RemoveUserCurrenciesCommandHandler: IRemoveUserCurrenciesC
 
         _dbContext.FavoriteUserCurrencies.RemoveRange(records);
         await _dbContext.SaveChangesAsync(cancellationToken);
+        
+        return UnitResult.Success<IError<DomainError>>();
     }
 }

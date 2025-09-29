@@ -2,7 +2,7 @@
 
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
-public record AddFavoriteCurrencyForUserCommand : ICommand<AddFavoriteCurrencyForUserResponse>
+public record AddFavoriteCurrencyForUserCommand : ICommand
 {
     public string UserId { get; init; } = null!;
 

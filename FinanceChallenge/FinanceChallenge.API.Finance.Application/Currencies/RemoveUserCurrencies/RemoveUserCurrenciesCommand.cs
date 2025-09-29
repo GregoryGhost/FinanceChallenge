@@ -2,7 +2,7 @@
 
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
-public record RemoveUserCurrenciesCommand : ICommand<RemoveUserCurrenciesResponse>
+public record RemoveUserCurrenciesCommand : ICommand
 {
     public IEnumerable<Ulid> UserCurrencyIds { get; init; } = Array.Empty<Ulid>();
 

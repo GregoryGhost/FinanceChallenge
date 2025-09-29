@@ -7,7 +7,7 @@ using FinanceChallenge.Core.Abstractions.Infrastructure;
 public interface ICommandHandler<in TCommand>
     where TCommand : ICommand
 {
-    Task<Result> HandleAsync(TCommand command, CancellationToken cancellationToken);
+    Task<UnitResult<IError<DomainError>>> HandleAsync(TCommand command, CancellationToken cancellationToken);
 }
 
 public interface ICommandHandler<in TCommand, TResponse>

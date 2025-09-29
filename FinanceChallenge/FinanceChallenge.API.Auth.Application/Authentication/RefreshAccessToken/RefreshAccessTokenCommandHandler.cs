@@ -33,9 +33,6 @@ internal class RefreshAccessTokenTokenHandler: IRefreshAccessTokenHandler
     }
     public async Task<Result<RefreshAccessTokenResponse, IError<DomainError>>> HandleAsync(RefreshAccessTokenCommand tokenCommand, CancellationToken cancellationToken)
     {
-        if (string.IsNullOrEmpty(tokenCommand.RefreshToken))
-            throw new RpcException(new Status(StatusCode.InvalidArgument, "The Refresh token is required"));
-
         var storedToken = await _dbContext.RefreshTokens
             .FirstOrDefaultAsync(t => t.Token == tokenCommand.RefreshToken, cancellationToken: cancellationToken);
 

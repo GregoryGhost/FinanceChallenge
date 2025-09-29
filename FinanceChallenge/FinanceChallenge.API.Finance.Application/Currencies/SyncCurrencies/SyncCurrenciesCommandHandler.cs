@@ -5,6 +5,7 @@ using CSharpFunctionalExtensions;
 using FinanceChallenge.API.Finance.Application.Abstractions.Data;
 using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.Core.Abstractions.Application.Messaging;
+using FinanceChallenge.Core.Abstractions.Infrastructure;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -19,7 +20,7 @@ internal class SyncCurrenciesCommandHandler: ISyncCurrenciesCommandHandler
         _dbContext = dbContext;
     }
 
-    public async Task<Result> HandleAsync(SyncCurrenciesCommand command, CancellationToken cancellationToken)
+    public async Task<UnitResult<IError<DomainError>>> HandleAsync(SyncCurrenciesCommand command, CancellationToken cancellationToken)
     {
         var dtos = command.Currencies;
         var existingCurrencies = await _dbContext.Currencies
@@ -52,5 +53,7 @@ internal class SyncCurrenciesCommandHandler: ISyncCurrenciesCommandHandler
         }
 
         await _dbContext.SaveChangesAsync(cancellationToken);
+        
+        return UnitResult.Success<IError<DomainError>>();
     }
 }
