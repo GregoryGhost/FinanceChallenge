@@ -24,8 +24,8 @@ internal class SyncCurrenciesCommandHandler: ISyncCurrenciesCommandHandler
     {
         var dtos = command.Currencies;
         var existingCurrencies = await _dbContext.Currencies
-                                                 .Where(c => dtos.Select(d => d.Id).Contains(c.ExternalId))
-                                                 .ToDictionaryAsync(c => c.ExternalId, StringComparer.OrdinalIgnoreCase);
+                                                 .Where(c => dtos.Select(d => d.Id).Contains(c.ProviderId))
+                                                 .ToDictionaryAsync(c => c.ProviderId, StringComparer.OrdinalIgnoreCase, cancellationToken: cancellationToken);
 
         var toAdd = new List<Currency>();
 
@@ -34,13 +34,14 @@ internal class SyncCurrenciesCommandHandler: ISyncCurrenciesCommandHandler
             if (existingCurrencies.TryGetValue(dto.Id, out var existing))
             {
                 existing.Rate = dto.Rate;
-                existing.Name = dto.Name; // Можно обновлять имя, если меняется
+                existing.Name = dto.Name;
             }
             else
             {
                 toAdd.Add(new Currency
                 {
-                    ExternalId = dto.Id,
+                    ExternalId = Ulid.NewUlid(),
+                    ProviderId = dto.Id,
                     Name = dto.Name,
                     Rate = dto.Rate
                 });

@@ -10,6 +10,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace FinanceChallenge.API.Auth.MigrationService.Migrations
 {
+    using FinanceChallenge.API.Auth.Infrastructure.Database;
+
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
     {

@@ -10,6 +10,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace FinanceChallenge.API.Finance.MigrationService.Migrations
 {
+    using FinanceChallenge.API.Auth.Infrastructure.Database;
+
     [DbContext(typeof(AppDbContext))]
     [Migration("20250917114502_InitialCreate")]
     partial class InitialCreate

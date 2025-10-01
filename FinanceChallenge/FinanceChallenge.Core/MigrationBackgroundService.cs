@@ -23,7 +23,7 @@ public class MigrationBackgroundService(IServiceProvider serviceProvider,
         }
         catch (Exception ex)
         {
-            activity?.AddException(ex);
+            // activity?.AddException(ex); TODO: fix it
             throw;
         }
 

@@ -30,7 +30,7 @@ public static class DependencyInjection
     {
         services.AddSingleton<JwkService>();
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
-        services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
+        // services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
         services.AddSingleton<JwtSettings>(
             sp =>
                 sp.GetRequiredService<IOptions<JwtSettings>>().Value);
