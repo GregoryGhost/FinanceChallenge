@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance.Services;
+﻿namespace FinanceChallenge.API.Finance.CurrencySyncJob.Services;
 
 using FinanceChallenge.API.Finance.Application.Currencies.GetDailyCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.SyncCurrencies;

@@ -21,7 +21,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="TickerQ" Version="2.5.1" />
         <PackageReference Include="Google.Protobuf" Version="3.32.1" />
         <PackageReference Include="Grpc.Tools" Version="2.72.0" PrivateAssets="All" />
         <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />

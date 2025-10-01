@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.I
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Infrastructure", "FinanceChallenge.API.Finance.Infrastructure\FinanceChallenge.API.Finance.Infrastructure.csproj", "{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.CurrencySyncJob", "FinanceChallenge.API.Finance.CurrencySyncJob\FinanceChallenge.API.Finance.CurrencySyncJob.csproj", "{812FD319-7F67-4E16-87C8-4470B2F9FDC8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -89,6 +91,10 @@ Global
 		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{812FD319-7F67-4E16-87C8-4470B2F9FDC8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{812FD319-7F67-4E16-87C8-4470B2F9FDC8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{812FD319-7F67-4E16-87C8-4470B2F9FDC8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{812FD319-7F67-4E16-87C8-4470B2F9FDC8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{713F4DE1-3712-4728-A74C-CC9128755149} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
@@ -103,5 +109,6 @@ Global
 		{2D0B0D45-C7C1-457C-83FB-C01CE6A1E56E} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 		{3E72E496-3A66-487F-9ED7-EB6BFD31BCE9} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
 		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
+		{812FD319-7F67-4E16-87C8-4470B2F9FDC8} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 	EndGlobalSection
 EndGlobal
