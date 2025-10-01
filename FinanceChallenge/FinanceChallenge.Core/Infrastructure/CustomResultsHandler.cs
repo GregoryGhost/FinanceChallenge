@@ -29,6 +29,14 @@ internal sealed class CustomResultsHandler : IGrpcCustomResultsHandler
 
     public RpcException MatchProblem(IEnumerable<IError<DomainError>> errors)
     {
+        var matchedErrors = FoldErrors(errors);
+        var matchedProblem = MatchProblem(matchedErrors);
+        
+        return matchedProblem;
+    }
+    
+    public IError<DomainError> FoldErrors(IEnumerable<IError<DomainError>> errors)
+    {
         var array = errors as IError<DomainError>[] ?? errors.ToArray();
         if (array.Length == 0)
             throw new ArgumentException("An error collection is empty on matching problem", nameof(errors));
@@ -42,9 +50,7 @@ internal sealed class CustomResultsHandler : IGrpcCustomResultsHandler
         }
         var aggregatedErrorMessage = aggregatedErrorMessageBuilder.ToString();
         var aggregatedError = isTheSameTypeError ? new DomainError(aggregatedErrorMessage, firstError.Type) : DomainError.Failure(aggregatedErrorMessage);
-        
-        var matchedProblem = MatchProblem(aggregatedError);
-        
-        return matchedProblem;
+
+        return aggregatedError;
     }
 }

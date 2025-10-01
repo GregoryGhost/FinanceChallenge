@@ -6,7 +6,7 @@ public class Currency
 
     public long Id { get; set; }
 
-    public string Name { get; set; }
+    public string Name { get; set; } = null!;
 
     public string ProviderId { get; set; } = null!;
 
