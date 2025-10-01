@@ -4,7 +4,7 @@ using FinanceChallenge.Core.Abstractions.Application.Messaging;
 
 public record AddFavoriteCurrencyForUserCommand : ICommand
 {
-    public string UserId { get; init; } = null!;
+    public Ulid UserId { get; init; }
 
-    public string[] CurrencyIds { get; init; } = null!;
+    public IEnumerable<Ulid> CurrencyIds { get; init; } = Array.Empty<Ulid>();
 }

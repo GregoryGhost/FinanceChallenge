@@ -1,48 +1,152 @@
 ﻿namespace FinanceChallenge.API.Finance.Services;
 
+using CSharpFunctionalExtensions;
+
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
 using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
+using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Core.Infrastructure;
 
 using FinanceService;
 
 public sealed class Mapper
 {
-    public AddFavoriteCurrencyForUserCommand MapAddFavoriteCurrencyForUserCommand(AddFavoriteCurrencyRequest request)
+    public Result<AddFavoriteCurrencyForUserCommand, IEnumerable<IError<DomainError>>> MapAddFavoriteCurrencyForUserCommand(AddFavoriteCurrencyRequest request)
     {
-        throw new NotImplementedException();
+        var userId = ParseUserId(request.UserId);
+        var currencyIdsResult= ParseUserCurrencyIds(request.CurrencyIds);
+        
+        // ReSharper disable once InvertIf
+        if (userId.IsFailure || currencyIdsResult.IsFailure)
+        {
+            var errors = new List<IError<DomainError>>();
+            
+            if (userId.IsFailure)
+                errors.Add(userId.Error);
+            if (currencyIdsResult.IsFailure)
+                errors.Add(currencyIdsResult.Error);
+
+            return errors;
+        }
+        
+        return new AddFavoriteCurrencyForUserCommand
+        {
+            UserId = userId.Value,
+            CurrencyIds = currencyIdsResult.Value,
+        };
     }
 
-    public IEnumerable<Currency> MapCurrencies(GetCurrenciesResponse dtoValue)
+    public Currencies MapCurrencies(GetCurrenciesResponse dto)
     {
-        throw new NotImplementedException();
+        var currencies = dto.Currencies.Select(x => new Currency
+        {
+            Id = x.Id,
+            Name = x.Name,
+            Rate = x.Rate
+        }).ToArray();
+
+        return new Currencies {Currencies_ = { currencies }};
     }
 
-    public GetUserCurrenciesQuery MapGetUserCurrenciesQuery(GetUserCurrencyRequest request)
+    public Result<GetUserCurrenciesQuery, IError<DomainError>> MapGetUserCurrenciesQuery(GetUserCurrencyRequest request)
     {
-        throw new NotImplementedException();
+        var userId = ParseUserId(request.UserId);
+        
+        if (userId.IsFailure)
+            return Result.Failure<GetUserCurrenciesQuery, IError<DomainError>>(userId.Error);
+        
+        return new GetUserCurrenciesQuery
+        {
+            UserId = userId.Value,
+        };
     }
 
-    public GetUserCurrencyReply MapUserCurrencies(GetUserCurrenciesResponse dtoValue)
+    public GetUserCurrencyReply MapUserCurrencies(GetUserCurrenciesResponse dto)
     {
-        throw new NotImplementedException();
+        var userCurrencies = dto.UserCurrencies.Select(x => new Currency
+        {
+            Id = x.Id,
+            Name = x.Name,
+            Rate = x.Rate
+        }).ToArray();
+        
+        return new GetUserCurrencyReply
+        {
+            UserCurrencies = { userCurrencies }
+        };
     }
 
-    public GetUserRatesQuery MapGetUserRatesQuery(GetUserRatesRequest request)
+    public Result<GetUserRatesQuery, IError<DomainError>> MapGetUserRatesQuery(GetUserRatesRequest request)
     {
-        throw new NotImplementedException();
+        var userId = ParseUserId(request.UserId);
+
+        if (userId.IsFailure)
+            return Result.Failure<GetUserRatesQuery, IError<DomainError>>(userId.Error);
+        
+        return new GetUserRatesQuery
+        {
+            UserId = userId.Value,
+        };
     }
 
-    public GetUserRatesReply MapUserRates(GetUserRatesResponse dtoValue)
+    public GetUserRatesReply MapUserRates(GetUserRatesResponse dto)
     {
-        throw new NotImplementedException();
+        var currencies = dto.Rates.Select(x => new Currency
+        {
+            Id = x.Id,
+            Name = x.Name,
+            Rate = x.Rate
+        }).ToArray();
+        
+        return new GetUserRatesReply
+        {
+            Currencies = { currencies }
+        };
     }
 
-    public RemoveUserCurrenciesCommand MapRemoveUserCurrenciesCommand(RemoveUserCurrenciesRequest request)
+    public Result<RemoveUserCurrenciesCommand, IEnumerable<IError<DomainError>>> MapRemoveUserCurrenciesCommand(RemoveUserCurrenciesRequest request)
     {
-        // var idsToRemove = request.UserCurrencyIds.Select(Ulid.Parse);
-        throw new NotImplementedException();
+        var userId = ParseUserId(request.UserId);
+        var currencyIdsResult= ParseUserCurrencyIds(request.UserCurrencyIds);
+        
+        // ReSharper disable once InvertIf
+        if (userId.IsFailure || currencyIdsResult.IsFailure)
+        {
+            var errors = new List<IError<DomainError>>();
+            
+            if (userId.IsFailure)
+                errors.Add(userId.Error);
+            if (currencyIdsResult.IsFailure)
+                errors.Add(currencyIdsResult.Error);
+
+            return errors;
+        }
+        
+        return new RemoveUserCurrenciesCommand
+        {
+            UserId = userId.Value,
+            UserCurrencyIds = currencyIdsResult.Value,
+        };
+    }
+
+    private static Result<Ulid, IError<DomainError>> ParseUserId(string userId)
+    {
+        return userId.ParseUlid().ToResult(DomainError.Validation("Invalid format of an user id"));
+    }
+
+    private static Result<IEnumerable<Ulid>, IError<DomainError>> ParseUserCurrencyIds(IEnumerable<string> userCurrencyIds)
+    {
+        return userCurrencyIds.ParseUlids()
+                              .MapError(
+                                  error =>
+                                  {
+                                      var invalidIds = error.ToArray();
+                                      var formattedError = DomainError.Validation($"Invalid format of some ids: {invalidIds}");
+            
+                                      return formattedError;
+                                  });
     }
 }

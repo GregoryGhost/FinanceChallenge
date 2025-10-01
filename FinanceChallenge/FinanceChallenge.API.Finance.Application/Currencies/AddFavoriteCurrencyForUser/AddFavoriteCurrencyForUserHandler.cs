@@ -21,12 +21,11 @@ internal sealed class AddFavoriteCurrencyForUserHandler : IAddFavoriteCurrencyFo
     public async Task<UnitResult<IError<DomainError>>> HandleAsync(AddFavoriteCurrencyForUserCommand command,
         CancellationToken cancellationToken)
     {
-        var ids = command.CurrencyIds.Select(Ulid.Parse);
-        var newEntities = _dbContext.Currencies.Where(c => ids.Contains(c.ExternalId))
+        var newEntities = _dbContext.Currencies.Where(c => command.CurrencyIds.Contains(c.ExternalId))
                                     .Select(
                                         c => new FavoriteUserCurrency
                                         {
-                                            UserId = Ulid.Parse(command.UserId),
+                                            UserId = command.UserId,
                                             CurrencyId = c.Id
                                         });
 

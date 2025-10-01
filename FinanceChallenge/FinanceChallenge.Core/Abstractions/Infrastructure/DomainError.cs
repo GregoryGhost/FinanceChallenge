@@ -7,7 +7,6 @@ public class DomainError(string message, ErrorType errorType): IError<DomainErro
     public string Message { get; } = message;
 
     public ErrorType Type { get; } = errorType;
-
     public static IError<DomainError> Failure(string message) =>
         new DomainError(message, ErrorType.Failure);
 

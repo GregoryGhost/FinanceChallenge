@@ -47,26 +47,46 @@ public class Mapper
 
     public LoginUserCommand MapLoginUserCommand(LoginRequest request)
     {
-        throw new NotImplementedException();
+        return new LoginUserCommand
+        {
+            Name = request.Name,
+            Password = request.Password,
+        };
     }
 
-    public LoginResponse MapLoginTokens(LoginUserResponse dtoValue)
+    public LoginResponse MapLoginTokens(LoginUserResponse dto)
     {
-        throw new NotImplementedException();
+        return new LoginResponse
+        {
+            AccessToken = dto.AccessToken,
+            ExpiresIn = dto.ExpiresIn,
+            RefreshToken = dto.RefreshToken,
+        };
     }
 
     public LogoutUserCommand MapLogoutUserCommand(LogoutRequest request)
     {
-        throw new NotImplementedException();
+        return new LogoutUserCommand
+        {
+            RefreshToken = request.RefreshToken
+        };
     }
 
     public RefreshAccessTokenCommand MapRefreshAccessCommand(RefreshTokenRequest request)
     {
-        throw new NotImplementedException();
+        return new RefreshAccessTokenCommand
+        {
+            RefreshToken = request.RefreshToken
+        };
     }
 
-    public RefreshTokenResponse MapRefreshAccessToken(RefreshAccessTokenResponse dtoValue)
+    public RefreshTokenResponse MapRefreshAccessToken(RefreshAccessTokenResponse dto)
     {
-        throw new NotImplementedException();
+        return new RefreshTokenResponse
+        {
+            AccessToken = dto.AccessToken,
+            RefreshToken = dto.RefreshToken,
+            ExpiresIn = dto.ExpiresIn,
+        };
     }
 }
