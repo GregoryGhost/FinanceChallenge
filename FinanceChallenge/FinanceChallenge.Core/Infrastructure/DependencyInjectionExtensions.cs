@@ -39,7 +39,7 @@ public static class DependencyInjection
     {
         services
             .AddHealthChecks()
-            .AddNpgSql(configuration.GetConnectionString("Database")!);
+            .AddNpgSql(DatabaseExtensions.GetDbConnectionString(configuration));
 
         return services;
     }
