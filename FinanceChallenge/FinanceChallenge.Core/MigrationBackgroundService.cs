@@ -21,6 +21,7 @@ public class MigrationBackgroundService(IServiceProvider serviceProvider,
 
             await RunMigrationAsync(dbContext, cancellationToken);
         }
+        // ReSharper disable once RedundantCatchClause
         catch (Exception ex)
         {
             // activity?.AddException(ex); TODO: fix it
