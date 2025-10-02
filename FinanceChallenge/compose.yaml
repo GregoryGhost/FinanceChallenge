@@ -63,7 +63,7 @@
       - "5433:5432"
     volumes:
       - ./Configs/Database/Finance/init.sql:/docker-entrypoint-initdb.d/init.sql
-      - "postgresql-data:/var/lib/postgresql/data"
+      - "postgres_data_finance:/var/lib/postgresql/data"
     networks:
       - api-network
         
@@ -84,7 +84,7 @@
       - "5432:5432"
     volumes:
       - ./Configs/Database/Auth/init.sql:/docker-entrypoint-initdb.d/init.sql
-      - "postgresql-data:/var/lib/postgresql/data"
+      - "postgres_data_auth:/var/lib/postgresql/data"
     networks:
       - api-network
   
@@ -147,3 +147,6 @@
 networks:
   app-network:
     driver: bridge
+volumes:
+  postgres_data_finance:
+  postgres_data_auth:
