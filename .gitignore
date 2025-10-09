@@ -7,8 +7,8 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
-# Copied files of the  Google common proto Nuget package
-Protos/google/
+# Copied files of the Google common proto Nuget package
+**/Protos/google/
 gen/
 
 # User-specific files
