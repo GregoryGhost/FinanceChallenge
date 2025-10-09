@@ -1,7 +1,7 @@
 using FinanceChallenge.Utility.OpenApiSpecFromProto;
 
 var builder = Host.CreateApplicationBuilder(args);
-builder.Services.AddScoped<OpenApiSpecGenerator>();
+builder.Services.AddTransient<OpenApiSpecGenerator>();
 builder.Services.AddHostedService<Worker>();
 
 // builder.Services.AddOpenTelemetry()

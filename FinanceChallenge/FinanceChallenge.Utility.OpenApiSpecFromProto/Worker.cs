@@ -4,10 +4,11 @@ using System.Diagnostics;
 
 public class Worker(
     IServiceProvider serviceProvider,
-    IHostApplicationLifetime hostApplicationLifetime,
-    string serviceName) : BackgroundService
+    IHostApplicationLifetime hostApplicationLifetime) : BackgroundService
 {
-    private readonly ActivitySource _activitySource = new(serviceName);
+    private static readonly string ServiceName  =
+        typeof(Program).Assembly.GetName().Name ?? throw new InvalidOperationException();
+    private readonly ActivitySource _activitySource = new(ServiceName);
 
     protected override async Task ExecuteAsync(CancellationToken cancellationToken)
     {

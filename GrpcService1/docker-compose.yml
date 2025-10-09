@@ -1,15 +1,26 @@
 ﻿services:
   swagger-gen-from-proto:
-    image: swagger-gen-from-proto
-    build: 
-      context: .
-      dockerfile: SwaggerGenFromProto/Dockerfile
+    build:
+      context: ../FinanceChallenge
+      dockerfile: FinanceChallenge.Utility.OpenApiSpecFromProto/Dockerfile
     volumes:
       - ./Protos:/Protos
       - ./gen:/gen
     environment:
-      #enviroment SERVICE_ADDRESS is the api gateway address here
+      #enviroment SERVICE_ADDRESS is the api gateway address here.
+      # It uses localhost because the response is sent from a browser on the host machine.
       SERVICE_ADDRESS: "localhost:8081"
+#  swagger-gen-from-proto:
+#    image: swagger-gen-from-proto
+#    build: 
+#      context: .
+#      dockerfile: SwaggerGenFromProto/Dockerfile
+#    volumes:
+#      - ./Protos:/Protos
+#      - ./gen:/gen
+#    environment:
+#      #enviroment SERVICE_ADDRESS is the api gateway address here
+#      SERVICE_ADDRESS: "localhost:8081"
 
   swagger-ui:
     image: swaggerapi/swagger-ui
@@ -26,7 +37,6 @@
         condition: service_completed_successfully
 
   greeter-service:
-    image: greeter-service
     build:
       dockerfile: Dockerfile
     ports:
