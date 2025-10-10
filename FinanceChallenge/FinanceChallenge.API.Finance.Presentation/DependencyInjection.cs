@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance;
+﻿namespace FinanceChallenge.API.Finance.Presentation;
 
 public static class DependencyInjection
 {

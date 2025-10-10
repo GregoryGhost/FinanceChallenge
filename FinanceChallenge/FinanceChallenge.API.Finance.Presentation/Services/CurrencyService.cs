@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance.Services;
+﻿namespace FinanceChallenge.API.Finance.Presentation.Services;
 
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;

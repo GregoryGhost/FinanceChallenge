@@ -1,6 +1,6 @@
-﻿namespace FinanceChallenge.API.Auth;
+﻿namespace FinanceChallenge.API.Auth.Presentation;
 
-using FinanceChallenge.API.Auth.Services;
+using FinanceChallenge.API.Auth.Presentation.Services;
 
 public static class DependencyInjection
 {

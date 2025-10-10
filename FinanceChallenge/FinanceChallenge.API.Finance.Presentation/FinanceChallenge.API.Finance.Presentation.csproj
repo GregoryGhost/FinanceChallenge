@@ -4,6 +4,7 @@
         <TargetFramework>net8.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>FinanceChallenge.API.Finance.Presentation</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -25,10 +26,6 @@
         <PackageReference Include="Grpc.Tools" Version="2.72.0" PrivateAssets="All" />
         <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
         <PackageReference Include="Grpc.AspNetCore.Server.Reflection" Version="2.71.0" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="DTOs\" />
     </ItemGroup>
 
 </Project>

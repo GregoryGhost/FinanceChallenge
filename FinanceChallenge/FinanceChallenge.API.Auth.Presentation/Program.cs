@@ -1,8 +1,8 @@
-using FinanceChallenge.API.Auth;
 using FinanceChallenge.API.Auth.Application;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Infrastructure;
-using FinanceChallenge.API.Auth.Services;
+using FinanceChallenge.API.Auth.Presentation;
+using FinanceChallenge.API.Auth.Presentation.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,3 +17,10 @@ var app = builder.Build();
 app.MapGrpcService<AuthenticationService>();
 
 app.Run();
+
+
+// REMARK: Required for functional and integration tests to work.
+namespace FinanceChallenge.API.Auth.Presentation
+{
+       public partial class Program;
+}

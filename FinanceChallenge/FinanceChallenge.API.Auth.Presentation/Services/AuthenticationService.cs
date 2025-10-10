@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Auth.Services;
+﻿namespace FinanceChallenge.API.Auth.Presentation.Services;
 
 using AuthService;
 

@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.API.Finance.Services;
+﻿namespace FinanceChallenge.API.Finance.Presentation.Services;
 
 using CSharpFunctionalExtensions;
 

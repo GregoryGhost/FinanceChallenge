@@ -1,13 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance", "FinanceChallenge.API.Finance\FinanceChallenge.API.Finance.csproj", "{31F8D538-6F6D-4032-944E-857507AF5323}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Presentation", "FinanceChallenge.API.Finance.Presentation\FinanceChallenge.API.Finance.Presentation.csproj", "{31F8D538-6F6D-4032-944E-857507AF5323}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{FDC4B4FC-01DA-42E9-88D6-F2450C72CCAD}"
 	ProjectSection(SolutionItems) = preProject
 		compose.yaml = compose.yaml
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth", "FinanceChallenge.API.Auth\FinanceChallenge.API.Auth.csproj", "{50CD3A22-9097-42C0-968F-3EF4F58E0DA0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Presentation", "FinanceChallenge.API.Auth.Presentation\FinanceChallenge.API.Auth.Presentation.csproj", "{50CD3A22-9097-42C0-968F-3EF4F58E0DA0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Domain", "FinanceChallenge.API.Finance.Domain\FinanceChallenge.API.Finance.Domain.csproj", "{9057C171-2831-44FC-A203-217ACBE88440}"
 EndProject
@@ -40,6 +40,12 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Utilities", "Utilities", "{5D0DF5B1-4202-4B8D-A056-5EAFC8E73608}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Utility.OpenApiSpecFromProto", "FinanceChallenge.Utility.OpenApiSpecFromProto\FinanceChallenge.Utility.OpenApiSpecFromProto.csproj", "{F25F1CB3-ECB6-44FC-8B1D-64ADF9D3A740}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.ArchitectureTests", "FinanceChallenge.API.Auth.ArchitectureTests\FinanceChallenge.API.Auth.ArchitectureTests.csproj", "{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core.ArchitectureTestsBasement", "FinanceChallenge.Core.ArchitectureTestsBasement\FinanceChallenge.Core.ArchitectureTestsBasement.csproj", "{71FD9651-498E-4BF5-A9CB-5A6C8663B951}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.ArchitectureTests", "FinanceChallenge.API.Finance.ArchitectureTests\FinanceChallenge.API.Finance.ArchitectureTests.csproj", "{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -103,6 +109,18 @@ Global
 		{F25F1CB3-ECB6-44FC-8B1D-64ADF9D3A740}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F25F1CB3-ECB6-44FC-8B1D-64ADF9D3A740}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F25F1CB3-ECB6-44FC-8B1D-64ADF9D3A740}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{71FD9651-498E-4BF5-A9CB-5A6C8663B951}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71FD9651-498E-4BF5-A9CB-5A6C8663B951}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71FD9651-498E-4BF5-A9CB-5A6C8663B951}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71FD9651-498E-4BF5-A9CB-5A6C8663B951}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{713F4DE1-3712-4728-A74C-CC9128755149} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
@@ -119,5 +137,8 @@ Global
 		{FC5BD1DC-3CA3-46E5-BBDA-079507B2216E} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 		{812FD319-7F67-4E16-87C8-4470B2F9FDC8} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 		{F25F1CB3-ECB6-44FC-8B1D-64ADF9D3A740} = {5D0DF5B1-4202-4B8D-A056-5EAFC8E73608}
+		{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
+		{71FD9651-498E-4BF5-A9CB-5A6C8663B951} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
+		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 	EndGlobalSection
 EndGlobal
