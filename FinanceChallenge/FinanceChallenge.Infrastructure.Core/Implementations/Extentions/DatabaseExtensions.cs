@@ -1,9 +1,8 @@
-﻿namespace FinanceChallenge.Core.Infrastructure
+﻿namespace FinanceChallenge.Infrastructure.Core.Implementations.Extentions
 {
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
-    using Microsoft.Extensions.Hosting;
 
     public static class DatabaseExtensions
     {

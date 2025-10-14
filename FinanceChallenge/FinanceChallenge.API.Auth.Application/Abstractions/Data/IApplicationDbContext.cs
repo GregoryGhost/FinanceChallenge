@@ -1,7 +1,7 @@
 ﻿namespace FinanceChallenge.API.Auth.Application.Abstractions.Data;
 
 using FinanceChallenge.API.Auth.Domain.Authorization;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions;
 
 using Microsoft.EntityFrameworkCore;
 

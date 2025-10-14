@@ -1,10 +1,11 @@
-﻿namespace FinanceChallenge.Core.Infrastructure;
+﻿namespace FinanceChallenge.Infrastructure.Core.Implementations;
 
 using System.Text;
 
 using CSharpFunctionalExtensions;
 
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
+using FinanceChallenge.Infrastructure.Core.Abstractions;
 
 using Grpc.Core;
 

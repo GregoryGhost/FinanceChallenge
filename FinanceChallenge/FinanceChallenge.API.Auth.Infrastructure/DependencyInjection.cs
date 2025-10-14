@@ -4,7 +4,7 @@ using FinanceChallenge.API.Auth.Application.Authentication.Common;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.API.Auth.Infrastructure.Database;
-using FinanceChallenge.Core.Infrastructure;
+using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
@@ -21,7 +21,8 @@ public static class DependencyInjection
                .AddServices()
                .AddDbContextWithEnvDbConnectionString<AppDbContext>(configuration)
                .AddHealthChecks(configuration)
-               .AddAuthenticationInternal(configuration);
+               .AddAuthenticationInternal(configuration)
+               .AddApplicationBasement();;
     }
 
     private static IServiceCollection AddAuthenticationInternal(

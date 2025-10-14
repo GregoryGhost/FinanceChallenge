@@ -1,9 +1,9 @@
-﻿namespace FinanceChallenge.Core.Abstractions.Application.Behaviors;
+﻿namespace FinanceChallenge.Infrastructure.Core.Abstractions.Behaviors;
 
 using CSharpFunctionalExtensions;
 
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 using Microsoft.Extensions.Logging;
 

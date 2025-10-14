@@ -4,8 +4,8 @@ using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Auth.Application.Abstractions.Data;
 using FinanceChallenge.API.Auth.Domain.Authorization;
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

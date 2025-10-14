@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.Core;
+﻿namespace FinanceChallenge.Infrastructure.Core.Implementations;
 
 using System.Diagnostics;
 

@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 public record GetUserCurrenciesQuery : IQuery<GetUserCurrenciesResponse>
 {

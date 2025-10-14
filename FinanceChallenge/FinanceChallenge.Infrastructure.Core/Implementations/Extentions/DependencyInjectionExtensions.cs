@@ -1,7 +1,7 @@
-﻿namespace FinanceChallenge.Core.Infrastructure;
+﻿namespace FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
-using FinanceChallenge.Core.Abstractions.Application.Behaviors;
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
+using FinanceChallenge.Infrastructure.Core.Abstractions.Behaviors;
 
 using FluentValidation;
 
@@ -29,7 +29,7 @@ public static class DependencyInjection
         services.Decorate(typeof(IQueryHandler<,>), typeof(LoggingDecorator.QueryHandler<,>));
         services.Decorate(typeof(ICommandHandler<,>), typeof(LoggingDecorator.CommandHandler<,>));
         services.Decorate(typeof(ICommandHandler<>), typeof(LoggingDecorator.CommandBaseHandler<>));
-
+        
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly, includeInternalTypes: true);
 
         return services;

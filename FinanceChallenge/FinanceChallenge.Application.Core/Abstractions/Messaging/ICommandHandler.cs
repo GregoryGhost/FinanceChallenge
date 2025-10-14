@@ -1,8 +1,8 @@
-﻿namespace FinanceChallenge.Core.Abstractions.Application.Messaging;
+﻿namespace FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 using CSharpFunctionalExtensions;
 
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
 
 public interface ICommandHandler<in TCommand>
     where TCommand : ICommand

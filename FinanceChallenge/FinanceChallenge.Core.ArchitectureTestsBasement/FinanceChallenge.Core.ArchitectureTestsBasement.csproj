@@ -24,4 +24,9 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\FinanceChallenge.Application.Core\FinanceChallenge.Application.Core.csproj" />
+      <ProjectReference Include="..\FinanceChallenge.Infrastructure.Core\FinanceChallenge.Infrastructure.Core.csproj" />
+    </ItemGroup>
+
 </Project>

@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
 
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 public record LogoutUserCommand : ICommand
 {

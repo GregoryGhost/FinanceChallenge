@@ -7,8 +7,9 @@ using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
 using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
-using FinanceChallenge.Core.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
+using FinanceChallenge.Infrastructure.Core.Implementations;
+using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using FinanceService;
 

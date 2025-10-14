@@ -1,6 +1,8 @@
-﻿namespace FinanceChallenge.Core.Abstractions.Infrastructure;
+﻿namespace FinanceChallenge.Infrastructure.Core.Abstractions;
 
 using CSharpFunctionalExtensions;
+
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
 
 public interface ICustomResultsHandler<in TError, out TOut>
 {

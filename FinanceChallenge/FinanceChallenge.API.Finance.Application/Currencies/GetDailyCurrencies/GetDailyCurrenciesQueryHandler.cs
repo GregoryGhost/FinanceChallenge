@@ -7,8 +7,8 @@ using System.Xml.Serialization;
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 public interface IGetDailyCurrenciesQueryHandler : IQueryHandler<GetDailyCurrenciesQuery, GetDailyCurrenciesResponse>;
 

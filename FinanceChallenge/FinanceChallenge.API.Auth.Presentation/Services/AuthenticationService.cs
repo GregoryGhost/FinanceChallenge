@@ -7,7 +7,7 @@ using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 using FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
 using FinanceChallenge.API.Auth.Application.Authentication.RefreshAccessToken;
 using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
-using FinanceChallenge.Core.Infrastructure;
+using FinanceChallenge.Infrastructure.Core.Implementations;
 
 using Google.Protobuf.WellKnownTypes;
 

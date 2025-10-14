@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 public record RegisterUserCommand: ICommand
 {

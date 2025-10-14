@@ -1,10 +1,10 @@
-﻿namespace FinanceChallenge.Core.Abstractions.Application.Behaviors;
+﻿namespace FinanceChallenge.Infrastructure.Core.Abstractions.Behaviors;
 
 using CSharpFunctionalExtensions;
 
-using FinanceChallenge.Core.Abstractions.Application.Messaging;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
-using FinanceChallenge.Core.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
+using FinanceChallenge.Application.Core.Abstractions.Messaging;
+using FinanceChallenge.Infrastructure.Core.Implementations;
 
 using FluentValidation;
 using FluentValidation.Results;
@@ -12,7 +12,7 @@ using FluentValidation.Results;
 internal static class ValidationDecorator
 {
     private static IError<DomainError> CreateValidationError(ValidationFailure[] validationFailures,
-        CustomResultsHandler resultsHandler)
+        IGrpcCustomResultsHandler resultsHandler)
     {
         var mapped = validationFailures.Select(x => DomainError.Validation(x.ErrorMessage)).ToArray();
         var validationError = resultsHandler.FoldErrors(mapped);
@@ -44,7 +44,7 @@ internal static class ValidationDecorator
     internal sealed class CommandHandler<TCommand, TResponse>(
         ICommandHandler<TCommand, TResponse> innerHandler,
         IEnumerable<IValidator<TCommand>> validators,
-        CustomResultsHandler resultsHandler)
+        IGrpcCustomResultsHandler resultsHandler)
         : ICommandHandler<TCommand, TResponse>
         where TCommand : ICommand<TResponse>
     {
@@ -65,7 +65,7 @@ internal static class ValidationDecorator
     internal sealed class CommandBaseHandler<TCommand>(
         ICommandHandler<TCommand> innerHandler,
         IEnumerable<IValidator<TCommand>> validators,
-        CustomResultsHandler resultsHandler)
+        IGrpcCustomResultsHandler resultsHandler)
         : ICommandHandler<TCommand>
         where TCommand : ICommand
     {

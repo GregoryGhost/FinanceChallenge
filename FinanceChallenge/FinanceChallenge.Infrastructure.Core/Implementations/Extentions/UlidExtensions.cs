@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.Core.Infrastructure;
+﻿namespace FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using CSharpFunctionalExtensions;
 

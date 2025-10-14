@@ -1,7 +1,7 @@
 ﻿namespace FinanceChallenge.API.Finance.Infrastructure;
 
 using FinanceChallenge.API.Finance.Infrastructure.Database;
-using FinanceChallenge.Core.Infrastructure;
+using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,7 +15,8 @@ public static class DependencyInjection
         return services
                .AddServices()
                .AddDbContextWithEnvDbConnectionString<AppDbContext>(configuration)
-               .AddHealthChecks(configuration);
+               .AddHealthChecks(configuration)
+               .AddApplicationBasement();;
     }
 
     private static IServiceCollection AddServices(this IServiceCollection services)

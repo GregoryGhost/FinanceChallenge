@@ -8,7 +8,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\FinanceChallenge.API.Auth.Domain\FinanceChallenge.API.Auth.Domain.csproj" />
-      <ProjectReference Include="..\FinanceChallenge.Core\FinanceChallenge.Core.csproj" />
+      <ProjectReference Include="..\FinanceChallenge.Application.Core\FinanceChallenge.Application.Core.csproj" />
     </ItemGroup>
 
     <ItemGroup>

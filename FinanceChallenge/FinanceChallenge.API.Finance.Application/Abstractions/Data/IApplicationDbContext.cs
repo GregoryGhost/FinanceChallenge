@@ -1,7 +1,7 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Abstractions.Data;
 
 using FinanceChallenge.API.Finance.Domain.Currencies;
-using FinanceChallenge.Core.Abstractions.Infrastructure;
+using FinanceChallenge.Application.Core.Abstractions;
 
 using Microsoft.EntityFrameworkCore;
 

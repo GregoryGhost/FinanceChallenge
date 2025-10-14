@@ -15,11 +15,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.D
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core.Protos", "FinanceChallenge.Core.Protos\FinanceChallenge.Core.Protos.csproj", "{713F4DE1-3712-4728-A74C-CC9128755149}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core", "FinanceChallenge.Core\FinanceChallenge.Core.csproj", "{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Infrastructure.Core", "FinanceChallenge.Infrastructure.Core\FinanceChallenge.Infrastructure.Core.csproj", "{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FinanceChallenge.API.Auth", "FinanceChallenge.API.Auth", "{EAF65EAD-F244-4B4F-99A6-608F538D7186}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FinanceChanllenge.Core", "FinanceChanllenge.Core", "{B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FinanceChallenge.Core", "FinanceChallenge.Core", "{B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FinanceChallenge.API.Finance", "FinanceChallenge.API.Finance", "{AA4019D6-A18A-4E83-AD7E-78366988B46A}"
 EndProject
@@ -46,6 +46,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Core.ArchitectureTestsBasement", "FinanceChallenge.Core.ArchitectureTestsBasement\FinanceChallenge.Core.ArchitectureTestsBasement.csproj", "{71FD9651-498E-4BF5-A9CB-5A6C8663B951}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.ArchitectureTests", "FinanceChallenge.API.Finance.ArchitectureTests\FinanceChallenge.API.Finance.ArchitectureTests.csproj", "{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Application.Core", "FinanceChallenge.Application.Core\FinanceChallenge.Application.Core.csproj", "{84C6790E-A72A-4115-9CC3-6D8F385155F8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -121,6 +123,10 @@ Global
 		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84C6790E-A72A-4115-9CC3-6D8F385155F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84C6790E-A72A-4115-9CC3-6D8F385155F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84C6790E-A72A-4115-9CC3-6D8F385155F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84C6790E-A72A-4115-9CC3-6D8F385155F8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{713F4DE1-3712-4728-A74C-CC9128755149} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
@@ -140,5 +146,6 @@ Global
 		{ED8E7EBA-2C88-4CC6-8F37-B62571A6E9DA} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
 		{71FD9651-498E-4BF5-A9CB-5A6C8663B951} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
 		{BD6A60C4-859A-470E-88BF-EE4EC9C68B92} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
+		{84C6790E-A72A-4115-9CC3-6D8F385155F8} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
 	EndGlobalSection
 EndGlobal

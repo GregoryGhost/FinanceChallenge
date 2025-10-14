@@ -1,6 +1,7 @@
 namespace FinanceChallenge.API.Auth.MigrationService;
 
-using FinanceChallenge.Core;
+using FinanceChallenge.Infrastructure.Core;
+using FinanceChallenge.Infrastructure.Core.Implementations;
 
 public class Worker(
     IServiceProvider serviceProvider,

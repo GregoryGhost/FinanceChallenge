@@ -1,4 +1,4 @@
-﻿namespace FinanceChallenge.Core.Abstractions.Infrastructure;
+﻿namespace FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
 
 using CSharpFunctionalExtensions;
 

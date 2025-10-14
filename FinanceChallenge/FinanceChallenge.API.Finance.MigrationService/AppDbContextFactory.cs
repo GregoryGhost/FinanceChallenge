@@ -2,8 +2,9 @@
 
 using FinanceChallenge.API.Finance.Domain;
 using FinanceChallenge.API.Finance.Infrastructure.Database;
-using FinanceChallenge.Core;
-using FinanceChallenge.Core.Infrastructure;
+using FinanceChallenge.Infrastructure.Core;
+using FinanceChallenge.Infrastructure.Core.Implementations;
+using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
