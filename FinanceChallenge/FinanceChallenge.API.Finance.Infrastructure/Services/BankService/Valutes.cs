@@ -1,15 +1,17 @@
-﻿namespace FinanceChallenge.API.Finance.Application.Currencies.GetDailyCurrencies;
+﻿namespace FinanceChallenge.API.Finance.Infrastructure.Services.BankService;
 
 using System.Xml.Serialization;
 
+using FinanceChallenge.API.Finance.Application.Abstractions.Data.BankService;
+
 [XmlRoot("ValCurs")]
-public class ValCurs
+public class ValCurs: IValCurs
 {
     [XmlElement("Valute")]
-    public Valute[] Valutes { get; set; } = [];
+    public IValute[] Valutes { get; set; } = [];
 }
 
-public class Valute
+public class Valute: IValute
 {
     [XmlAttribute("ID")]
     public string? Id { get; set; }

@@ -2,49 +2,43 @@
 
 using System.Diagnostics;
 using System.Globalization;
-using System.Xml.Serialization;
 
 using CSharpFunctionalExtensions;
 
+using FinanceChallenge.API.Finance.Application.Abstractions.Data.BankService;
 using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
 using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
 public interface IGetDailyCurrenciesQueryHandler : IQueryHandler<GetDailyCurrenciesQuery, GetDailyCurrenciesResponse>;
 
-internal class GetDailyCurrenciesQueryHandler : IGetDailyCurrenciesQueryHandler
+internal sealed class GetDailyCurrenciesQueryHandler : IGetDailyCurrenciesQueryHandler
 {
-    private readonly HttpClient _httpClient;
+    private readonly IBankService _bankService;
 
-    public GetDailyCurrenciesQueryHandler(HttpClient httpClient)
+    public GetDailyCurrenciesQueryHandler(IBankService bankService)
     {
-        _httpClient = httpClient;
+        _bankService = bankService;
     }
 
     public async Task<Result<GetDailyCurrenciesResponse, IError<DomainError>>> HandleAsync(GetDailyCurrenciesQuery query,
         CancellationToken cancellationToken)
     {
-        const string Url = "https://www.cbr.ru/scripts/XML_daily.asp";
-        var xmlCurrenciesResponse = await _httpClient.GetAsync(Url, cancellationToken);
-        xmlCurrenciesResponse.EnsureSuccessStatusCode();
-        var stream = await xmlCurrenciesResponse.Content.ReadAsStreamAsync(cancellationToken);
+        var exchangeRates = await _bankService.GetExchangeRatesAsync(cancellationToken);
 
-        var serializer = new XmlSerializer(typeof(ValCurs));
-        var valCurs = (ValCurs) serializer.Deserialize(stream)!;
-
-        var dtos = valCurs.Valutes.Where(
-                              x => !string.IsNullOrEmpty(x.Id) && !string.IsNullOrEmpty(x.Name) &&
-                                   !string.IsNullOrEmpty(x.VunitRate))
-                          .Select(
-                              v =>
-                              {
-                                  Debug.Assert(v.VunitRate != null, "v.VunitRate != null");
-                                  var rate = decimal.Parse(v.VunitRate.Replace(',', '.'), CultureInfo.InvariantCulture);
-                                  Debug.Assert(v.Name != null, "v.Name != null");
-                                  Debug.Assert(v.Id != null, "v.Id != null");
-                                  return new CurrencyDto(v.Id, v.Name, rate);
-                              })
-                          .ToArray();
+        var dtos = exchangeRates.Valutes.Where(
+                                    x => !string.IsNullOrEmpty(x.Id) && !string.IsNullOrEmpty(x.Name) &&
+                                         !string.IsNullOrEmpty(x.VunitRate))
+                                .Select(
+                                    v =>
+                                    {
+                                        Debug.Assert(v.VunitRate != null, "v.VunitRate != null");
+                                        var rate = decimal.Parse(v.VunitRate.Replace(',', '.'), CultureInfo.InvariantCulture);
+                                        Debug.Assert(v.Name != null, "v.Name != null");
+                                        Debug.Assert(v.Id != null, "v.Id != null");
+                                        return new CurrencyDto(v.Id, v.Name, rate);
+                                    })
+                                .ToArray();
 
         var response = new GetDailyCurrenciesResponse
         {

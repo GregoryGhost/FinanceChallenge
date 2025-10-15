@@ -1,6 +1,8 @@
 ﻿namespace FinanceChallenge.API.Finance.Infrastructure;
 
+using FinanceChallenge.API.Finance.Application.Abstractions.Data.BankService;
 using FinanceChallenge.API.Finance.Infrastructure.Database;
+using FinanceChallenge.API.Finance.Infrastructure.Services.BankService;
 using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using Microsoft.Extensions.Configuration;
@@ -21,6 +23,8 @@ public static class DependencyInjection
 
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
+        services.AddHttpClient<IBankService, BankService>();
+        
         return services;
     }
 }

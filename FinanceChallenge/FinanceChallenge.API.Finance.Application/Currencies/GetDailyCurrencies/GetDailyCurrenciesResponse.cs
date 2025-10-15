@@ -4,5 +4,5 @@ using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 
 public record GetDailyCurrenciesResponse
 {
-    public IReadOnlyCollection<CurrencyDto> Currencies { get; init; } = Array.Empty<CurrencyDto>();
+    public IReadOnlyCollection<CurrencyDto> Currencies { get; init; } = [];
 }
