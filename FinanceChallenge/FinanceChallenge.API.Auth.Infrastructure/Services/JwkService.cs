@@ -1,6 +1,8 @@
-﻿namespace FinanceChallenge.API.Auth.Application.Authentication.Common;
+﻿namespace FinanceChallenge.API.Auth.Infrastructure.Services;
 
 using System.Security.Cryptography;
+
+using FinanceChallenge.API.Auth.Application.Abstractions.Services.JwkTokenService;
 
 using Microsoft.IdentityModel.Tokens;
 
@@ -64,12 +66,12 @@ public class JwkService
         return creds;
     }
 
-    public record JwkInfo
+    public record JwkInfo: IJwkInfo
     {
-        public string Exponent { get; init; }
+        public string Exponent { get; init; } = null!;
 
-        public string Modulus { get; init; }
+        public string Modulus { get; init; } = null!;
 
-        public SigningCredentials SigningCredentials { get; init; }
+        public SigningCredentials SigningCredentials { get; init; } = null!;
     }
 }

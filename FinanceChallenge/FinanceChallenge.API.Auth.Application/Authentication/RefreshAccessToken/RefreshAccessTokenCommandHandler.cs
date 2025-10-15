@@ -6,7 +6,7 @@ using System.Security.Claims;
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Auth.Application.Abstractions.Data;
-using FinanceChallenge.API.Auth.Application.Authentication.Common;
+using FinanceChallenge.API.Auth.Application.Abstractions.Services.JwkTokenService;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
@@ -19,15 +19,12 @@ public interface IRefreshAccessTokenHandler : ICommandHandler<RefreshAccessToken
 internal class RefreshAccessTokenTokenHandler: IRefreshAccessTokenHandler
 {
     private readonly IApplicationDbContext _dbContext;
+    private readonly IJwkTokenService _jwkTokenService;
 
-    private readonly JwkService _jwkService;
-    private readonly JwtSettings _jwtSettings;
-
-    public RefreshAccessTokenTokenHandler(IApplicationDbContext dbContext, JwkService jwkService, JwtSettings jwtSettings)
+    public RefreshAccessTokenTokenHandler(IApplicationDbContext dbContext, IJwkTokenService jwkTokenService)
     {
         _dbContext = dbContext;
-        _jwkService = jwkService;
-        _jwtSettings = jwtSettings;
+        _jwkTokenService = jwkTokenService;
     }
     public async Task<Result<RefreshAccessTokenResponse, IError<DomainError>>> HandleAsync(RefreshAccessTokenCommand tokenCommand, CancellationToken cancellationToken)
     {
@@ -44,28 +41,12 @@ internal class RefreshAccessTokenTokenHandler: IRefreshAccessTokenHandler
         if (user == null)
             return Result.Failure<RefreshAccessTokenResponse, IError<DomainError>>(DomainError.Conflict("The User not found"));
         
-        var creds = await _jwkService.GetCredsAsync();
-
-        var claims = new[]
-        {
-            new Claim(JwtRegisteredClaimNames.Sub, user.Name),
-            new Claim("user_id", user.Id.ToString())
-        };
-
-        var newJwt = new JwtSecurityToken(
-            issuer: _jwtSettings.Issuer,
-            audience: _jwtSettings.Audience,
-            claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(_jwtSettings.AccessTokenLifetimeMinutes),
-            signingCredentials: creds);
-
-        var newAccessToken = new JwtSecurityTokenHandler().WriteToken(newJwt);
+        var tokenInfo = await _jwkTokenService.GenerateTokenAsync(user);
         
         storedToken.IsRevoked = true;
-        var newRefreshToken = Guid.NewGuid().ToString();
         _dbContext.RefreshTokens.Add(new RefreshToken
         {
-            Token = newRefreshToken,
+            Token = tokenInfo.RefreshToken,
             UserId = user.Id,
             ExpiresAt = DateTime.UtcNow.AddDays(7),
             IsRevoked = false
@@ -75,9 +56,9 @@ internal class RefreshAccessTokenTokenHandler: IRefreshAccessTokenHandler
 
         return new RefreshAccessTokenResponse
         {
-            AccessToken = newAccessToken,
-            RefreshToken = newRefreshToken,
-            ExpiresIn = _jwtSettings.AccessTokenLifetimeMinutes * 60
+            AccessToken = tokenInfo.AccessToken,
+            ExpiresIn = tokenInfo.ExpiresIn,
+            RefreshToken = tokenInfo.RefreshToken
         };
     }
 }

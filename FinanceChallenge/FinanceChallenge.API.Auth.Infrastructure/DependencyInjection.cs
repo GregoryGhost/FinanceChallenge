@@ -1,9 +1,11 @@
 ﻿namespace FinanceChallenge.API.Auth.Infrastructure;
 
-using FinanceChallenge.API.Auth.Application.Authentication.Common;
+using FinanceChallenge.API.Auth.Application.Abstractions.Services.JwkTokenService;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Domain.Authorization;
+using FinanceChallenge.API.Auth.Infrastructure.Configurations;
 using FinanceChallenge.API.Auth.Infrastructure.Database;
+using FinanceChallenge.API.Auth.Infrastructure.Services;
 using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using Microsoft.AspNetCore.Identity;
@@ -31,6 +33,7 @@ public static class DependencyInjection
     {
         services.AddSingleton<JwkService>();
         services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddScoped<IJwkTokenService, JwkTokenService>();
         // services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
         services.AddSingleton<JwtSettings>(
             sp =>

@@ -1,4 +1,4 @@
-namespace FinanceChallenge.API.Auth.Domain;
+namespace FinanceChallenge.API.Auth.Infrastructure.Configurations;
 
 public record JwtSettings
 {

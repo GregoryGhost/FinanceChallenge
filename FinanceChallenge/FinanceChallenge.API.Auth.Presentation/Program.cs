@@ -1,6 +1,7 @@
 using FinanceChallenge.API.Auth.Application;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Infrastructure;
+using FinanceChallenge.API.Auth.Infrastructure.Configurations;
 using FinanceChallenge.API.Auth.Presentation;
 using FinanceChallenge.API.Auth.Presentation.Services;
 
