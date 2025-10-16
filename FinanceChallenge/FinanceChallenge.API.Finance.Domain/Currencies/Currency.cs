@@ -10,5 +10,8 @@ public class Currency
 
     public string ProviderId { get; set; } = null!;
 
+    /// <summary>
+    /// This rate is related to the ruble.
+    /// </summary>
     public decimal Rate { get; set; }
 }

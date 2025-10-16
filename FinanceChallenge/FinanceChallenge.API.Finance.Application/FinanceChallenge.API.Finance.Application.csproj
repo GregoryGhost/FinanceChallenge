@@ -15,4 +15,8 @@
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.20" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="FinanceChallenge.API.Finance.Application.Tests" />
+    </ItemGroup>
+
 </Project>
