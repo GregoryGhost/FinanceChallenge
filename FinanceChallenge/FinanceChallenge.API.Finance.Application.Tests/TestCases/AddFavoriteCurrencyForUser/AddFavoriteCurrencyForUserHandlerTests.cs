@@ -131,9 +131,10 @@ public class AddFavoriteCurrencyForUserHandlerTests
         //Assert
         Assert.That(result.IsSuccess, Is.True);
 
-        var actual = await _dbContext.FavoriteUserCurrencies.ToListAsync();
+        var actual = await _dbContext.FavoriteUserCurrencies.ToArrayAsync();
         var expected = Array.Empty<FavoriteUserCurrency>();
 
+        actual.Should().BeOfType(expected.GetType());
         actual.Should().BeEquivalentTo(expected);
     }
 }
