@@ -4,11 +4,19 @@ using System.Xml.Serialization;
 
 using FinanceChallenge.API.Finance.Application.Abstractions.Data.BankService;
 
+[XmlInclude(typeof(Valute))]
 [XmlRoot("ValCurs")]
 public class ValCurs: IValCurs
 {
-    [XmlElement("Valute")]
+    [XmlIgnore]
     public IValute[] Valutes { get; set; } = [];
+
+    [XmlElement("Valute")]
+    public Valute[] ValuteElements
+    {
+        get => Valutes?.OfType<Valute>().ToArray() ?? [];
+        set => Valutes = value;
+    }
 }
 
 public class Valute: IValute

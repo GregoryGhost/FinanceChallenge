@@ -23,7 +23,7 @@ internal sealed class BankService: IBankService
         var stream = await xmlCurrenciesResponse.Content.ReadAsStreamAsync(cancellationToken);
 
         var serializer = new XmlSerializer(typeof(ValCurs));
-        var valCurs = (ValCurs) serializer.Deserialize(stream)!;
+        var valCurs = (IValCurs) serializer.Deserialize(stream)!;
         
         return valCurs;
     }

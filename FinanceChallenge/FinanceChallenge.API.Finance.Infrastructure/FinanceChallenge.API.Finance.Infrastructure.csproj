@@ -19,4 +19,8 @@
       <ProjectReference Include="..\FinanceChallenge.Infrastructure.Core\FinanceChallenge.Infrastructure.Core.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="FinanceChallenge.API.Finance.Application.Tests" />
+    </ItemGroup>
+
 </Project>

@@ -1,5 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.GetCurrencies;
 
+using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.API.Finance.Infrastructure.Database;
@@ -88,6 +89,7 @@ public class GetCurrenciesHandlerTests
             }
         };
 
+        actual.Should().BeOfType(expected.GetType());
         actual.Should().BeEquivalentTo(expected);
     }
 }

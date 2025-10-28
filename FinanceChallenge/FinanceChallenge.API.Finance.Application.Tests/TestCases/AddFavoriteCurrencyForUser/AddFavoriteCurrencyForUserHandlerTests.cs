@@ -89,6 +89,7 @@ public class AddFavoriteCurrencyForUserHandlerTests
             },
         };
 
+        actual.Should().BeOfType(expected.GetType());
         actual.Should().BeEquivalentTo(expected);
     }
     
