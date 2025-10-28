@@ -1,3 +1,8 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 
-public record CurrencyDto(string Id, string Name, decimal Rate);
+public record CurrencyDto
+{
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public required decimal Rate { get; init; }
+}

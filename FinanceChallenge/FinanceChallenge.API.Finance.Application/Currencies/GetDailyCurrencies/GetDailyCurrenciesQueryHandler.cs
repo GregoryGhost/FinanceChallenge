@@ -36,7 +36,13 @@ internal sealed class GetDailyCurrenciesQueryHandler : IGetDailyCurrenciesQueryH
                                         var rate = decimal.Parse(v.VunitRate.Replace(',', '.'), CultureInfo.InvariantCulture);
                                         Debug.Assert(v.Name != null, "v.Name != null");
                                         Debug.Assert(v.Id != null, "v.Id != null");
-                                        return new CurrencyDto(v.Id, v.Name, rate);
+                                        
+                                        return new CurrencyDto
+                                        {
+                                            Id = v.Id,
+                                            Name = v.Name,
+                                            Rate = rate,
+                                        };
                                     })
                                 .ToArray();
 

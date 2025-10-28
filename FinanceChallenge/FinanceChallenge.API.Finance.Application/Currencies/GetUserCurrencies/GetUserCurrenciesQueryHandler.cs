@@ -3,6 +3,7 @@
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Finance.Application.Abstractions.Data;
+using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.Application.Core.Abstractions.ErrorHandling;
 using FinanceChallenge.Application.Core.Abstractions.Messaging;
 
