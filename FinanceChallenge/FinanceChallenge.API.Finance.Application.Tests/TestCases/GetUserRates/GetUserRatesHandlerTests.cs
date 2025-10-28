@@ -1,5 +1,7 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.GetUserRates;
 
+using FinanceChallange.Tests.Core.Abstractions;
+
 using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserRates;
 using FinanceChallenge.API.Finance.Domain.Currencies;
@@ -7,34 +9,18 @@ using FinanceChallenge.API.Finance.Infrastructure.Database;
 
 using FluentAssertions;
 
-using Microsoft.EntityFrameworkCore;
-
-public class GetUserRatesHandlerTests
+public class GetUserRatesHandlerTests: BaseDbTest<AppDbContext>
 {
-    private readonly AppDbContext _dbContext;
-
     private readonly IGetUserRatesQueryHandler _handler;
+    
+#pragma warning disable NUnit1032
+    protected sealed override AppDbContext DbContext { get; init; }
+#pragma warning restore NUnit1032
 
     public GetUserRatesHandlerTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-                      .UseInMemoryDatabase("Test")
-                      .Options;
-        _dbContext = new AppDbContext(options);
-        _handler = new GetUserRatesQueryHandler(_dbContext);
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        _dbContext?.Dispose();
-    }
-
-    [SetUp]
-    public void Setup()
-    {
-        _dbContext.Database.EnsureDeleted();
-        _dbContext.ChangeTracker.Clear();
+        DbContext = new AppDbContext(Options);
+        _handler = new GetUserRatesQueryHandler(DbContext);
     }
 
     [Test]
@@ -60,7 +46,7 @@ public class GetUserRatesHandlerTests
             },
         };
 
-        await _dbContext.Currencies.AddRangeAsync(currencies);
+        await DbContext.Currencies.AddRangeAsync(currencies);
 
         var userCurrencies = new[]
         {
@@ -70,8 +56,8 @@ public class GetUserRatesHandlerTests
                 UserId = userId
             }
         };
-        await _dbContext.FavoriteUserCurrencies.AddRangeAsync(userCurrencies);
-        await _dbContext.SaveChangesAsync();
+        await DbContext.FavoriteUserCurrencies.AddRangeAsync(userCurrencies);
+        await DbContext.SaveChangesAsync();
 
         var query = new GetUserRatesQuery
         {
@@ -131,7 +117,7 @@ public class GetUserRatesHandlerTests
             },
         };
 
-        await _dbContext.Currencies.AddRangeAsync(currencies);
+        await DbContext.Currencies.AddRangeAsync(currencies);
 
         var userCurrencies = new[]
         {
@@ -146,8 +132,8 @@ public class GetUserRatesHandlerTests
                 UserId = userId
             }
         };
-        await _dbContext.FavoriteUserCurrencies.AddRangeAsync(userCurrencies);
-        await _dbContext.SaveChangesAsync();
+        await DbContext.FavoriteUserCurrencies.AddRangeAsync(userCurrencies);
+        await DbContext.SaveChangesAsync();
 
         var query = new GetUserRatesQuery
         {
@@ -213,7 +199,7 @@ public class GetUserRatesHandlerTests
             },
         };
 
-        await _dbContext.Currencies.AddRangeAsync(currencies);
+        await DbContext.Currencies.AddRangeAsync(currencies);
 
         var query = new GetUserRatesQuery
         {

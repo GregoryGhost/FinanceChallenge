@@ -1,5 +1,7 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.GetCurrencies;
 
+using FinanceChallange.Tests.Core.Abstractions;
+
 using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.API.Finance.Application.Currencies.GetCurrencies;
 using FinanceChallenge.API.Finance.Domain.Currencies;
@@ -7,35 +9,19 @@ using FinanceChallenge.API.Finance.Infrastructure.Database;
 
 using FluentAssertions;
 
-using Microsoft.EntityFrameworkCore;
-
-public class GetCurrenciesHandlerTests
+public class GetCurrenciesHandlerTests: BaseDbTest<AppDbContext>
 {
-    private readonly AppDbContext _dbContext;
-
     private readonly GetCurrenciesQueryHandler _getCurrenciesQueryHandler;
 
     public GetCurrenciesHandlerTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-                      .UseInMemoryDatabase("Test")
-                      .Options;
-        _dbContext = new AppDbContext(options);
-        _getCurrenciesQueryHandler = new GetCurrenciesQueryHandler(_dbContext);
+        DbContext = new AppDbContext(Options);
+        _getCurrenciesQueryHandler = new GetCurrenciesQueryHandler(DbContext);
     }
 
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        _dbContext?.Dispose();
-    }
-
-    [SetUp]
-    public void Setup()
-    {
-        _dbContext.Database.EnsureDeleted();
-        _dbContext.ChangeTracker.Clear();
-    }
+#pragma warning disable NUnit1032
+    protected sealed override AppDbContext DbContext { get; init; }
+#pragma warning restore NUnit1032
 
     [Test]
     public async Task TestGetCurrenciesShouldBeSuccess()
@@ -59,8 +45,8 @@ public class GetCurrenciesHandlerTests
             },
         };
 
-        await _dbContext.Currencies.AddRangeAsync(currencies);
-        await _dbContext.SaveChangesAsync();
+        await DbContext.Currencies.AddRangeAsync(currencies);
+        await DbContext.SaveChangesAsync();
 
         var query = new GetCurrenciesQuery();
 

@@ -53,6 +53,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Financ
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Application.Tests", "FinanceChallenge.API.Auth.Application.Tests\FinanceChallenge.API.Auth.Application.Tests.csproj", "{A6B92D30-D7C7-4315-860A-31894A1DCEFF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallange.Tests.Core", "FinanceChallange.Tests.Core\FinanceChallange.Tests.Core.csproj", "{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -139,6 +141,10 @@ Global
 		{A6B92D30-D7C7-4315-860A-31894A1DCEFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A6B92D30-D7C7-4315-860A-31894A1DCEFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A6B92D30-D7C7-4315-860A-31894A1DCEFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{713F4DE1-3712-4728-A74C-CC9128755149} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
@@ -161,5 +167,6 @@ Global
 		{84C6790E-A72A-4115-9CC3-6D8F385155F8} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
 		{B6B84AC3-7366-412E-97F7-B6D417C2D3A8} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 		{A6B92D30-D7C7-4315-860A-31894A1DCEFF} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
+		{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
 	EndGlobalSection
 EndGlobal

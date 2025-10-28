@@ -1,5 +1,7 @@
 namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.AddFavoriteCurrencyForUser;
 
+using FinanceChallange.Tests.Core.Abstractions;
+
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Domain.Currencies;
 using FinanceChallenge.API.Finance.Infrastructure.Database;
@@ -8,32 +10,19 @@ using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
 
-public class AddFavoriteCurrencyForUserHandlerTests
+public class AddFavoriteCurrencyForUserHandlerTests: BaseDbTest<AppDbContext>
 {
-    private readonly IAddFavoriteCurrencyForUserHandler _addFavoriteCurrencyHandler;
-
-    private readonly AppDbContext _dbContext;
+    private readonly IAddFavoriteCurrencyForUserHandler _handler;
+    
+#pragma warning disable NUnit1032
+    protected sealed override AppDbContext DbContext { get; init; }
+#pragma warning restore NUnit1032
+    
 
     public AddFavoriteCurrencyForUserHandlerTests()
     {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-                      .UseInMemoryDatabase("Test")
-                      .Options;
-        _dbContext = new AppDbContext(options);
-        _addFavoriteCurrencyHandler = new AddFavoriteCurrencyForUserHandler(_dbContext);
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        _dbContext?.Dispose();
-    }
-
-    [SetUp]
-    public void Setup()
-    {
-        _dbContext.Database.EnsureDeleted();
-        _dbContext.ChangeTracker.Clear();
+        DbContext = new AppDbContext(Options);
+        _handler = new AddFavoriteCurrencyForUserHandler(DbContext);
     }
 
     [Test]
@@ -59,8 +48,8 @@ public class AddFavoriteCurrencyForUserHandlerTests
             },
         };
 
-        await _dbContext.Currencies.AddRangeAsync(currencies);
-        await _dbContext.SaveChangesAsync();
+        await DbContext.Currencies.AddRangeAsync(currencies);
+        await DbContext.SaveChangesAsync();
 
         var command = new AddFavoriteCurrencyForUserCommand
         {
@@ -69,12 +58,12 @@ public class AddFavoriteCurrencyForUserHandlerTests
         };
 
         //Act
-        var result = await _addFavoriteCurrencyHandler.HandleAsync(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         //Assert
         Assert.That(result.IsSuccess, Is.True);
 
-        var actual = await _dbContext.FavoriteUserCurrencies.ToListAsync();
+        var actual = await DbContext.FavoriteUserCurrencies.ToListAsync();
         var expected = new List<FavoriteUserCurrency>
         {
             new FavoriteUserCurrency
@@ -116,8 +105,8 @@ public class AddFavoriteCurrencyForUserHandlerTests
             },
         };
 
-        await _dbContext.Currencies.AddRangeAsync(currencies);
-        await _dbContext.SaveChangesAsync();
+        await DbContext.Currencies.AddRangeAsync(currencies);
+        await DbContext.SaveChangesAsync();
 
         var command = new AddFavoriteCurrencyForUserCommand
         {
@@ -126,12 +115,12 @@ public class AddFavoriteCurrencyForUserHandlerTests
         };
 
         //Act
-        var result = await _addFavoriteCurrencyHandler.HandleAsync(command, CancellationToken.None);
+        var result = await _handler.HandleAsync(command, CancellationToken.None);
 
         //Assert
         Assert.That(result.IsSuccess, Is.True);
 
-        var actual = await _dbContext.FavoriteUserCurrencies.ToArrayAsync();
+        var actual = await DbContext.FavoriteUserCurrencies.ToArrayAsync();
         var expected = Array.Empty<FavoriteUserCurrency>();
 
         actual.Should().BeOfType(expected.GetType());
