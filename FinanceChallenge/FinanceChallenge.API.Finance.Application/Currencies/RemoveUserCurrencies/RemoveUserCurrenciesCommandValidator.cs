@@ -6,6 +6,8 @@ internal sealed class RemoveUserCurrenciesCommandValidator: AbstractValidator<Re
 {
     public RemoveUserCurrenciesCommandValidator()
     {
+        RuleFor(c => c.UserId).NotEmpty();
         RuleFor(c => c.UserCurrencyIds).NotEmpty();
+        RuleForEach(x => x.UserCurrencyIds).NotEmpty().WithMessage("Currency id {CollectionIndex} is required.");
     }
 }
