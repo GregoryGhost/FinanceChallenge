@@ -23,4 +23,9 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\FinanceChallenge.API.Auth.Application\FinanceChallenge.API.Auth.Application.csproj" />
+      <ProjectReference Include="..\FinanceChallenge.API.Auth.Infrastructure\FinanceChallenge.API.Auth.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>

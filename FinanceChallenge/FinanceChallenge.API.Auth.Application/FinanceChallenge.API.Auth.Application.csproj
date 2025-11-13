@@ -27,4 +27,8 @@
       <Folder Include="Authentication\Common\" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="FinanceChallenge.API.Auth.Application.Tests" />
+    </ItemGroup>
+
 </Project>
