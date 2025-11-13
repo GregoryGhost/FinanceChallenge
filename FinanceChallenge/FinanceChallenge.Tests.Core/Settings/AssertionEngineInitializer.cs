@@ -1,10 +1,10 @@
-﻿using FinanceChallenge.API.Finance.Application.Tests.Settings;
+﻿using FinanceChallenge.Tests.Core.Settings;
 
 [assembly: FluentAssertions.Extensibility.AssertionEngineInitializer(
     typeof(AssertionEngineInitializer),
     nameof(AssertionEngineInitializer.AcknowledgeSoftWarning))]
 
-namespace FinanceChallenge.API.Finance.Application.Tests.Settings;
+namespace FinanceChallenge.Tests.Core.Settings;
 
 public static class AssertionEngineInitializer
 {
