@@ -1,6 +1,6 @@
 namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.AddFavoriteCurrencyForUser;
 
-using FinanceChallange.Tests.Core.Abstractions;
+using FinanceChallenge.Tests.Core.Abstractions;
 
 using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyForUser;
 using FinanceChallenge.API.Finance.Domain.Currencies;

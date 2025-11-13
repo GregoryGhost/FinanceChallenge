@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.GetUserCurrencies;
 
-using FinanceChallange.Tests.Core.Abstractions;
+using FinanceChallenge.Tests.Core.Abstractions;
 
 using FinanceChallenge.API.Finance.Application.Abstractions.Dtos;
 using FinanceChallenge.API.Finance.Application.Currencies.GetUserCurrencies;

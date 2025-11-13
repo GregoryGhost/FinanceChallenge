@@ -53,7 +53,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Financ
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Application.Tests", "FinanceChallenge.API.Auth.Application.Tests\FinanceChallenge.API.Auth.Application.Tests.csproj", "{A6B92D30-D7C7-4315-860A-31894A1DCEFF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallange.Tests.Core", "FinanceChallange.Tests.Core\FinanceChallange.Tests.Core.csproj", "{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Tests.Core", "FinanceChallenge.Tests.Core\FinanceChallenge.Tests.Core.csproj", "{D2EB4306-D7EC-4F15-AE03-1B2B4DD92C9A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

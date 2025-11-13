@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Finance.Application.Tests.TestCases.RemoveUserCurrencies;
 
-using FinanceChallange.Tests.Core.Abstractions;
+using FinanceChallenge.Tests.Core.Abstractions;
 
 using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
 using FinanceChallenge.API.Finance.Domain.Currencies;

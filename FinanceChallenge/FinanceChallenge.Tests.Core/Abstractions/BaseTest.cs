@@ -1,4 +1,4 @@
-﻿namespace FinanceChallange.Tests.Core.Abstractions;
+﻿namespace FinanceChallenge.Tests.Core.Abstractions;
 
 using Microsoft.EntityFrameworkCore;
 
