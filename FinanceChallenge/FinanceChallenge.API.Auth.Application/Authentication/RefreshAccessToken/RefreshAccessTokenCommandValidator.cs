@@ -1,10 +1,8 @@
 ﻿namespace FinanceChallenge.API.Auth.Application.Authentication.RefreshAccessToken;
 
-using FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
-
 using FluentValidation;
 
-internal sealed class RefreshAccessTokenCommandValidator: AbstractValidator<LogoutUserCommand>
+internal sealed class RefreshAccessTokenCommandValidator: AbstractValidator<RefreshAccessTokenCommand>
 {
     public RefreshAccessTokenCommandValidator()
     {
