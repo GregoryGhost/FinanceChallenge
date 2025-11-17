@@ -3,6 +3,7 @@
 using CSharpFunctionalExtensions;
 
 using FinanceChallenge.API.Auth.Application.Abstractions.Services.JwkTokenService;
+using FinanceChallenge.API.Auth.Application.Tests.TestDoubles;
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.API.Auth.Infrastructure.Services;
@@ -40,25 +41,5 @@ public class GetJwksHandlerTests
         actual.CryptAlgorithm.Should().NotBeEmpty();
         actual.CryptExponent.Should().NotBeEmpty();
         actual.CryptModulus.Should().NotBeEmpty();
-    }
-}
-
-internal class FakeJwkTokenService : IJwkTokenService
-{
-    public Task<TokenInfo> GenerateTokenAsync(User user)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<IJwkInfo> GetJwkAsync()
-    {
-        var info = new JwkService.JwkInfo
-        {
-            Exponent = "test-exponent",
-            Modulus = "test-modulus",
-            SigningCredentials = null!,
-        };
-
-        return Task.FromResult<IJwkInfo>(info);
     }
 }

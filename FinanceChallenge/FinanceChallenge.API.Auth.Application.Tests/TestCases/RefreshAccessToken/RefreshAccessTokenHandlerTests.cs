@@ -3,6 +3,7 @@ namespace FinanceChallenge.API.Auth.Application.Tests.TestCases.RefreshAccessTok
 using FinanceChallenge.Tests.Core.Abstractions;
 
 using FinanceChallenge.API.Auth.Application.Abstractions.Services.JwkTokenService;
+using FinanceChallenge.API.Auth.Application.Tests.TestDoubles;
 using FinanceChallenge.API.Auth.Application.Authentication.RefreshAccessToken;
 using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.API.Auth.Infrastructure.Database;
@@ -243,24 +244,3 @@ public class RefreshAccessTokenHandlerTests : BaseDbTest<AppDbContext>
         newToken.Token.Should().Be("fake-refresh-token");
     }
 }
-
-internal class FakeJwkTokenService : IJwkTokenService
-{
-    public Task<TokenInfo> GenerateTokenAsync(User user)
-    {
-        var tokenInfo = new TokenInfo
-        {
-            AccessToken = "fake-access-token",
-            RefreshToken = "fake-refresh-token",
-            ExpiresIn = 3600
-        };
-
-        return Task.FromResult(tokenInfo);
-    }
-
-    public Task<IJwkInfo> GetJwkAsync()
-    {
-        throw new NotImplementedException();
-    }
-}
-
