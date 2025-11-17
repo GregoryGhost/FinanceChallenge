@@ -13,6 +13,13 @@ builder.Services
        .AddPresentation()
        .AddInfrastructure(builder.Configuration);
 
+builder.Host.UseDefaultServiceProvider(
+       (context, options) =>
+       {
+              options.ValidateOnBuild = true;
+              options.ValidateScopes = true;
+       });
+
 var app = builder.Build();
 
 app.MapGrpcService<AuthenticationService>();
