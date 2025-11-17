@@ -45,6 +45,8 @@ The goal of the FinanceChallenge project is to develop a modular backend service
 - **NUnit 3.14.0** (Testing framework)
 - **FluentAssertions 8.7.1** (For readable test assertions)
 - **Microsoft.EntityFrameworkCore.InMemory 8.0.21** (For in-memory database testing)
+- **Test Naming Convention for handlers:** Use `Test<Scenario>Should<Expectation>` (e.g., `TestLoginUserShouldBeSuccess`) for test method names to keep expectations explicit and consistent.
+- **Test Naming Convention for validators:** Follow the `Should<Outcome>When<Condition>` style used in `LoginUserValidationTests` (e.g., `ShouldHaveErrorWhenNameIsEmpty`, `ShouldNotHaveErrorWhenPasswordIsValid`) to keep validation intent readable.
 
 ---
 
