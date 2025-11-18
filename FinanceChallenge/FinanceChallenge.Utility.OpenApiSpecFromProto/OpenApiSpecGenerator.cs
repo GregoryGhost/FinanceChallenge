@@ -8,7 +8,7 @@ internal sealed class OpenApiSpecGenerator
 {
     private const string OUTPUT_SWAGGER_JSON_FILEPATH = "/gen/openapiv2/swagger.config.json";
     
-    private const string OUTPUT_PB_FILEPATH = "/gen/proto_pb/";
+    private const string OUTPUT_PB_FILEPATH = "/gen/proto_pb";
 
     private const string PLUGIN_DIR = "/Protos/google/api";
 
@@ -159,14 +159,20 @@ internal sealed class OpenApiSpecGenerator
         
         Console.WriteLine("Processing proto files to pb proto files");
         
+        // Ensure output directory exists
+        Directory.CreateDirectory(OUTPUT_PB_FILEPATH);
+        
         foreach (var protoFile in protoFiles)
         {
             Console.WriteLine($"Processing proto_file: {protoFile}");
             
             var protoPbFileName = Path.GetFileNameWithoutExtension(protoFile) + ".pb";
+            var protoPbFilePath = Path.Combine(OUTPUT_PB_FILEPATH, protoPbFileName);
+            Console.WriteLine($"Writing descriptor set to: {protoPbFilePath}");
             RunCommand(
                 "protoc",
-                $"-I={PROTO_DIR} -I={PLUGIN_DIR} {protoFile} --descriptor_set_out={protoPbFileName} --include_imports");
+                $"-I={PROTO_DIR} -I={PLUGIN_DIR} {protoFile} --descriptor_set_out={protoPbFilePath} --include_imports");
+            Console.WriteLine($"Descriptor set written: {protoPbFilePath}");
         }
     }
 
@@ -203,10 +209,17 @@ internal sealed class OpenApiSpecGenerator
         process.WaitForExit();
 
         if (process.ExitCode != 0)
+        {
+            Console.WriteLine($"Command failed with exit code {process.ExitCode}");
+            Console.WriteLine($"Error output: {error}");
             throw new Exception($"Command '{fileName} {arguments}' failed: {error}");
+        }
 
         if (!string.IsNullOrEmpty(output))
             Console.WriteLine(output);
+        
+        if (!string.IsNullOrEmpty(error))
+            Console.WriteLine($"Warning: {error}");
     }
 
     private static void UpdateSwaggerConfigWithServiceAddress()
