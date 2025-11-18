@@ -18,11 +18,10 @@ public class Worker(
         {
             using var scope = serviceProvider.CreateScope();
             var specGenerator = scope.ServiceProvider.GetRequiredService<OpenApiSpecGenerator>();
-
-            specGenerator.GenerateOpenApiSpecFile();
+            await specGenerator.GenerateOpenApiSpecFileAsync(cancellationToken).ConfigureAwait(false);
         }
         // ReSharper disable once RedundantCatchClause
-        catch (Exception ex)
+        catch (Exception)
         {
             // activity?.AddException(ex); TODO: fix it
             throw;

@@ -1,33 +1,39 @@
 ﻿namespace FinanceChallenge.Utility.OpenApiSpecFromProto;
 
-using System.Diagnostics;
-
+using System.IO.Abstractions;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 
 internal sealed class OpenApiSpecGenerator
 {
     private const string OUTPUT_SWAGGER_JSON_FILEPATH = "/gen/openapiv2/swagger.config.json";
-    
     private const string OUTPUT_PB_FILEPATH = "/gen/proto_pb";
-
     private const string PLUGIN_DIR = "/Protos/google/api";
-
     private const string PROTO_DIR = "/Protos";
 
-    private static string ServiceAddress => Environment.GetEnvironmentVariable("SERVICE_ADDRESS")
-                                            ?? throw new Exception("Need to set SERVICE_ADDRESS");
+    private readonly IFileSystem _fileSystem;
+    private readonly IPath _path;
+    private readonly ICommandRunner _commandRunner;
 
-    public void GenerateOpenApiSpecFile()
+    public OpenApiSpecGenerator(IFileSystem fileSystem, ICommandRunner commandRunner)
     {
-        CopyGoogleAnnotationsToProtoDirectory();
-        ProcessProto2Swagger();
-        MergeSwaggerFiles2One();
-        UpdateSwaggerConfigWithServiceAddress();
-
-        ProcessPbProtoFiles();
+        _fileSystem = fileSystem;
+        _path = fileSystem.Path;
+        _commandRunner = commandRunner;
     }
 
-    private static void CopyGoogleAnnotationsToProtoDirectory()
+    public async Task GenerateOpenApiSpecFileAsync(CancellationToken cancellationToken)
+    {
+        CopyGoogleAnnotationsToProtoDirectory();
+        await ProcessProto2SwaggerAsync(cancellationToken).ConfigureAwait(false);
+        MergeSwaggerFiles2One();
+        UpdateSwaggerConfigWithServiceAddress();
+        await ProcessPbProtoFilesAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    private void CopyGoogleAnnotationsToProtoDirectory()
     {
         Console.WriteLine("Starting copy google annotations...");
 
@@ -37,42 +43,47 @@ internal sealed class OpenApiSpecGenerator
         Console.WriteLine("Finished copy google annotations");
     }
 
-    private static void CopyCommonApiGoogleProtoFilesToProtoDirectory()
+    private void CopyCommonApiGoogleProtoFilesToProtoDirectory()
     {
-        var nugetPackagesPath = Environment.GetEnvironmentVariable("NUGET_PACKAGES") ?? throw new Exception("Need to set NUGET_PACKAGES");
-        var nugetPath = Path.Combine(nugetPackagesPath, "google.api.commonprotos");;
+        var nugetPackagesPath = GetRequiredEnvironmentVariable("NUGET_PACKAGES");
+        var nugetPath = _path.Combine(nugetPackagesPath, "google.api.commonprotos");
 
-        if (!Directory.Exists(nugetPath))
+        if (!_fileSystem.Directory.Exists(nugetPath))
         {
             Console.WriteLine($"NuGet package not found at {nugetPath}");
+            return;
         }
 
-        // We take the latest (maximum) version of the package
-        var versions = Directory.GetDirectories(nugetPath);
+        var versions = _fileSystem.Directory.GetDirectories(nugetPath);
         if (versions.Length == 0)
         {
             Console.WriteLine("No google.api.commonprotos versions found.");
+            return;
         }
 
-        var latestVersionDir = versions[^1]; // ^1 = the last package version
-        var sourceDir = Path.Combine(latestVersionDir, "content", "protos");
+        var latestVersionDir = versions.OrderBy(v => v, StringComparer.Ordinal).Last();
+        var sourceDir = _path.Combine(latestVersionDir, "content", "protos");
 
-        if (!Directory.Exists(sourceDir))
+        if (!_fileSystem.Directory.Exists(sourceDir))
         {
             Console.WriteLine($"Source directory not found: {sourceDir}");
+            return;
         }
 
-        foreach (var sourceFile in Directory.GetFiles(sourceDir, "*.proto", SearchOption.AllDirectories))
+        foreach (var sourceFile in _fileSystem.Directory.GetFiles(sourceDir, "*.proto", SearchOption.AllDirectories))
         {
-            var relativePath = Path.GetRelativePath(sourceDir, sourceFile);
-            var destFile = Path.Combine(PROTO_DIR, relativePath);
+            var relativePath = _path.GetRelativePath(sourceDir, sourceFile);
+            var destFile = _path.Combine(PROTO_DIR, relativePath);
+            var destinationDir = _path.GetDirectoryName(destFile);
+            if (destinationDir is null)
+                continue;
 
-            Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
+            _fileSystem.Directory.CreateDirectory(destinationDir);
 
-            if (File.Exists(destFile))
+            if (_fileSystem.File.Exists(destFile))
             {
-                var srcInfo = new FileInfo(sourceFile);
-                var dstInfo = new FileInfo(destFile);
+                var srcInfo = _fileSystem.FileInfo.New(sourceFile);
+                var dstInfo = _fileSystem.FileInfo.New(destFile);
 
                 var isFileChanged = srcInfo.Length == dstInfo.Length &&
                                     srcInfo.LastWriteTimeUtc == dstInfo.LastWriteTimeUtc;
@@ -80,47 +91,52 @@ internal sealed class OpenApiSpecGenerator
                     continue;
             }
 
-            File.Copy(sourceFile, destFile, true);
+            _fileSystem.File.Copy(sourceFile, destFile, true);
             Console.WriteLine($"Copied: {sourceFile} -> {destFile}");
         }
     }
 
-    private static void CopyMainGoogleApiFilesToProtoDirectory()
+    private void CopyMainGoogleApiFilesToProtoDirectory()
     {
-        var nugetPackagesPath = Environment.GetEnvironmentVariable("NUGET_PACKAGES") ?? throw new Exception("Need to set NUGET_PACKAGES");
-        var nugetPath = Path.Combine(nugetPackagesPath, "grpc.tools");;
+        var nugetPackagesPath = GetRequiredEnvironmentVariable("NUGET_PACKAGES");
+        var nugetPath = _path.Combine(nugetPackagesPath, "grpc.tools");
 
-        if (!Directory.Exists(nugetPath))
+        if (!_fileSystem.Directory.Exists(nugetPath))
         {
             Console.WriteLine($"NuGet package not found at {nugetPath}");
+            return;
         }
 
-        // We take the latest (maximum) version of the package
-        var versions = Directory.GetDirectories(nugetPath);
+        var versions = _fileSystem.Directory.GetDirectories(nugetPath);
         if (versions.Length == 0)
         {
-            Console.WriteLine("No google.api.commonprotos versions found.");
+            Console.WriteLine("No grpc.tools versions found.");
+            return;
         }
 
-        var latestVersionDir = versions[^1]; // ^1 = the last package version
-        var sourceDir = Path.Combine(latestVersionDir, "build", "native", "include");
+        var latestVersionDir = versions.OrderBy(v => v, StringComparer.Ordinal).Last();
+        var sourceDir = _path.Combine(latestVersionDir, "build", "native", "include");
 
-        if (!Directory.Exists(sourceDir))
+        if (!_fileSystem.Directory.Exists(sourceDir))
         {
             Console.WriteLine($"Source directory not found: {sourceDir}");
+            return;
         }
 
-        foreach (var sourceFile in Directory.GetFiles(sourceDir, "*.proto", SearchOption.AllDirectories))
+        foreach (var sourceFile in _fileSystem.Directory.GetFiles(sourceDir, "*.proto", SearchOption.AllDirectories))
         {
-            var relativePath = Path.GetRelativePath(sourceDir, sourceFile);
-            var destFile = Path.Combine(PROTO_DIR, relativePath);
+            var relativePath = _path.GetRelativePath(sourceDir, sourceFile);
+            var destFile = _path.Combine(PROTO_DIR, relativePath);
+            var destinationDir = _path.GetDirectoryName(destFile);
+            if (destinationDir is null)
+                continue;
 
-            Directory.CreateDirectory(Path.GetDirectoryName(destFile)!);
+            _fileSystem.Directory.CreateDirectory(destinationDir);
 
-            if (File.Exists(destFile))
+            if (_fileSystem.File.Exists(destFile))
             {
-                var srcInfo = new FileInfo(sourceFile);
-                var dstInfo = new FileInfo(destFile);
+                var srcInfo = _fileSystem.FileInfo.New(sourceFile);
+                var dstInfo = _fileSystem.FileInfo.New(destFile);
 
                 var isFileChanged = srcInfo.Length == dstInfo.Length &&
                                     srcInfo.LastWriteTimeUtc == dstInfo.LastWriteTimeUtc;
@@ -128,20 +144,23 @@ internal sealed class OpenApiSpecGenerator
                     continue;
             }
 
-            File.Copy(sourceFile, destFile, true);
+            _fileSystem.File.Copy(sourceFile, destFile, true);
             Console.WriteLine($"Copied: {sourceFile} -> {destFile}");
         }
     }
-    
-    private static void MergeSwaggerFiles2One()
+
+    private void MergeSwaggerFiles2One()
     {
-        var dir = Path.GetDirectoryName(OUTPUT_SWAGGER_JSON_FILEPATH)!;
-        var jsonFiles = Directory.GetFiles(dir, "*.json");
+        var dir = _path.GetDirectoryName(OUTPUT_SWAGGER_JSON_FILEPATH)
+                  ?? throw new InvalidOperationException("Unable to determine swagger directory.");
+
+        _fileSystem.Directory.CreateDirectory(dir);
+        var jsonFiles = _fileSystem.Directory.GetFiles(dir, "*.json");
 
         var merged = new JObject();
         foreach (var file in jsonFiles)
         {
-            var json = JObject.Parse(File.ReadAllText(file));
+            var json = JObject.Parse(_fileSystem.File.ReadAllText(file));
             merged.Merge(
                 json,
                 new JsonMergeSettings
@@ -150,87 +169,84 @@ internal sealed class OpenApiSpecGenerator
                 });
         }
 
-        File.WriteAllText(OUTPUT_SWAGGER_JSON_FILEPATH, merged.ToString());
+        _fileSystem.File.WriteAllText(OUTPUT_SWAGGER_JSON_FILEPATH, merged.ToString());
     }
 
-    private static void ProcessPbProtoFiles()
+    private async Task ProcessPbProtoFilesAsync(CancellationToken cancellationToken)
     {
-        var protoFiles = Directory.GetFiles(PROTO_DIR, "*.proto");
-        
+        if (!_fileSystem.Directory.Exists(PROTO_DIR))
+        {
+            Console.WriteLine($"Proto directory not found: {PROTO_DIR}");
+            return;
+        }
+
+        var protoFiles = _fileSystem.Directory.GetFiles(PROTO_DIR, "*.proto");
+
         Console.WriteLine("Processing proto files to pb proto files");
-        
-        // Ensure output directory exists
-        Directory.CreateDirectory(OUTPUT_PB_FILEPATH);
-        
+
+        _fileSystem.Directory.CreateDirectory(OUTPUT_PB_FILEPATH);
+
         foreach (var protoFile in protoFiles)
         {
             Console.WriteLine($"Processing proto_file: {protoFile}");
-            
-            var protoPbFileName = Path.GetFileNameWithoutExtension(protoFile) + ".pb";
-            var protoPbFilePath = Path.Combine(OUTPUT_PB_FILEPATH, protoPbFileName);
+
+            var protoPbFileName = _path.GetFileNameWithoutExtension(protoFile) + ".pb";
+            var protoPbFilePath = _path.Combine(OUTPUT_PB_FILEPATH, protoPbFileName);
             Console.WriteLine($"Writing descriptor set to: {protoPbFilePath}");
-            RunCommand(
-                "protoc",
-                $"-I={PROTO_DIR} -I={PLUGIN_DIR} {protoFile} --descriptor_set_out={protoPbFilePath} --include_imports");
+
+            var arguments =
+                $"-I={PROTO_DIR} -I={PLUGIN_DIR} {protoFile} --descriptor_set_out={protoPbFilePath} --include_imports";
+            await _commandRunner.RunAsync("protoc", arguments, cancellationToken).ConfigureAwait(false);
+
             Console.WriteLine($"Descriptor set written: {protoPbFilePath}");
         }
     }
 
-    private static void ProcessProto2Swagger()
+    private async Task ProcessProto2SwaggerAsync(CancellationToken cancellationToken)
     {
-        var protoFiles = Directory.GetFiles(PROTO_DIR, "*.proto");
+        if (!_fileSystem.Directory.Exists(PROTO_DIR))
+        {
+            Console.WriteLine($"Proto directory not found: {PROTO_DIR}");
+            return;
+        }
+
+        var protoFiles = _fileSystem.Directory.GetFiles(PROTO_DIR, "*.proto");
+        var swaggerDirectory = _path.GetDirectoryName(OUTPUT_SWAGGER_JSON_FILEPATH)
+                               ?? throw new InvalidOperationException("Unable to determine swagger directory.");
+        _fileSystem.Directory.CreateDirectory(swaggerDirectory);
+
         foreach (var protoFile in protoFiles)
         {
             Console.WriteLine($"Processing proto_file: {protoFile}");
-            RunCommand(
-                "protoc",
-                $"-I={PROTO_DIR} -I={PLUGIN_DIR} --openapiv2_out={Path.GetDirectoryName(OUTPUT_SWAGGER_JSON_FILEPATH)} {protoFile}");
+
+            var arguments =
+                $"-I={PROTO_DIR} -I={PLUGIN_DIR} --openapiv2_out={swaggerDirectory} {protoFile}";
+            await _commandRunner.RunAsync("protoc", arguments, cancellationToken).ConfigureAwait(false);
         }
     }
 
-    private static void RunCommand(string fileName, string arguments)
+    private void UpdateSwaggerConfigWithServiceAddress()
     {
-        var process = new Process
-        {
-            StartInfo = new ProcessStartInfo
-            {
-                FileName = fileName,
-                Arguments = arguments,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-            }
-        };
+        var serviceAddress = GetRequiredEnvironmentVariable("SERVICE_ADDRESS");
+        var json = JObject.Parse(_fileSystem.File.ReadAllText(OUTPUT_SWAGGER_JSON_FILEPATH));
 
-        process.Start();
-        var output = process.StandardOutput.ReadToEnd();
-        var error = process.StandardError.ReadToEnd();
-        process.WaitForExit();
-
-        if (process.ExitCode != 0)
-        {
-            Console.WriteLine($"Command failed with exit code {process.ExitCode}");
-            Console.WriteLine($"Error output: {error}");
-            throw new Exception($"Command '{fileName} {arguments}' failed: {error}");
-        }
-
-        if (!string.IsNullOrEmpty(output))
-            Console.WriteLine(output);
-        
-        if (!string.IsNullOrEmpty(error))
-            Console.WriteLine($"Warning: {error}");
-    }
-
-    private static void UpdateSwaggerConfigWithServiceAddress()
-    {
-        var json = JObject.Parse(File.ReadAllText(OUTPUT_SWAGGER_JSON_FILEPATH));
-
-        json["host"] = ServiceAddress;
+        json["host"] = serviceAddress;
         json["basePath"] = "";
         json["schemes"] = new JArray("http");
 
-        File.WriteAllText(OUTPUT_SWAGGER_JSON_FILEPATH, json.ToString());
+        _fileSystem.File.WriteAllText(OUTPUT_SWAGGER_JSON_FILEPATH, json.ToString());
         Console.WriteLine($"Swagger JSON generated: {OUTPUT_SWAGGER_JSON_FILEPATH}");
     }
+
+    private static string GetRequiredEnvironmentVariable(string name)
+    {
+        var value = Environment.GetEnvironmentVariable(name);
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            throw new InvalidOperationException($"Need to set {name}");
+        }
+
+        return value;
+    }
 }
+
