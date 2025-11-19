@@ -6,6 +6,7 @@ try
 {
     var builder = Host.CreateApplicationBuilder(args);
     builder.Services.AddSingleton<IFileSystem, FileSystem>();
+    builder.Services.AddSingleton<IEnvironmentVariableProvider, EnvironmentVariableProvider>();
     builder.Services.AddSingleton<ICommandRunner, CliWrapCommandRunner>();
     builder.Services.AddTransient<OpenApiSpecGenerator>();
     builder.Services.AddHostedService<Worker>();

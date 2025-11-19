@@ -16,12 +16,17 @@ internal sealed class OpenApiSpecGenerator
     private readonly IFileSystem _fileSystem;
     private readonly IPath _path;
     private readonly ICommandRunner _commandRunner;
+    private readonly IEnvironmentVariableProvider _environment;
 
-    public OpenApiSpecGenerator(IFileSystem fileSystem, ICommandRunner commandRunner)
+    public OpenApiSpecGenerator(
+        IFileSystem fileSystem,
+        ICommandRunner commandRunner,
+        IEnvironmentVariableProvider environment)
     {
         _fileSystem = fileSystem;
         _path = fileSystem.Path;
         _commandRunner = commandRunner;
+        _environment = environment;
     }
 
     public async Task GenerateOpenApiSpecFileAsync(CancellationToken cancellationToken)
@@ -238,9 +243,9 @@ internal sealed class OpenApiSpecGenerator
         Console.WriteLine($"Swagger JSON generated: {OUTPUT_SWAGGER_JSON_FILEPATH}");
     }
 
-    private static string GetRequiredEnvironmentVariable(string name)
+    private string GetRequiredEnvironmentVariable(string name)
     {
-        var value = Environment.GetEnvironmentVariable(name);
+        var value = _environment.GetEnvironmentVariable(name);
         if (string.IsNullOrWhiteSpace(value))
         {
             throw new InvalidOperationException($"Need to set {name}");
