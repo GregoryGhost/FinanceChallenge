@@ -33,4 +33,10 @@
       <PackageReference Include="Microsoft.AspNetCore.Grpc.JsonTranscoding" Version="8.0.19" />
     </ItemGroup>
 
+    <ItemGroup>
+        <None Update="certs\aspnetapp.pem">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
 </Project>

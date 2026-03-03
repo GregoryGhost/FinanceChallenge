@@ -34,7 +34,8 @@ public class GetDailyCurrenciesHandlerTests
                                                  </ValCurs>
                                                  """;
         var fakeHttpClient = new FakeBankClient(RawXmlDailyCurrenciesData).ToHttpClient();
-        var bankService = new BankService(fakeHttpClient);
+        var options = new BankServiceOptions { BaseUrl = "https://www.cbr.ru" };
+        var bankService = new BankService(fakeHttpClient, options);
         var handler = new GetDailyCurrenciesQueryHandler(bankService);
         var query = new GetDailyCurrenciesQuery();
 

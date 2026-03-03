@@ -7,6 +7,7 @@ using FinanceChallenge.Infrastructure.Core.Implementations.Extentions;
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 public static class DependencyInjection
 {
@@ -15,14 +16,15 @@ public static class DependencyInjection
         IConfiguration configuration)
     {
         return services
-               .AddServices()
+               .AddServices(configuration)
                .AddDbContextWithEnvDbConnectionString<AppDbContext>(configuration)
                .AddHealthChecks(configuration)
                .AddApplicationBasement();;
     }
 
-    private static IServiceCollection AddServices(this IServiceCollection services)
+    private static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
+        services.Configure<BankServiceOptions>(configuration.GetSection("BankService"));
         services.AddHttpClient<IBankService, BankService>();
         
         return services;

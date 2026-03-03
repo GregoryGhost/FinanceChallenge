@@ -55,9 +55,20 @@ The project strictly follows a **Feature-per-Folder** structure to ensure high c
 ## 7. Testing
 - **NUnit 3.14.0** (Testing framework)
 - **FluentAssertions 8.7.1** (For readable test assertions)
-- **Microsoft.EntityFrameworkCore.InMemory 8.0.21** (For in-memory database testing)
+- **Microsoft.EntityFrameworkCore.InMemory 8.0.21** (For in-memory unit database testing)
 - **Test Naming Convention for handlers**: Use `Test<Scenario>Should<Expectation>` (e.g., `TestLoginUserShouldBeSuccess`) for test method names to keep expectations explicit and consistent.
 - **Test Naming Convention for validators**: Follow the `Should<Outcome>When<Condition>` style used in `LoginUserValidationTests` (e.g., `ShouldHaveErrorWhenNameIsEmpty`, `ShouldNotHaveErrorWhenPasswordIsValid`) to keep validation intent readable.
+
+### 7.1 Integration Testing
+- **In-Memory Integration**: Use `WebApplicationFactory` for testing services in isolation with real infrastructure abstractions.
+- **Environment Isolation**: Use **Testcontainers.PostgreSql** to provide real database instances for integration tests.
+- **HTTP Mocking**: Use **WireMock.Net** (running within the test process) to mock external HTTP dependencies like the CBR API.
+- **Certificates**: Use the pre-defined `aspnetapp.pem` certificate from the repository for all JWT and JWKS related tests to ensure consistency.
+
+### 7.2 End-to-End (E2E) Testing
+- **Isolated Testing Circuit**: Deploy the full stack (Auth, Finance, Envoy, Databases) using `compose.testing.yaml`.
+- **Gateway Validation**: Cross-service security (token validation) MUST be verified at the **Envoy Proxy** level using the `jwt_authn` filter.
+- **Test Runner**: A dedicated containerized test runner should orchestrate the `Register -> Login -> Business Action` flow against the Envoy endpoint.
 
 ## 8. Infrastructure & Reliability
 
