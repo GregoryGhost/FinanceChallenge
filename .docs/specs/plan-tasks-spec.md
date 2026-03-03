@@ -31,9 +31,8 @@ For complex tasks, subtasks may be managed in a dedicated `subtasks/` directory 
 
 1.  **Directory Creation**: Create a `subtasks/` folder in the task directory.
 2.  **Subtask Index**: Create an `index.md` file in the `subtasks/` folder to list all subtasks and their status.
-3.  **Detailed Subtasks**: Create individual markdown files (e.g., `stt-001.md`, `stt-002.md`) for each subtask, detailing objectives, actions, and verification.
+3. **Detailed Subtasks**: Create individual markdown files (e.g., `stt-001.md`, `stt-002.md`) for each subtask, detailing objectives, actions, and verification.
 
-Example: See `.docs/tasks/task-infra-exception-journal/subtasks/` for a reference implementation.
 
 ## 4. Execution Phase
 - **Iterative Workflow**: Work through subtasks sequentially.
