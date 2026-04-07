@@ -1,6 +1,6 @@
 ﻿namespace FinanceChallenge.API.Auth.Presentation.Services;
 
-using AuthService;
+using FinanceChallenge.Auth.Protos;
 
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
@@ -22,11 +22,11 @@ public class Mapper
                 Alg = dto.CryptAlgorithm,
                 N = dto.CryptModulus,
                 E = dto.CryptExponent,
-                Crv = null,
-                X = null,
-                Y = null,
-                K = null,
-                Extras = null
+                Crv = string.Empty,
+                X = string.Empty,
+                Y = string.Empty,
+                K = string.Empty,
+                Extras = string.Empty
             }
         };
 

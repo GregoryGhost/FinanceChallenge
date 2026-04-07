@@ -1,5 +1,7 @@
 ﻿namespace FinanceChallenge.API.Auth.Infrastructure;
 
+using System.Reflection;
+
 using FinanceChallenge.API.Auth.Application.Abstractions.Services.JwkTokenService;
 using FinanceChallenge.API.Auth.Domain;
 using FinanceChallenge.API.Auth.Domain.Authorization;
@@ -17,15 +19,27 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        params Assembly[] additionalAssemblies)
     {
+        var assemblies = new List<Assembly> { typeof(Application.DependencyInjection).Assembly };
+        assemblies.AddRange(additionalAssemblies);
+
         return services
-               .AddServices()
+               .AddServices(configuration)
                .AddDbContextWithEnvDbConnectionString<AppDbContext>(configuration)
                .AddHealthChecks(configuration)
                .AddAuthenticationInternal(configuration)
-               .AddApplicationBasement();;
+               .AddApplicationBasement(assemblies.ToArray());;
     }
+
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        return services.AddInfrastructure(configuration, Array.Empty<Assembly>());
+    }
+
 
     private static IServiceCollection AddAuthenticationInternal(
         this IServiceCollection services,
@@ -42,7 +56,7 @@ public static class DependencyInjection
         return services;
     }
 
-    private static IServiceCollection AddServices(this IServiceCollection services)
+    private static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
         return services;
     }

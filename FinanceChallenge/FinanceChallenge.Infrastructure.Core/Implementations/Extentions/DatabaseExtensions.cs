@@ -13,6 +13,17 @@
             var connectionString = GetDbConnectionString(configuration);
     
             services.AddDbContext<TContext>(optionsBuilder => optionsBuilder.UseNpgsql(connectionString));
+            
+            services.AddScoped<DbContext>(sp => sp.GetRequiredService<TContext>());
+
+            // Register as implemented interfaces
+            var interfaceTypes = typeof(TContext).GetInterfaces()
+                .Where(i => i != typeof(IDisposable) && i != typeof(IAsyncDisposable));
+            
+            foreach (var interfaceType in interfaceTypes)
+            {
+                services.AddScoped(interfaceType, sp => sp.GetRequiredService<TContext>());
+            }
 
             return services;
         }

@@ -19,12 +19,13 @@ public static class DependencyInjection
                .AddServices(configuration)
                .AddDbContextWithEnvDbConnectionString<AppDbContext>(configuration)
                .AddHealthChecks(configuration)
-               .AddApplicationBasement();;
+               .AddApplicationBasement(typeof(Application.DependencyInjection).Assembly);;
     }
 
     private static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<BankServiceOptions>(configuration.GetSection("BankService"));
+        services.AddSingleton(sp => sp.GetRequiredService<IOptions<BankServiceOptions>>().Value);
         services.AddHttpClient<IBankService, BankService>();
         
         return services;

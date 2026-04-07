@@ -7,17 +7,23 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["FinanceChallenge.API.Auth/FinanceChallenge.API.Auth.csproj", "FinanceChallenge.API.Auth/"]
-RUN dotnet restore "FinanceChallenge.API.Auth/FinanceChallenge.API.Auth.csproj"
+COPY ["FinanceChallenge.API.Auth.Presentation/FinanceChallenge.API.Auth.Presentation.csproj", "FinanceChallenge.API.Auth.Presentation/"]
+COPY ["FinanceChallenge.API.Auth.Application/FinanceChallenge.API.Auth.Application.csproj", "FinanceChallenge.API.Auth.Application/"]
+COPY ["FinanceChallenge.API.Auth.Domain/FinanceChallenge.API.Auth.Domain.csproj", "FinanceChallenge.API.Auth.Domain/"]
+COPY ["FinanceChallenge.API.Auth.Infrastructure/FinanceChallenge.API.Auth.Infrastructure.csproj", "FinanceChallenge.API.Auth.Infrastructure/"]
+COPY ["FinanceChallenge.Application.Core/FinanceChallenge.Application.Core.csproj", "FinanceChallenge.Application.Core/"]
+COPY ["FinanceChallenge.Core.Protos/FinanceChallenge.Core.Protos.csproj", "FinanceChallenge.Core.Protos/"]
+COPY ["FinanceChallenge.Infrastructure.Core/FinanceChallenge.Infrastructure.Core.csproj", "FinanceChallenge.Infrastructure.Core/"]
+RUN dotnet restore "FinanceChallenge.API.Auth.Presentation/FinanceChallenge.API.Auth.Presentation.csproj"
 COPY . .
-WORKDIR "/src/FinanceChallenge.API.Auth"
-RUN dotnet build "FinanceChallenge.API.Auth.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/FinanceChallenge.API.Auth.Presentation"
+RUN dotnet build "FinanceChallenge.API.Auth.Presentation.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "FinanceChallenge.API.Auth.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "FinanceChallenge.API.Auth.Presentation.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "FinanceChallenge.API.Auth.dll"]
+ENTRYPOINT ["dotnet", "FinanceChallenge.API.Auth.Presentation.dll"]

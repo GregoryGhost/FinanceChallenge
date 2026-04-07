@@ -1,6 +1,6 @@
-﻿namespace FinanceChallenge.API.Auth.Presentation.Services;
+namespace FinanceChallenge.API.Auth.Presentation.Services;
 
-using AuthService;
+using FinanceChallenge.Auth.Protos;
 
 using FinanceChallenge.API.Auth.Application.Authentication.GetJwks;
 using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
@@ -13,8 +13,11 @@ using Google.Protobuf.WellKnownTypes;
 
 using Grpc.Core;
 
-public class AuthenticationService : AuthService.AuthServiceBase
+using Microsoft.Extensions.Logging;
+
+public class AuthenticationService : FinanceChallenge.Auth.Protos.AuthService.AuthServiceBase
 {
+    private readonly ILogger<AuthenticationService> _logger;
     private readonly IGrpcCustomResultsHandler _customResultsHandler;
 
     private readonly GetJwksQuery _getJwksEmptyQuery;
@@ -34,8 +37,9 @@ public class AuthenticationService : AuthService.AuthServiceBase
     public AuthenticationService(IGetJwksQueryHandler getJwksQueryHandler, Mapper mapper,
         IRegisterUserCommandHandler registerUserCommandHandler, ILoginUserCommandHandler loginUserCommandHandler,
         ILogoutUserCommandHandler logoutUserCommandHandler, IRefreshAccessTokenHandler refreshAccessTokenHandler,
-        IGrpcCustomResultsHandler customResultsHandler)
+        IGrpcCustomResultsHandler customResultsHandler, ILogger<AuthenticationService> logger)
     {
+        Console.WriteLine("AuthenticationService constructor started");
         _getJwksQueryHandler = getJwksQueryHandler;
         _mapper = mapper;
         _registerUserCommandHandler = registerUserCommandHandler;
@@ -43,66 +47,107 @@ public class AuthenticationService : AuthService.AuthServiceBase
         _logoutUserCommandHandler = logoutUserCommandHandler;
         _refreshAccessTokenHandler = refreshAccessTokenHandler;
         _customResultsHandler = customResultsHandler;
+        _logger = logger;
         _getJwksEmptyQuery = new GetJwksQuery();
+        Console.WriteLine("AuthenticationService constructor finished");
     }
 
-    /// <inheritdoc />
     public override async Task<JwkSet> GetJwks(Empty request, ServerCallContext context)
     {
-        var dto = await _getJwksQueryHandler.HandleAsync(_getJwksEmptyQuery, context.CancellationToken);
-        if (dto.IsFailure)
-            throw _customResultsHandler.MatchProblem(dto.Error);
+        Console.WriteLine("GetJwks called");
+        try
+        {
+            var dto = await _getJwksQueryHandler.HandleAsync(_getJwksEmptyQuery, context.CancellationToken);
+            if (dto.IsFailure)
+                throw _customResultsHandler.MatchProblem(dto.Error);
 
-        var response = _mapper.MapJwks(dto.Value);
-
-        return response;
+            return _mapper.MapJwks(dto.Value);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error in GetJwks: {ex}");
+            _logger.LogError(ex, "Error in GetJwks");
+            throw;
+        }
     }
 
-    /// <inheritdoc />
     public override async Task<LoginResponse> Login(LoginRequest request, ServerCallContext context)
     {
-        var command = _mapper.MapLoginUserCommand(request);
-        var dto = await _loginUserCommandHandler.HandleAsync(command, context.CancellationToken);
-        if (dto.IsFailure)
-            throw _customResultsHandler.MatchProblem(dto.Error);
+        Console.WriteLine($"Login called for {request.Name}");
+        try
+        {
+            var command = _mapper.MapLoginUserCommand(request);
+            var dto = await _loginUserCommandHandler.HandleAsync(command, context.CancellationToken);
+            if (dto.IsFailure)
+                throw _customResultsHandler.MatchProblem(dto.Error);
 
-        var response = _mapper.MapLoginTokens(dto.Value);
-
-        return response;
+            return _mapper.MapLoginTokens(dto.Value);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error in Login: {ex}");
+            _logger.LogError(ex, "Error in Login for {User}", request.Name);
+            throw;
+        }
     }
 
-    /// <inheritdoc />
     public override async Task<Empty> Logout(LogoutRequest request, ServerCallContext context)
     {
-        var command = _mapper.MapLogoutUserCommand(request);
-        var dto = await _logoutUserCommandHandler.HandleAsync(command, context.CancellationToken);
-        if (dto.IsFailure)
-            throw _customResultsHandler.MatchProblem(dto.Error);
+        Console.WriteLine("Logout called");
+        try
+        {
+            var command = _mapper.MapLogoutUserCommand(request);
+            var dto = await _logoutUserCommandHandler.HandleAsync(command, context.CancellationToken);
+            if (dto.IsFailure)
+                throw _customResultsHandler.MatchProblem(dto.Error);
 
-        return new Empty();
+            return new Empty();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error in Logout: {ex}");
+            _logger.LogError(ex, "Error in Logout");
+            throw;
+        }
     }
 
-    /// <inheritdoc />
     public override async Task<RefreshTokenResponse> RefreshAccessToken(RefreshTokenRequest request, ServerCallContext context)
     {
-        var command = _mapper.MapRefreshAccessCommand(request);
-        var dto = await _refreshAccessTokenHandler.HandleAsync(command, context.CancellationToken);
-        if (dto.IsFailure)
-            throw _customResultsHandler.MatchProblem(dto.Error);
+        Console.WriteLine("RefreshAccessToken called");
+        try
+        {
+            var command = _mapper.MapRefreshAccessCommand(request);
+            var dto = await _refreshAccessTokenHandler.HandleAsync(command, context.CancellationToken);
+            if (dto.IsFailure)
+                throw _customResultsHandler.MatchProblem(dto.Error);
 
-        var response = _mapper.MapRefreshAccessToken(dto.Value);
-
-        return response;
+            return _mapper.MapRefreshAccessToken(dto.Value);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error in RefreshAccessToken: {ex}");
+            _logger.LogError(ex, "Error in RefreshAccessToken");
+            throw;
+        }
     }
 
-    /// <inheritdoc />
     public override async Task<Empty> RegisterUser(RegisterUserRequest request, ServerCallContext context)
     {
-        var command = _mapper.MapRegisterUser(request);
-        var dto = await _registerUserCommandHandler.HandleAsync(command, context.CancellationToken);
-        if (dto.IsFailure)
-            throw _customResultsHandler.MatchProblem(dto.Error);
+        Console.WriteLine($"RegisterUser called for {request.Name}");
+        try
+        {
+            var command = _mapper.MapRegisterUser(request);
+            var dto = await _registerUserCommandHandler.HandleAsync(command, context.CancellationToken);
+            if (dto.IsFailure)
+                throw _customResultsHandler.MatchProblem(dto.Error);
 
-        return new Empty();
+            return new Empty();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error in RegisterUser: {ex}");
+            _logger.LogError(ex, "Error in RegisterUser for {User}", request.Name);
+            throw;
+        }
     }
 }

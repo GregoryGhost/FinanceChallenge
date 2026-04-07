@@ -9,18 +9,13 @@
     <ItemGroup>
       <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
       <PackageReference Include="Ulid" Version="1.4.1" />
+      <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.11" />
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\FinanceChallenge.API.Auth.Application\FinanceChallenge.API.Auth.Application.csproj" />
       <ProjectReference Include="..\FinanceChallenge.API.Auth.Domain\FinanceChallenge.API.Auth.Domain.csproj" />
       <ProjectReference Include="..\FinanceChallenge.Infrastructure.Core\FinanceChallenge.Infrastructure.Core.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Reference Include="Microsoft.Extensions.Identity.Core">
-        <HintPath>..\..\..\..\..\..\..\..\Program Files\dotnet\shared\Microsoft.AspNetCore.App\8.0.11\Microsoft.Extensions.Identity.Core.dll</HintPath>
-      </Reference>
     </ItemGroup>
 
 </Project>
