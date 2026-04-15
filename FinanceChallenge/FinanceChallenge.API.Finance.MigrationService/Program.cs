@@ -10,7 +10,8 @@ builder.Services.AddHostedService<Worker>();
 
 // builder.Services.AddOpenTelemetry()
 //        .WithTracing(tracing => tracing.AddSource(Worker.ServiceName)); TODO: fix me
-builder.Services.AddDbContextWithEnvDbConnectionString<AppDbContext>(builder.Configuration);
+builder.Services.AddDbContextWithEnvDbConnectionString<AppDbContext>(builder.Configuration,
+    options => options.MigrationsAssembly(typeof(Program).Assembly.GetName().Name));
 
 var host = builder.Build();
 host.Run();

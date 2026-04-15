@@ -3,16 +3,20 @@
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
+    using Npgsql.EntityFrameworkCore.PostgreSQL.Infrastructure;
 
     public static class DatabaseExtensions
     {
         private const string DB_CONNECTION_STRING = "DB_CONNECTION_STRING";
 
-        public static IServiceCollection AddDbContextWithEnvDbConnectionString<TContext>(this IServiceCollection services, IConfiguration configuration) where TContext : DbContext
+        public static IServiceCollection AddDbContextWithEnvDbConnectionString<TContext>(
+            this IServiceCollection services, 
+            IConfiguration configuration,
+            Action<NpgsqlDbContextOptionsBuilder>? npgsqlOptionsAction = null) where TContext : DbContext
         {
             var connectionString = GetDbConnectionString(configuration);
     
-            services.AddDbContext<TContext>(optionsBuilder => optionsBuilder.UseNpgsql(connectionString));
+            services.AddDbContext<TContext>(optionsBuilder => optionsBuilder.UseNpgsql(connectionString, npgsqlOptionsAction));
             
             services.AddScoped<DbContext>(sp => sp.GetRequiredService<TContext>());
 
