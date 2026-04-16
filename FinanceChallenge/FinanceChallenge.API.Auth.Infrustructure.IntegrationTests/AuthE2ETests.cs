@@ -76,8 +76,8 @@ public class AuthE2ETests
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         var content = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.That(content.GetProperty("access_token").GetString(), Is.Not.Null.Or.Empty);
-        Assert.That(content.GetProperty("refresh_token").GetString(), Is.Not.Null.Or.Empty);
+        Assert.That(content.GetProperty("accessToken").GetString(), Is.Not.Null.Or.Empty);
+        Assert.That(content.GetProperty("refreshToken").GetString(), Is.Not.Null.Or.Empty);
     }
 
     [Test]
@@ -107,9 +107,9 @@ public class AuthE2ETests
 
         var loginResponse = await _httpClient.PostAsJsonAsync("/v1/auth/login", user);
         var loginContent = await loginResponse.Content.ReadFromJsonAsync<JsonElement>();
-        var refreshToken = loginContent.GetProperty("refresh_token").GetString();
+        var refreshToken = loginContent.GetProperty("refreshToken").GetString();
 
-        var refreshRequest = new { refresh_token = refreshToken };
+        var refreshRequest = new { refreshToken = refreshToken };
 
         // Act
         var response = await _httpClient.PostAsJsonAsync("/v1/auth/refresh", refreshRequest);
@@ -117,7 +117,7 @@ public class AuthE2ETests
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
         var content = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.That(content.GetProperty("access_token").GetString(), Is.Not.Null.Or.Empty);
+        Assert.That(content.GetProperty("accessToken").GetString(), Is.Not.Null.Or.Empty);
     }
 
     [Test]
@@ -141,9 +141,9 @@ public class AuthE2ETests
 
         var loginResponse = await _httpClient.PostAsJsonAsync("/v1/auth/login", user);
         var loginContent = await loginResponse.Content.ReadFromJsonAsync<JsonElement>();
-        var refreshToken = loginContent.GetProperty("refresh_token").GetString();
+        var refreshToken = loginContent.GetProperty("refreshToken").GetString();
 
-        var logoutRequest = new { refresh_token = refreshToken };
+        var logoutRequest = new { refreshToken = refreshToken };
 
         // Act
         var response = await _httpClient.PostAsJsonAsync("/v1/auth/logout", logoutRequest);

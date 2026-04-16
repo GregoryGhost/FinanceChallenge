@@ -41,6 +41,9 @@
         <None Update="certs\aspnetapp.pem">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>
+        <None Update="certs\test-only.pem">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
     </ItemGroup>
 
 </Project>

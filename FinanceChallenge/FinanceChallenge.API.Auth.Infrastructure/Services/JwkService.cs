@@ -39,7 +39,7 @@ public class JwkService
         {
             if (Environment.GetEnvironmentVariable("INTEGRATION_TEST_DUMMY_KEY") == "true")
             {
-                using var rsaDummy = RSA.Create(2048);
+                var rsaDummy = RSA.Create(2048);
                 var paramsDummy = rsaDummy.ExportParameters(true);
                 return new JwkInfo
                 {
@@ -75,7 +75,7 @@ public class JwkService
 
             var pem = await File.ReadAllTextAsync(pemFilePath);
 
-            using var rsa = RSA.Create();
+            var rsa = RSA.Create();
             rsa.ImportFromPem(pem.ToCharArray());
             var parameters = rsa.ExportParameters(true);
 
