@@ -1,4 +1,4 @@
-namespace FinanceChallenge.API.Finance.Infrustructure.IntegrationTests;
+namespace FinanceChallenge.API.Finance.Infrastructure.IntegrationTests;
 
 public class Tests
 {

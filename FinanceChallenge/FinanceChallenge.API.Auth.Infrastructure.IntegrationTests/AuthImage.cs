@@ -1,13 +1,13 @@
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Images;
 
-namespace FinanceChallenge.API.Auth.Infrustructure.IntegrationTests;
+namespace FinanceChallenge.API.Auth.Infrastructure.IntegrationTests;
 
-public sealed class AuthMigrationImage
+public sealed class AuthImage
 {
     private readonly IFutureDockerImage _image = new ImageFromDockerfileBuilder()
         .WithDockerfileDirectory(GetSolutionRoot())
-        .WithDockerfile("FinanceChallenge.API.Auth.MigrationService/Dockerfile")
+        .WithDockerfile("FinanceChallenge.API.Auth.Presentation/Dockerfile")
         .Build();
 
     public string ImageName => _image.FullName;

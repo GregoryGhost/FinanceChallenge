@@ -3,7 +3,7 @@ using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using Testcontainers.PostgreSql;
 
-namespace FinanceChallenge.API.Auth.Infrustructure.IntegrationTests;
+namespace FinanceChallenge.API.Auth.Infrastructure.IntegrationTests;
 
 public sealed class AuthContainer
 {

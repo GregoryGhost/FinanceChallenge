@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-namespace FinanceChallenge.API.Auth.Infrustructure.IntegrationTests;
+namespace FinanceChallenge.API.Auth.Infrastructure.IntegrationTests;
 
 [TestFixture]
 public class AuthE2ETests

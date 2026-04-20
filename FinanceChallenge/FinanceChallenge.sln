@@ -59,9 +59,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Utility.Op
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.Utility.OpenApiSpecFromProto.Tests", "FinanceChallenge.Utility.OpenApiSpecFromProto.Tests\FinanceChallenge.Utility.OpenApiSpecFromProto.Tests.csproj", "{4C814443-90B2-4CC6-A9C9-6E46CF5ABEBC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Infrustructure.IntegrationTests", "FinanceChallenge.API.Auth.Infrustructure.IntegrationTests\FinanceChallenge.API.Auth.Infrustructure.IntegrationTests.csproj", "{D4EFB8B9-975D-459D-B944-70388F682C02}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Auth.Infrastructure.IntegrationTests", "FinanceChallenge.API.Auth.Infrastructure.IntegrationTests\FinanceChallenge.API.Auth.Infrastructure.IntegrationTests.csproj", "{D4EFB8B9-975D-459D-B944-70388F682C02}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Infrustructure.IntegrationTests", "FinanceChallenge.API.Finance.Infrustructure.IntegrationTests\FinanceChallenge.API.Finance.Infrustructure.IntegrationTests.csproj", "{2AEA490D-BCB5-4F22-8384-2BB81982A62E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FinanceChallenge.API.Finance.Infrastructure.IntegrationTests", "FinanceChallenge.API.Finance.Infrastructure.IntegrationTests\FinanceChallenge.API.Finance.Infrastructure.IntegrationTests.csproj", "{2AEA490D-BCB5-4F22-8384-2BB81982A62E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -170,13 +170,16 @@ Global
 		{2AEA490D-BCB5-4F22-8384-2BB81982A62E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2AEA490D-BCB5-4F22-8384-2BB81982A62E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{31F8D538-6F6D-4032-944E-857507AF5323} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
+		{50CD3A22-9097-42C0-968F-3EF4F58E0DA0} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
+		{9057C171-2831-44FC-A203-217ACBE88440} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
+		{C024DA49-9EE6-46E9-98CC-76469C990663} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
 		{713F4DE1-3712-4728-A74C-CC9128755149} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
 		{D08E152A-CAA6-4D04-8404-4CDD9A65A7D1} = {B1CB8BE8-7B62-40D8-9F0B-0B5522E2617B}
-		{C024DA49-9EE6-46E9-98CC-76469C990663} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
-		{50CD3A22-9097-42C0-968F-3EF4F58E0DA0} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
-		{31F8D538-6F6D-4032-944E-857507AF5323} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
-		{9057C171-2831-44FC-A203-217ACBE88440} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 		{B21ADE8D-3519-498A-A82A-7C1243FCA4DF} = {AA4019D6-A18A-4E83-AD7E-78366988B46A}
 		{AE9DC653-AC6C-4ED2-ADC7-57251252B73F} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
 		{674445BB-3808-447F-9536-BBF46E4CCBF9} = {EAF65EAD-F244-4B4F-99A6-608F538D7186}
