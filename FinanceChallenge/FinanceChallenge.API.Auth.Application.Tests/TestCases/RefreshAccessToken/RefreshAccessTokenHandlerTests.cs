@@ -12,6 +12,10 @@ using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class RefreshAccessTokenHandlerTests : BaseDbTest<AppDbContext>
 {
     private readonly IRefreshAccessTokenHandler _handler;

@@ -6,8 +6,10 @@ using System.Threading.Tasks;
 using FluentAssertions;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
+using FinanceChallenge.Tests.Core.Settings;
 
 [TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class DockerfileIntegrationTests
 {
     private const string ImageName = "financechallenge/openapi-spec-generator:test";

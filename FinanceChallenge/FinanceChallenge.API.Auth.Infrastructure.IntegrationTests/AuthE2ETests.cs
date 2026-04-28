@@ -1,10 +1,12 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using FinanceChallenge.Tests.Core.Settings;
 
 namespace FinanceChallenge.API.Auth.Infrastructure.IntegrationTests;
 
 [TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class AuthE2ETests
 {
     private static AuthImage _authImage = null!;

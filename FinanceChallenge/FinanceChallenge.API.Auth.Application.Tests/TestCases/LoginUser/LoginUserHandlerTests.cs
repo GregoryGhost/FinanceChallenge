@@ -12,7 +12,10 @@ using FluentAssertions;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FinanceChallenge.Tests.Core.Settings;
 
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class LoginUserHandlerTests : BaseDbTest<AppDbContext>
 {
     private readonly ILoginUserCommandHandler _handler;

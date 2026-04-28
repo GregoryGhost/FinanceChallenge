@@ -9,7 +9,10 @@ using FinanceChallenge.API.Auth.Domain.Authorization;
 using FinanceChallenge.API.Auth.Infrastructure.Services;
 
 using FluentAssertions;
+using FinanceChallenge.Tests.Core.Settings;
 
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class GetJwksHandlerTests
 {
     private readonly IGetJwksQueryHandler _handler;

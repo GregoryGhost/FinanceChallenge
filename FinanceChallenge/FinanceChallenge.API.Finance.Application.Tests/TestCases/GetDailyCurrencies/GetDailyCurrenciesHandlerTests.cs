@@ -6,6 +6,10 @@ using FinanceChallenge.API.Finance.Infrastructure.Services.BankService;
 
 using FluentAssertions;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class GetDailyCurrenciesHandlerTests
 {
     [Test]

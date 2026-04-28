@@ -11,6 +11,10 @@ using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class GetUserCurrenciesHandlerTests: BaseDbTest<AppDbContext>
 {
     private readonly IGetUserCurrenciesQueryHandler _handler;

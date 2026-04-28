@@ -11,6 +11,10 @@ using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class SyncCurrenciesHandlerTests : BaseDbTest<AppDbContext>
 {
     private readonly ISyncCurrenciesCommandHandler _handler;

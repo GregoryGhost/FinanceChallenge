@@ -10,6 +10,10 @@ using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class RemoveUserCurrenciesHandlerTests: BaseDbTest<AppDbContext>
 {
     private readonly IRemoveUserCurrenciesCommandHandler _handler;

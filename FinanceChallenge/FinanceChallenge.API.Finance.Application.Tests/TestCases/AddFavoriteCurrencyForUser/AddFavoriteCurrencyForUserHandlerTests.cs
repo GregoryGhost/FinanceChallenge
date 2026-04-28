@@ -9,7 +9,10 @@ using FinanceChallenge.API.Finance.Infrastructure.Database;
 using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
+using FinanceChallenge.Tests.Core.Settings;
 
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class AddFavoriteCurrencyForUserHandlerTests: BaseDbTest<AppDbContext>
 {
     private readonly IAddFavoriteCurrencyForUserHandler _handler;

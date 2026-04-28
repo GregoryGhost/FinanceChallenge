@@ -4,6 +4,10 @@ using FinanceChallenge.API.Finance.Application.Currencies.AddFavoriteCurrencyFor
 
 using FluentValidation.TestHelper;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class AddFavoriteCurrencyForUserValidationTests
 {
     private readonly AddFavoriteCurrencyForUserCommandValidator _validator = new();

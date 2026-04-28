@@ -10,6 +10,10 @@ using FluentAssertions;
 
 using Microsoft.EntityFrameworkCore;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class LogoutUserHandlerTests : BaseDbTest<AppDbContext>
 {
     private readonly ILogoutUserCommandHandler _handler;

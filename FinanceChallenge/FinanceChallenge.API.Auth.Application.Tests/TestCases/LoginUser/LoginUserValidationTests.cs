@@ -3,7 +3,10 @@ namespace FinanceChallenge.API.Auth.Application.Tests.TestCases.LoginUser;
 using FinanceChallenge.API.Auth.Application.Authentication.LoginUser;
 
 using FluentValidation.TestHelper;
+using FinanceChallenge.Tests.Core.Settings;
 
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class LoginUserValidationTests
 {
     private readonly LoginUserCommandValidator _validator = new();

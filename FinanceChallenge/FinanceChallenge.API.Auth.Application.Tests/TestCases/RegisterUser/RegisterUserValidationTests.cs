@@ -4,6 +4,10 @@ using FinanceChallenge.API.Auth.Application.Authentication.RegisterUser;
 
 using FluentValidation.TestHelper;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class RegisterUserValidationTests
 {
     private readonly RegisterUserCommandValidator _validator = new();

@@ -4,6 +4,10 @@ using FinanceChallenge.API.Auth.Application.Authentication.RefreshAccessToken;
 
 using FluentValidation.TestHelper;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class RefreshAccessTokenValidationTests
 {
     private readonly RefreshAccessTokenCommandValidator _validator = new();

@@ -1,5 +1,9 @@
 namespace FinanceChallenge.API.Finance.Infrastructure.IntegrationTests;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class Tests
 {
     [SetUp]

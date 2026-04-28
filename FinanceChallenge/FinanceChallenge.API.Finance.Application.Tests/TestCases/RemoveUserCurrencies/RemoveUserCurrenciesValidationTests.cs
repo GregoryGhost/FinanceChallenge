@@ -4,6 +4,10 @@ using FinanceChallenge.API.Finance.Application.Currencies.RemoveUserCurrencies;
 
 using FluentValidation.TestHelper;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class RemoveUserCurrenciesValidationTests
 {
     private readonly RemoveUserCurrenciesCommandValidator _validator = new();

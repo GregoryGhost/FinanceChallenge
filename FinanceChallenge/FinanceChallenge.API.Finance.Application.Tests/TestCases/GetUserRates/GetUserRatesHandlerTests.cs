@@ -9,6 +9,10 @@ using FinanceChallenge.API.Finance.Infrastructure.Database;
 
 using FluentAssertions;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class GetUserRatesHandlerTests: BaseDbTest<AppDbContext>
 {
     private readonly IGetUserRatesQueryHandler _handler;

@@ -8,11 +8,14 @@ using System.IO.Abstractions.TestingHelpers;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using FinanceChallenge.Tests.Core.Settings;
 using FinanceChallenge.Utility.OpenApiSpecFromProto;
 using FinanceChallenge.Utility.OpenApiSpecFromProto.Tests.TestDoubles;
+using FluentAssertions;
 using Newtonsoft.Json.Linq;
 
 [TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class OpenApiSpecGeneratorTests
 {
     private const string ServiceAddress = "api.test";
@@ -50,6 +53,7 @@ public class OpenApiSpecGeneratorTests
 
         var json = JObject.Parse(fileSystem.File.ReadAllText(swaggerPath));
         Assert.That((string?)json["host"], Is.EqualTo(ServiceAddress));
+        "test".Should().NotBeNullOrEmpty();
     }
 
     [Test]

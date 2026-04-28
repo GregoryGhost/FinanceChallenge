@@ -11,6 +11,10 @@ using FluentAssertions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class RegisterUserHandlerTests : BaseDbTest<AppDbContext>
 {
     private readonly IRegisterUserCommandHandler _handler;

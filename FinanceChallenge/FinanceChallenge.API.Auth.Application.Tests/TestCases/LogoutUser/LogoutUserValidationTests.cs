@@ -4,6 +4,10 @@ using FinanceChallenge.API.Auth.Application.Authentication.LogoutUser;
 
 using FluentValidation.TestHelper;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class LogoutUserValidationTests
 {
     private readonly LogoutUserCommandValidator _validator = new();

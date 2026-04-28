@@ -4,6 +4,10 @@ using FinanceChallenge.API.Finance.Application.Currencies.SyncCurrencies;
 
 using FluentValidation.TestHelper;
 
+using FinanceChallenge.Tests.Core.Settings;
+
+[TestFixture]
+[FluentAssertionLicenseWarningTurnOff]
 public class SyncCurrenciesValidationTests
 {
     private readonly SyncCurrenciesCommandValidator _validator = new();
