@@ -30,10 +30,4 @@
       <ProjectReference Include="..\FinanceChallenge.Tests.Core\FinanceChallenge.Tests.Core.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Reference Include="Microsoft.Extensions.Identity.Core">
-        <HintPath>..\..\..\..\..\..\..\..\Program Files\dotnet\shared\Microsoft.AspNetCore.App\8.0.11\Microsoft.Extensions.Identity.Core.dll</HintPath>
-      </Reference>
-    </ItemGroup>
-
 </Project>
